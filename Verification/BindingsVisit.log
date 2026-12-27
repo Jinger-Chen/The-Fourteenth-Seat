@@ -1,0 +1,42 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+image silver
+image table-reading
+PASS stairs to east bridge 211 steps at (7.28, 5.85, 0.00)
+Before reading: E08,E11
+L01 at (7.28, 5.85, 0.00) focus L01
+image L01-shelf
+image L01-text
+L03 at (0.00, 5.85, 7.28) focus L03
+image L03-shelf
+image L03-text
+L02 at (-7.28, 5.85, 0.00) focus L02
+image L02-shelf
+image L02-text
+After reload: E08,E11
+image loft-notes
+PASS notes reload, revisit and isolation
+image BOOK_01
+image drag
+PASS BOOK_01 cover, open, cover, turn, return
+image spine1
+image BOOK_02
+image opened
+PASS BOOK_02 cover, open, cover, turn, return
+image BOOK_03
+PASS BOOK_03 cover, open, cover, turn, return
+image BOOK_04
+PASS BOOK_04 cover, open, cover, turn, return
+image spine4
+image BOOK_05
+PASS BOOK_05 cover, open, cover, turn, return
+image spine5
+image BOOK_06
+PASS BOOK_06 cover, open, cover, turn, return
+image BOOK_07
+PASS BOOK_07 cover, open, cover, turn, return
+image BOOK_08
+PASS BOOK_08 cover, open, cover, turn, return
+image BOOK_09
+PASS BOOK_09 cover, open, cover, turn, return
+PASS all covers

@@ -1,0 +1,79 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using System;
+using System.IO;
+using System.Collections;
+using System.Collections.Generic;
+public sealed partial class GalleryReader {
+    static string probeDir=>Path.GetFullPath(Path.Combine(Application.dataPath,"../../..","probe12"));
+    static string TraceFile=>Path.Combine(probeDir,"probe.log");
+    static bool initProbe;
+    static void Record(string s){File.AppendAllText(TraceFile,s+"\n");}
+    static void BootProbe(){
+        if(initProbe)return;initProbe=true;
+        Directory.CreateDirectory(probeDir);
+        File.WriteAllText(TraceFile,"Unity "+Application.unityVersion+"\n");
+        Application.logMessageReceived+=(s,bt,t)=>{if(t==LogType.Exception||t==LogType.Error){Record(s+"\n"+bt);}};
+        Application.runInBackground=true;
+        Application.targetFrameRate=30;
+        var test=new GameObject("Probe timer");
+        DontDestroyOnLoad(test);
+        test.AddComponent<TripObserver>();
+        Record("runtime "+SystemInfo.graphicsDeviceType+" "+Screen.width+"x"+Screen.height);
+    }
+    static IEnumerator Shot(string s){
+        for(int i=0;i<5;i++)yield return null;
+        yield return new WaitForEndOfFrame();
+        var tex=ScreenCapture.CaptureScreenshotAsTexture();
+        File.WriteAllBytes(Path.Combine(probeDir,s+".png"),tex.EncodeToPNG());Destroy(tex);Record("image "+s);
+    }
+    public class TripObserver:MonoBehaviour {
+        void Update(){if(Time.realtimeSinceStartup>100){Record("TIMEOUT");Application.Quit();}}
+    }
+    void BeginProbe(){StartCoroutine(ProbeRun());}
+    IEnumerator ProbeRun(){
+        while(LibraryDoor.IsTransitioning)yield return null;
+        yield return null;yield return null;
+        if(Room!=Hall)yield break;
+        taskUntil=0;noticeUntil=0;
+        if(shelf.Length!=4)throw new Exception("Missing screen");
+        foreach(var s in shelf){
+            if(!Visit(s.order)||focus!=s)throw new Exception("focus "+s.name);
+            string initial=s.bookId;
+            Record("focus "+s.name+" "+initial+" at "+transform.position);
+            if(s.order==3){
+                var r=s.GetComponent<MeshRenderer>();
+                r.forceRenderingOff=true;
+                yield return Shot("table-without-overlay");
+                r.forceRenderingOff=false;
+                yield return Shot("table-catalogue");
+            }
+            var unique=new HashSet<string>();
+            for(int i=0;i<9;i++){
+                unique.Add(s.bookId);
+                if(!Browse(1))throw new Exception("browse");
+            }
+            if(unique.Count!=9||initial!=s.bookId)throw new Exception("wrap");
+            var arrow=eye.WorldToScreenPoint(s.transform.TransformPoint(new Vector3(-.121f,0,0)));
+            if(!ReadAt(arrow,false)||Open||s.bookId==initial)throw new Exception("arrow");
+            if(!Browse(-1)||s.bookId!=initial)throw new Exception("reverse");
+            if(!ReadAt(new Vector2(Screen.width/2f,Screen.height/2f),false)||current.id!=initial)throw new Exception("open");
+            Back();UpdateFocus();
+            Record("PASS "+s.name+" nine records, wrap, pointer, reverse, read and back");
+        }
+        if(!Visit(3))throw new Exception("table");
+        Record("ready "+FocusId);
+        while(FocusId=="BOOK_04"&&!Open)yield return null;
+        Record("Right -> "+FocusId);
+        yield return Shot("table-next");
+        while(!Open)yield return null;
+        Record("Y -> "+current.id);
+        yield return Shot("table-reading");
+        while(Open)yield return null;
+        yield return null;
+        Record("B -> "+FocusId);
+        if(!BrowsingScreen||FocusId!="BOOK_05")throw new Exception("return");
+        Record("PASS table keyboard");
+        Application.Quit();
+    }
+}

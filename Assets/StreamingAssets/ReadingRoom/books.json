@@ -1,0 +1,471 @@
+{
+  "books": [
+    {
+      "id": "BOOK_01",
+      "title": "On Reason and Civilization",
+      "en": "On Reason and Civilization",
+      "credit": "Board of Public Education",
+      "binding": "Art Deco / Sun",
+      "color": "163A37",
+      "zone": "Main gallery, opposite the notice",
+      "shelf": 30,
+      "slot": 74,
+      "axis": 0,
+      "side": -1,
+      "pages": [
+        {
+          "heading": "The starting point of reason",
+          "text": "Reason frees us from settling questions of right and wrong by force.\n\nIn a dispute, we examine the facts first. We then weigh the causes before reaching a judgment."
+        },
+        {
+          "heading": "On error",
+          "text": "A civilization advances when it can recognize its mistakes and correct them.\n\nNo judgment, therefore, should ever pass for an unalterable truth."
+        }
+      ],
+      "evidence": "",
+      "note": "",
+      "zh": {
+        "title": "论理性与文明",
+        "credit": "公共教育委员会",
+        "note": "",
+        "pages": [
+          {
+            "heading": "理性的起点",
+            "text": "理性使我们不必以力量决定是非。\n\n当两个个体产生争议时，我们首先考察事实，其次审视原因，最后作出判断。"
+          },
+          {
+            "heading": "关于错误",
+            "text": "文明的进步，不在于它从未犯错，而在于它能够认识并修正自己的错误。\n\n因此，任何判断都不应被视为不可改变的真理。"
+          }
+        ],
+        "zone": "主廊 · 公示对侧"
+      },
+      "imprintSigns": [
+        "volume",
+        "arch",
+        "hold"
+      ],
+      "titleSigns": [
+        "brace",
+        "mirror",
+        "leaf",
+        "strike"
+      ]
+    },
+    {
+      "id": "BOOK_02",
+      "title": "The Shape of Order",
+      "en": "The Shape of Order",
+      "credit": "Institute of Urban Architecture",
+      "binding": "Art Deco / Arcade",
+      "color": "47263C",
+      "zone": "North arcade",
+      "shelf": 33,
+      "slot": 120,
+      "axis": 2,
+      "side": -1,
+      "pages": [
+        {
+          "heading": "Symmetry",
+          "text": "Symmetry serves a purpose beyond ornament. It helps us find our bearings at a glance and spares us needless hesitation."
+        },
+        {
+          "heading": "Space and duty",
+          "text": "In a well-designed public building, everyone who enters knows where to go and what duties to perform.\n\nDisorder in a building often betrays disorder in the relations among its occupants."
+        }
+      ],
+      "evidence": "",
+      "note": "",
+      "zh": {
+        "title": "秩序的形状",
+        "credit": "城市建筑研究院",
+        "note": "",
+        "pages": [
+          {
+            "heading": "对称",
+            "text": "对称并非单纯的装饰。它使个体能够迅速理解自身在空间中的位置，并减少不必要的犹豫。"
+          },
+          {
+            "heading": "空间与职责",
+            "text": "优秀的公共建筑，应当使每个进入其中的个体清楚地知道自己应当前往何处、承担何种职责。\n\n混乱的空间往往意味着混乱的社会关系。"
+          }
+        ],
+        "zone": "北侧 · 圆拱连廊"
+      },
+      "imprintSigns": [
+        "arch",
+        "threshold",
+        "notch"
+      ],
+      "titleSigns": [
+        "threshold",
+        "arch",
+        "mirror",
+        "recess"
+      ]
+    },
+    {
+      "id": "BOOK_03",
+      "title": "A Brief History of the Houyhnhnms",
+      "en": "A Brief History of the Houyhnhnms",
+      "credit": "Office of Historical Records",
+      "binding": "Art Deco / Gallop",
+      "color": "662337",
+      "zone": "West gallery, by the writing desk",
+      "shelf": 42,
+      "slot": 1,
+      "axis": 2,
+      "side": -1,
+      "pages": [
+        {
+          "heading": "The division of labor",
+          "text": "The first Houyhnhnms spent much of each day meeting their basic needs.\n\nAs the system of labor grew more organized, they could devote more time to education, research, public affairs and the arts."
+        },
+        {
+          "heading": "The growth of learning",
+          "text": "Many public libraries and council halls were built during this period.\n\nThe cleanliness of a city and the education of its inhabitants became important measures of its progress."
+        }
+      ],
+      "evidence": "",
+      "note": "",
+      "zh": {
+        "title": "慧骃文明简史",
+        "credit": "历史编纂处",
+        "note": "",
+        "pages": [
+          {
+            "heading": "劳动的分配",
+            "text": "早期的慧骃社会需要投入大量时间维持基本生活。\n\n随着劳动管理制度逐渐成熟，慧骃得以将更多时间用于教育、研究、公共事务与艺术。"
+          },
+          {
+            "heading": "知识的繁荣",
+            "text": "这一时期，公共图书馆与议事建筑大量兴建。\n\n城市的整洁程度与居民的受教育水平成为衡量文明发展的重要指标。"
+          }
+        ],
+        "zone": "西廊 · 写字柜旁"
+      },
+      "imprintSigns": [
+        "volume",
+        "arch",
+        "countermark"
+      ],
+      "titleSigns": [
+        "track",
+        "ribbon",
+        "hold",
+        "countermark"
+      ]
+    },
+    {
+      "id": "BOOK_04",
+      "title": "Public Labor and Order",
+      "en": "Public Labor and Order",
+      "credit": "Office of Public Labor",
+      "binding": "Art Deco / Wheat",
+      "color": "114244",
+      "zone": "Main gallery, south of inspection",
+      "shelf": 31,
+      "slot": 284,
+      "axis": 0,
+      "side": 1,
+      "pages": [
+        {
+          "heading": "Work areas",
+          "text": "Workers must obtain permission before leaving their assigned work areas.\n\nSupervisors must keep public passageways clear and transport facilities in working order."
+        },
+        {
+          "heading": "Nonessential activities",
+          "text": "Visits, gatherings and other activities outside work are subject to review. Each must be judged on the grounds of necessity.\n\nSupervisors must provide workers with food, shelter and adequate rest."
+        }
+      ],
+      "evidence": "labor_manual",
+      "note": "Y-07 broke an explicit work rule.",
+      "zh": {
+        "title": "公共劳动与秩序",
+        "credit": "公共劳动管理处",
+        "note": "Y-07确实违反了明确的劳动规定。",
+        "pages": [
+          {
+            "heading": "工作区域",
+            "text": "劳动者不得在未经许可的情况下离开指定工作区域。\n\n管理者有义务保障公共通道与运输设施的正常运行。"
+          },
+          {
+            "heading": "非必要活动",
+            "text": "探视、聚集及其他非工作活动，应根据其必要性进行审核。\n\n管理者应保障劳动者的食物、住所与基本休息。"
+          }
+        ],
+        "zone": "主廊 · 候检区南侧"
+      },
+      "imprintSigns": [
+        "volume",
+        "notch",
+        "hold"
+      ],
+      "titleSigns": [
+        "strike",
+        "brace",
+        "threshold",
+        "track"
+      ]
+    },
+    {
+      "id": "BOOK_05",
+      "title": "Observations on Yahoo Behavior",
+      "en": "Observations on Yahoo Behavior",
+      "credit": "Institute of Behavioral Studies",
+      "binding": "Art Deco / Pasture",
+      "color": "1A373F",
+      "zone": "West wing, return passage",
+      "shelf": 44,
+      "slot": 110,
+      "axis": 0,
+      "side": -1,
+      "pages": [
+        {
+          "heading": "Imitation",
+          "text": "By watching a task repeatedly, Yahoos can learn to use certain tools. They also show an ability to adapt to familiar surroundings."
+        },
+        {
+          "heading": "Attachment",
+          "text": "When Yahoos who live together are separated, some repeatedly search for their companions, eat less and work more slowly.\n\nResearchers have yet to agree on whether this behavior expresses a meaningful emotional need."
+        }
+      ],
+      "evidence": "",
+      "note": "",
+      "zh": {
+        "title": "耶胡行为观察",
+        "credit": "生物行为研究院",
+        "note": "",
+        "pages": [
+          {
+            "heading": "模仿行为",
+            "text": "耶胡能够通过反复观察掌握一定程度的工具操作，并表现出对熟悉环境的适应能力。"
+          },
+          {
+            "heading": "依恋现象",
+            "text": "当共同生活的耶胡被分离时，部分个体会出现反复寻找、食欲下降及工作效率降低的现象。\n\n关于此类行为是否构成具有意义的情感诉求，目前尚无统一结论。"
+          }
+        ],
+        "zone": "西翼 · 折返廊"
+      },
+      "imprintSigns": [
+        "leaf",
+        "recess",
+        "notch"
+      ],
+      "titleSigns": [
+        "recess",
+        "track",
+        "leaf",
+        "hold"
+      ]
+    },
+    {
+      "id": "BOOK_06",
+      "title": "Principles of Public Deliberation",
+      "en": "Principles of Public Deliberation",
+      "credit": "Council for Public Deliberation",
+      "binding": "Art Deco / Dialogue",
+      "color": "343D29",
+      "zone": "Main gallery, outside the council chamber",
+      "shelf": 32,
+      "slot": 282,
+      "axis": 0,
+      "side": 1,
+      "pages": [
+        {
+          "heading": "Evidence and review",
+          "text": "Any member taking part in a hearing may submit material relevant to the case.\n\nIf new evidence could change the original decision, the case must be heard again."
+        },
+        {
+          "heading": "Scope",
+          "text": "These principles apply to members of Houyhnhnm society and to foreign visitors with special authorization.\n\nMatters concerning the administration of labor are governed by separate regulations."
+        }
+      ],
+      "evidence": "deliberation_code",
+      "note": "",
+      "zh": {
+        "title": "公共审议准则",
+        "credit": "公共议事委员会",
+        "note": "",
+        "pages": [
+          {
+            "heading": "证据与复核",
+            "text": "任何参与审议的成员均可提出与事件相关的材料。\n\n新证据足以改变原判断时，应当重新审议。"
+          },
+          {
+            "heading": "适用范围",
+            "text": "本准则适用于慧骃社会成员及获得特别授权的外来访客。\n\n劳动管理事务依照相关专项规定执行。"
+          }
+        ],
+        "zone": "主廊 · 议事厅门前"
+      },
+      "imprintSigns": [
+        "arch",
+        "brace",
+        "volume"
+      ],
+      "titleSigns": [
+        "hold",
+        "threshold",
+        "countermark",
+        "brace"
+      ]
+    },
+    {
+      "id": "BOOK_07",
+      "title": "Portraits of Civilization",
+      "en": "Portraits of Civilization",
+      "credit": "Public Gallery of Art",
+      "binding": "Art Deco / Portrait",
+      "color": "28263F",
+      "zone": "East gallery, by the reading nook",
+      "shelf": 40,
+      "slot": 6,
+      "axis": 0,
+      "side": 1,
+      "pages": [
+        {
+          "heading": "The subject of a portrait",
+          "text": "A portrait records more than a likeness.\n\nIt determines how a society chooses to remember itself and how it hopes future generations will understand its history."
+        },
+        {
+          "heading": "Horse and rider",
+          "text": "In early paintings from foreign lands, the horse usually appears as a means of carrying the hero.\n\nOur artists have changed who takes the lead in the picture to tell the history of the Houyhnhnms as we lived it."
+        }
+      ],
+      "evidence": "",
+      "note": "",
+      "zh": {
+        "title": "文明的肖像",
+        "credit": "公共艺术馆",
+        "note": "",
+        "pages": [
+          {
+            "heading": "主体与形象",
+            "text": "肖像并不只是对外貌的记录。\n\n它决定了一个社会愿意如何记住自己，以及它希望后代如何理解自身的历史。"
+          },
+          {
+            "heading": "关于骑乘形象",
+            "text": "在早期外来文明的绘画中，马通常被描绘为承载英雄的工具。\n\n我们的艺术重新安排了画面中的主体与从属关系，以呈现慧骃自身的历史经验。"
+          }
+        ],
+        "zone": "东廊 · 阅读角旁"
+      },
+      "imprintSigns": [
+        "arch",
+        "leaf",
+        "track"
+      ],
+      "titleSigns": [
+        "mirror",
+        "ribbon",
+        "strike",
+        "arch"
+      ]
+    },
+    {
+      "id": "BOOK_08",
+      "title": "Notes of an Observer",
+      "en": "Notes of an Observer",
+      "credit": "Anonymous",
+      "binding": "Art Deco / Moon",
+      "color": "14274A",
+      "zone": "Northwest, end shelf",
+      "shelf": 43,
+      "slot": 30,
+      "axis": 2,
+      "side": 1,
+      "pages": [
+        {
+          "heading": "14 June",
+          "text": "Today I watched the workers in the west gallery. After finishing his work, Y-07 set aside some of his food for Y-12.\n\nNo supervisor had asked him to do so."
+        },
+        {
+          "heading": "20 June",
+          "text": "Since Y-12 was transferred, Y-07 has returned to the registration window again and again.\n\nI cannot tell whether he understands the system of reassignment.\n\nI find it harder each day to believe that what he does is mere instinct, without meaning."
+        }
+      ],
+      "evidence": "",
+      "note": "",
+      "zh": {
+        "title": "一位观察者的笔记",
+        "credit": "署名不详",
+        "note": "",
+        "pages": [
+          {
+            "heading": "六月十四日",
+            "text": "今天观察了西侧画廊的劳动者。Y-07在完成工作后，将一部分食物留给了Y-12。\n\n这一行为并非由管理者要求。"
+          },
+          {
+            "heading": "六月二十日",
+            "text": "Y-12被调离之后，Y-07反复来到登记窗口。\n\n我无法确定他是否理解调配制度。\n\n但我越来越难以相信，他的行为仅仅是一种无意义的本能反应。"
+          }
+        ],
+        "zone": "西北 · 尽头书架"
+      },
+      "imprintSigns": [
+        "notch",
+        "countermark"
+      ],
+      "titleSigns": [
+        "ribbon",
+        "absence",
+        "notch",
+        "recess"
+      ]
+    },
+    {
+      "id": "BOOK_09",
+      "title": "A Guide for Foreign Visitors",
+      "en": "A Guide for Foreign Visitors",
+      "credit": "Office of Foreign Affairs",
+      "binding": "Art Deco / Wings",
+      "color": "5C342A",
+      "zone": "Main gallery, by the beaded curtain",
+      "shelf": 29,
+      "slot": 127,
+      "axis": 0,
+      "side": 1,
+      "pages": [
+        {
+          "heading": "Welcome to Houyhnhnm Land",
+          "text": "Visitors may tour public buildings, consult open records and take part in public affairs within the limits of their authorization."
+        },
+        {
+          "heading": "Long-term residence",
+          "text": "Applications for long-term residence are reviewed in light of the applicant’s conduct, public contributions and adherence to the principles of our society.\n\nTemporary admission gives no entitlement to long-term residence."
+        }
+      ],
+      "evidence": "",
+      "note": "",
+      "zh": {
+        "title": "外来访客须知",
+        "credit": "外来事务管理处",
+        "note": "",
+        "pages": [
+          {
+            "heading": "欢迎来到慧骃国",
+            "text": "访客可在许可范围内参观公共建筑、查阅开放文献，并参与经授权的公共事务。"
+          },
+          {
+            "heading": "关于长期居留",
+            "text": "长期居留申请将根据申请者的行为记录、公共贡献及其与社会原则的相容程度进行审议。\n\n临时访问资格并不意味着长期居留资格。"
+          }
+        ],
+        "zone": "主廊 · 书库珠帘旁"
+      },
+      "imprintSigns": [
+        "arch",
+        "notch",
+        "strike"
+      ],
+      "titleSigns": [
+        "arch",
+        "track",
+        "threshold",
+        "leaf"
+      ]
+    }
+  ]
+}

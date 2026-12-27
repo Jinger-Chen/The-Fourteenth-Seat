@@ -1,0 +1,5181 @@
+{
+ "bays": [
+  {
+   "code": "+00_+00",
+   "wood": "Mesh-000.asset",
+   "prints": [
+    {
+     "slot": 2,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 5,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+00_+01",
+   "wood": "Mesh-001.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 1,
+     "feature": 1
+    }
+   ]
+  },
+  {
+   "code": "+00_+02",
+   "wood": "Mesh-002.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 7,
+     "feature": 2
+    },
+    {
+     "slot": 19,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 28,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+00_+03",
+   "wood": "Mesh-003.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 37,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+00_+04",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 1,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 5,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+00_+05",
+   "wood": "Mesh-004.asset",
+   "prints": [
+    {
+     "slot": 2,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 5,
+     "feature": 3
+    },
+    {
+     "slot": 18,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 19,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+00_+06",
+   "wood": "Mesh-005.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 42,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+00_+07",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 12,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 33,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+01_+07",
+   "wood": "Mesh-006.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 36,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+02_+07",
+   "wood": "Mesh-007.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 31,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+03_+01",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 31,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+03_+04",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 28,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+03_+05",
+   "wood": "Mesh-008.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 43,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+03_+06",
+   "wood": "Mesh-009.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 36,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+03_+07",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 30,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+04_+01",
+   "wood": "Mesh-010.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 18,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+04_+04",
+   "wood": "Mesh-011.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 5,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+04_+07",
+   "wood": "Mesh-012.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 6,
+     "feature": 6
+    },
+    {
+     "slot": 1,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 39,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+05_+01",
+   "wood": "Mesh-013.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 37,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+05_+04",
+   "wood": "Mesh-014.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 25,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+05_+07",
+   "wood": "Mesh-015.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 12,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+06_+01",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 9,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+06_+02",
+   "wood": "Mesh-016.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 24,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+06_+03",
+   "wood": "Mesh-017.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 19,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+06_+04",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 39,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+06_+05",
+   "wood": "Mesh-018.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 22,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+06_+06",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 11,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+06_+07",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 11,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+07_+06",
+   "wood": "Mesh-019.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 28,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+08_+03",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 24,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+08_+04",
+   "wood": "Mesh-020.asset",
+   "prints": [
+    {
+     "slot": 1,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 35,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+08_+05",
+   "wood": "Mesh-021.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 4,
+     "feature": 7
+    },
+    {
+     "slot": 11,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 12,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "+08_+06",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 6,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "-01_+04",
+   "wood": "Mesh-022.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 7,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "-01_+08",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 35,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "-02_+04",
+   "wood": "Mesh-023.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 10,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "-02_+08",
+   "wood": "Mesh-024.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 42,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 43,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "-03_+04",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 30,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "-03_+05",
+   "wood": "Mesh-025.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 3,
+     "feature": 4
+    },
+    {
+     "slot": 1,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 8,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 19,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 36,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 24,
+     "art": 35,
+     "feature": 0
+    },
+    {
+     "slot": 25,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 26,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 27,
+     "art": 4,
+     "feature": 0
+    },
+    {
+     "slot": 28,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 29,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 30,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 31,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 32,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 33,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 34,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 35,
+     "art": 23,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "-03_+06",
+   "wood": "Mesh-026.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 25,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 15,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 3,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 10,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 28,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 6,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 33,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 11,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 31,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 12,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 42,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "-03_+07",
+   "wood": "Mesh-027.asset",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 1,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 43,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 2,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 39,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 30,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 22,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 35,
+     "feature": 0
+    }
+   ]
+  },
+  {
+   "code": "-03_+08",
+   "wood": "",
+   "prints": [
+    {
+     "slot": 0,
+     "art": 2,
+     "feature": 5
+    },
+    {
+     "slot": 1,
+     "art": 18,
+     "feature": 0
+    },
+    {
+     "slot": 2,
+     "art": 26,
+     "feature": 0
+    },
+    {
+     "slot": 3,
+     "art": 20,
+     "feature": 0
+    },
+    {
+     "slot": 4,
+     "art": 32,
+     "feature": 0
+    },
+    {
+     "slot": 5,
+     "art": 38,
+     "feature": 0
+    },
+    {
+     "slot": 6,
+     "art": 5,
+     "feature": 0
+    },
+    {
+     "slot": 7,
+     "art": 17,
+     "feature": 0
+    },
+    {
+     "slot": 8,
+     "art": 1,
+     "feature": 0
+    },
+    {
+     "slot": 9,
+     "art": 41,
+     "feature": 0
+    },
+    {
+     "slot": 10,
+     "art": 24,
+     "feature": 0
+    },
+    {
+     "slot": 11,
+     "art": 23,
+     "feature": 0
+    },
+    {
+     "slot": 12,
+     "art": 16,
+     "feature": 0
+    },
+    {
+     "slot": 13,
+     "art": 13,
+     "feature": 0
+    },
+    {
+     "slot": 14,
+     "art": 9,
+     "feature": 0
+    },
+    {
+     "slot": 15,
+     "art": 37,
+     "feature": 0
+    },
+    {
+     "slot": 16,
+     "art": 27,
+     "feature": 0
+    },
+    {
+     "slot": 17,
+     "art": 40,
+     "feature": 0
+    },
+    {
+     "slot": 18,
+     "art": 14,
+     "feature": 0
+    },
+    {
+     "slot": 19,
+     "art": 7,
+     "feature": 0
+    },
+    {
+     "slot": 20,
+     "art": 21,
+     "feature": 0
+    },
+    {
+     "slot": 21,
+     "art": 29,
+     "feature": 0
+    },
+    {
+     "slot": 22,
+     "art": 34,
+     "feature": 0
+    },
+    {
+     "slot": 23,
+     "art": 10,
+     "feature": 0
+    }
+   ]
+  }
+ ]
+}

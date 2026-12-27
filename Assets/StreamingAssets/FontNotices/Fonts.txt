@@ -1,0 +1,12 @@
+Chinese interface
+Huiwen-MinchoGBK, V 1.001. Font © Copyright 2022 TerryWang. Original font file.
+See Huiwen-Source.txt and Huiwen-Notice.json.
+
+English interface
+IM FELL English Roman © 2007 Igino Marini. The original IMFeENrm28P.ttf is bundled as Fell.ttf for headings. See IMFellEnglish-OFL.txt.
+https://fonts.google.com/specimen/IM+Fell+English
+
+GalleryText (475) and GalleryTitle (650) are renamed static instances of Alegreya for body text, subheadings and command keys.
+Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
+These two instances and their modifications are distributed under the SIL Open Font License, Version 1.1. See Alegreya-OFL.txt.
+https://fonts.google.com/specimen/Alegreya

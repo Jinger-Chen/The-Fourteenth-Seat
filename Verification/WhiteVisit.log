@@ -1,0 +1,57 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+PASS 4 unchanged terminal materials
+PASS stairs to east bridge 211 steps at (7.28, 5.85, 0.00)
+Before reading: E08,E11
+L01 at (7.28, 5.85, 0.00) focus L01
+image L01-shelf
+PASS L01 4 white spines and no stand
+image L01-text
+L03 at (0.00, 5.85, 7.28) focus L03
+image L03-shelf
+PASS L03 3 white spines and no stand
+image L03-text
+L02 at (-7.28, 5.85, 0.00) focus L02
+image L02-shelf
+PASS L02 4 white spines and no stand
+image L02-text
+After reload: E08,E11
+image loft-notes
+PASS notes reload, revisit and isolation
+image spine0
+image BOOK_01
+image drag
+PASS BOOK_01 cover, open, cover, turn, return
+image spine1
+image opened
+PASS BOOK_02 cover, open, cover, turn, return
+image spine2
+PASS BOOK_03 cover, open, cover, turn, return
+image spine3
+PASS BOOK_04 cover, open, cover, turn, return
+image spine4
+PASS BOOK_05 cover, open, cover, turn, return
+image spine5
+image BOOK_06
+PASS BOOK_06 cover, open, cover, turn, return
+image spine6
+PASS BOOK_07 cover, open, cover, turn, return
+image spine7
+PASS BOOK_08 cover, open, cover, turn, return
+image spine8
+PASS BOOK_09 cover, open, cover, turn, return
+PASS all covers
+image desk9
+PASS flat white desk 9
+image desk10
+PASS flat white desk 10
+image art-label
+PASS 7 white labels, art visit, receipt and signs
+PASS notice sheet
+PASS document E02
+PASS document E03
+PASS document E09
+image gate
+PASS notice, registration sheets, gate Y translation
+PASS council papers
+WHITE TEST COMPLETE

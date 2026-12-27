@@ -1,0 +1,614 @@
+{
+  "source": "橘色马.blend",
+  "source_horse_root": "Ivory",
+  "source_axis": "Blender: Z up, nose -X",
+  "normalized_blender_axis": "Z up, nose -Y",
+  "fbx_axis": "FBX exporter -Z forward convention and +Y up, nose geometry +Z",
+  "unity_axis_expected": "+Y up, nose +Z. Confirm in the Unity importer with Bake Axis Conversion enabled.",
+  "original_scale_m_per_unit": 1.0,
+  "pivot_source": [
+    0.063342,
+    0.0,
+    0.0
+  ],
+  "source_mesh_bounds_blender": {
+    "min": [
+      -1.420007,
+      -0.534498,
+      0.0
+    ],
+    "max": [
+      1.54669,
+      0.534498,
+      2.916168
+    ],
+    "size": [
+      2.966697,
+      1.068995,
+      2.916168
+    ]
+  },
+  "normalized_mesh_bounds_blender": {
+    "min": [
+      -0.534498,
+      -1.483348,
+      0.0
+    ],
+    "max": [
+      0.534498,
+      1.483348,
+      2.916168
+    ],
+    "size": [
+      1.068995,
+      2.966697,
+      2.916168
+    ]
+  },
+  "expected_mesh_bounds_unity_size": [
+    1.068995,
+    2.916168,
+    2.966697
+  ],
+  "counts": {
+    "parts": 53,
+    "vertices": 19672,
+    "polygons": 27665,
+    "triangles": 34760
+  },
+  "material_source": "Solid color from each original Principled BSDF Base Color. Roughness and metallic defaults recorded for Unity material remapping.",
+  "materials": [
+    {
+      "name": "Ivory · 奶油卷发",
+      "base_color_linear_RGBA": [
+        1.0,
+        0.806952,
+        0.57758,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FFE8C8",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 卷发接缝",
+      "base_color_linear_RGBA": [
+        0.806952,
+        0.590619,
+        0.391572,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#E8CAA8",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 杏色暗边",
+      "base_color_linear_RGBA": [
+        0.783538,
+        0.508881,
+        0.287441,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#E5BD92",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 发卷内径",
+      "base_color_linear_RGBA": [
+        0.520996,
+        0.274677,
+        0.109462,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#BF8F5D",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 柑橙",
+      "base_color_linear_RGBA": [
+        0.938686,
+        0.219526,
+        0.002463,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#F88108",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Silk · 蜜棕蹄壁",
+      "base_color_linear_RGBA": [
+        0.502886,
+        0.132868,
+        0.019382,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#BC6626",
+      "roughness": 0.76,
+      "metallic": 0.0
+    },
+    {
+      "name": "Silk · 焦糖蹄缘",
+      "base_color_linear_RGBA": [
+        0.296138,
+        0.08022,
+        0.015996,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#945022",
+      "roughness": 0.8,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 眼神光",
+      "base_color_linear_RGBA": [
+        1.0,
+        0.896269,
+        0.617207,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FFF3CE",
+      "roughness": 0.3,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 金橙",
+      "base_color_linear_RGBA": [
+        1.0,
+        0.278894,
+        0.00196,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FF9006",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 赭橙",
+      "base_color_linear_RGBA": [
+        0.83077,
+        0.174647,
+        0.001148,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#EB7404",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Silk · 内耳-1",
+      "base_color_linear_RGBA": [
+        0.396755,
+        0.059511,
+        0.002428,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#A94508",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 象牙纱",
+      "base_color_linear_RGBA": [
+        0.973445,
+        0.799103,
+        0.584078,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FCE7C9",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 折面",
+      "base_color_linear_RGBA": [
+        0.887923,
+        0.693872,
+        0.473531,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#F2D9B7",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 米白滚边",
+      "base_color_linear_RGBA": [
+        1.0,
+        0.871367,
+        0.665387,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FFF0D5",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 珍珠绸",
+      "base_color_linear_RGBA": [
+        1.0,
+        0.871367,
+        0.686685,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FFF0D8",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 折光",
+      "base_color_linear_RGBA": [
+        1.0,
+        0.896269,
+        0.745404,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FFF3E0",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 麦芽褶影",
+      "base_color_linear_RGBA": [
+        0.822786,
+        0.571125,
+        0.332452,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#EAC79C",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 织锦底",
+      "base_color_linear_RGBA": [
+        0.814847,
+        0.545724,
+        0.291771,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#E9C393",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 内折",
+      "base_color_linear_RGBA": [
+        0.539479,
+        0.266356,
+        0.107023,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#C28D5C",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 砂金",
+      "base_color_linear_RGBA": [
+        0.745404,
+        0.445201,
+        0.212231,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#E0B27F",
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "name": "Ivory · 贝珠",
+      "base_color_linear_RGBA": [
+        1.0,
+        0.904661,
+        0.73791,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FFF4DF",
+      "roughness": 0.32,
+      "metallic": 0.1
+    },
+    {
+      "name": "Ivory · 贝珠底",
+      "base_color_linear_RGBA": [
+        0.871367,
+        0.637597,
+        0.337164,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#F0D19D",
+      "roughness": 0.46,
+      "metallic": 0.12
+    },
+    {
+      "name": "Ivory · 金丝",
+      "base_color_linear_RGBA": [
+        0.47932,
+        0.234551,
+        0.074214,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#B8854D",
+      "roughness": 0.51,
+      "metallic": 0.23
+    },
+    {
+      "name": "Ivory · 香槟绣线",
+      "base_color_linear_RGBA": [
+        0.693872,
+        0.412543,
+        0.171441,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#D9AC73",
+      "roughness": 0.51,
+      "metallic": 0.25
+    },
+    {
+      "name": "Ivory · 浅金",
+      "base_color_linear_RGBA": [
+        1.0,
+        0.745404,
+        0.366253,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FFE0A3",
+      "roughness": 0.43,
+      "metallic": 0.28
+    },
+    {
+      "name": "Silk · 内耳1",
+      "base_color_linear_RGBA": [
+        0.396755,
+        0.059511,
+        0.002428,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#A94508",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 下颌",
+      "base_color_linear_RGBA": [
+        0.83077,
+        0.174647,
+        0.001328,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#EB7404",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 眉骨",
+      "base_color_linear_RGBA": [
+        1.0,
+        0.266356,
+        0.005182,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FF8D10",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 颧骨",
+      "base_color_linear_RGBA": [
+        0.930111,
+        0.194618,
+        0.001523,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#F77A05",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 鼻翼亮面",
+      "base_color_linear_RGBA": [
+        0.896269,
+        0.215861,
+        0.002203,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#F38007",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 蜂蜜色口鼻",
+      "base_color_linear_RGBA": [
+        0.686685,
+        0.168269,
+        0.006512,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#D87213",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 鼻翼转折",
+      "base_color_linear_RGBA": [
+        0.571125,
+        0.141263,
+        0.008023,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#C76916",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 鼻窝",
+      "base_color_linear_RGBA": [
+        0.341914,
+        0.07036,
+        0.004025,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#9E4B0D",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 鼻孔",
+      "base_color_linear_RGBA": [
+        0.184475,
+        0.040915,
+        0.00274,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#773909",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 口角",
+      "base_color_linear_RGBA": [
+        0.177888,
+        0.029557,
+        0.004777,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#75300F",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 下唇",
+      "base_color_linear_RGBA": [
+        0.527115,
+        0.107023,
+        0.005605,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#C05C11",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 上睑",
+      "base_color_linear_RGBA": [
+        0.401978,
+        0.078187,
+        0.003347,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#AA4F0B",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 睫线",
+      "base_color_linear_RGBA": [
+        0.097587,
+        0.0185,
+        0.00274,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#582509",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 瞳孔",
+      "base_color_linear_RGBA": [
+        0.021219,
+        0.006512,
+        0.002203,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#281307",
+      "roughness": 0.39,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 虹膜",
+      "base_color_linear_RGBA": [
+        0.168269,
+        0.039546,
+        0.006512,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#723813",
+      "roughness": 0.38,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 琥珀",
+      "base_color_linear_RGBA": [
+        0.361307,
+        0.104616,
+        0.009721,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#A25B19",
+      "roughness": 0.4,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 下睑",
+      "base_color_linear_RGBA": [
+        0.564712,
+        0.132868,
+        0.006512,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#C66613",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 唇缘",
+      "base_color_linear_RGBA": [
+        0.376262,
+        0.088656,
+        0.003677,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#A5540C",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 鼻沟",
+      "base_color_linear_RGBA": [
+        0.332452,
+        0.084376,
+        0.003677,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#9C520C",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 眼头",
+      "base_color_linear_RGBA": [
+        0.187821,
+        0.043735,
+        0.015209,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#783B21",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "Amber · 眼尾",
+      "base_color_linear_RGBA": [
+        0.093059,
+        0.015996,
+        0.004777,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#56220F",
+      "roughness": 0.83,
+      "metallic": 0.0
+    }
+  ]
+}

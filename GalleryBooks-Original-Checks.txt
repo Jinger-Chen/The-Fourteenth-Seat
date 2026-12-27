@@ -1,0 +1,49 @@
+Tested at 1440 x 810 and 1024 x 768. Nine shelf positions, 18 Chinese and 18 English pages verified. 18 distinct openings, inspection, forward and reverse page turns, and five fixed footer slots verified. Shelf cues use [E], the title signs, book icon and a check after reading. The book advances on focus and retracts when the player moves away. Reading log reloaded. Two unique evidence keys.
+Council > Lift > Gallery > Library > Gallery > Lift > Council. Walked 42 spans. Blockers 14
+{
+    "stage": 1,
+    "readBooks": [
+        "BOOK_01",
+        "BOOK_02",
+        "BOOK_03",
+        "BOOK_04",
+        "BOOK_05",
+        "BOOK_06",
+        "BOOK_07",
+        "BOOK_08",
+        "BOOK_09"
+    ],
+    "viewedArt": [],
+    "evidence": [
+        "labor_manual",
+        "deliberation_code"
+    ]
+}
+Two table copies and three office screens verified. Each screen cycles through all nine titles. Round trip between the first screen and the horseshoe table verified. Reading a title again leaves the evidence count unchanged.
+42 sections, 985 mounted prints, 7 bilingual brass labels. No identical images within 5.3 m. Art inspection, zoom, revisit, save and mixed notebook passed at both resolutions.
+Portal clearance checked in both window sizes. 43 unique subjects across 42 bays. SIGHTLINES 42 bays, 985 prints, 0 near conflicts, 13 foreground occlusions. Foreground objects at the sampled eye positions include a horse, chairs, a table and a writing cabinet.
+Huiwen-MinchoGBK, IM Fell English and two weights of Alegreya loaded in the player at 1440 x 810 and 1024 x 768. Font notices checked against the build.
+Cabin only. MeshRenderers 1423 to 946 including both original chairs and the PH pendant. Box colliders 70 to 70, exterior mesh renderers 1164 to 1164. Both cameras use no cabin outline pass.
+Four original NoticeHeading signs. Matched all ten meshes against the dial, keycaps and overhead lamps. View cycling, active glyph and the four controls passed.
+Full frame sRGB luma standard deviation (8-bit) | mean absolute adjacent luma difference
+panel 56.30 -> 38.29  (-32.0%) | 5.69 -> 1.87
+door 56.24 -> 39.88  (-29.1%) | 8.69 -> 3.30
+roundtop 57.61 -> 47.51  (-17.5%) | 12.49 -> 7.44
+floor 49.98 -> 39.37  (-21.2%) | 6.69 -> 4.71
+chairs 58.88 -> 43.96  (-25.3%) | 6.42 -> 3.67
+bench 57.62 -> 42.76  (-25.8%) | 6.31 -> 3.38
+ph 62.36 -> 47.29  (-24.2%) | 10.93 -> 3.53
+room 47.69 -> 39.82  (-16.5%) | 7.45 -> 3.91
+Mean relative decrease, 8 equal-weight views: 24.0%
+Blue Night, matched full-resolution captures at three elevations. Warm pixels in the central facade between the two arched windows (R>110, G>78, R-B>24, G-B>4).
+window0 (621, 379 ,58x85) 1005 -> 274 . Changed pixels (>2/255 per channel) in sky, west tower, east tower: 0 0 0
+window1 (621, 318 ,58x85) 1039 -> 269 . Changed pixels (>2/255 per channel) in sky, west tower, east tower: 0 0 0
+window2 (621, 278 ,58x85) 1041 -> 234 . Changed pixels (>2/255 per channel) in sky, west tower, east tower: 0 0 0
+Lift integration passed. Golden Day and Jade Avenue full descents, Blue Night and Jade Avenue return, 4 controls, both seats, free look, 72 radial walks, door handoff, reading after arrival, return and reload of test notes.
+HOLD PASS short tap, sit, stand, button, crossing, release, continuous 0.8s
+RECEIPT ALIGN stamp (-3.23, 1.83, 22.56) tip (-2.50, 1.58, 22.29) miss mm 0.11
+RECEIPT PASS walk, look away, E, L, Esc, pointer, leave
+RECEIPT PAPER only 8 layers, size (0.63, 0.44, 0.03)
+DESK PASS no tray, rim or nameplate. Sheet at 1.6444
+GALLERY LOOK PASS 3/3 corridor, cabinet, mat, read, return
+Art edge audit passed for 985 placements, 43 subjects and 42 bays. Unchanged original files and print centers. Two individual paper margins excluded at 47 placements. Three modes checked at three bays.

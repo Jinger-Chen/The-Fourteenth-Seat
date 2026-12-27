@@ -1,0 +1,43 @@
+# Unity local imports, player builds and user preferences
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Bb]ee/
+/ExportedObj/
+/*.app/
+/*.apk
+/*.aab
+*.unitypackage.tmp
+# Generated editor and IDE files
+/.vs/
+/.idea/
+/.vscode/
+/.gradle/
+/*.csproj
+/*.sln
+/*.slnx
+/*.user
+/*.pidb
+/*.opendb
+/*.VC.db
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+# Local secrets and signing assets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.mobileprovision
+*.pem
+*.key

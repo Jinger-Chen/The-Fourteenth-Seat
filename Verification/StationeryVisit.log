@@ -1,0 +1,53 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+focus Office_3 BOOK_01 at (1.84, 0.94, -5.28) d=0.9813056 lens 56 to 29.97369
+PASS Office_3 nine covers, wrap, pointer, reverse, read, back and lens reset
+focus Office_1 BOOK_09 at (3.60, 0.94, 4.16) d=0.9488989 lens 56 to 29.00109
+image office
+PASS Office_1 nine covers, wrap, pointer, reverse, read, back and lens reset
+focus Office_2 BOOK_03 at (-5.44, 0.94, 1.04) d=0.9602884 lens 56 to 28.67185
+PASS Office_2 nine covers, wrap, pointer, reverse, read, back and lens reset
+focus Table_Reader BOOK_04 at (-1.81, 0.94, 4.62) d=1.102298 lens 56 to 34.24475
+image silver
+image table-next
+image table-reading
+PASS Table_Reader nine covers, wrap, pointer, reverse, read, back and lens reset
+PASS stairs to east bridge 211 steps at (7.28, 5.85, 0.00)
+Before reading: E08,E11
+L01 at (7.28, 5.85, 0.00) focus L01
+image L01-shelf
+image L01-text
+L03 at (0.00, 5.85, 7.28) focus L03
+image L03-shelf
+image letter-detail
+image L03-text
+L02 at (-7.28, 5.85, 0.00) focus L02
+image L02-shelf
+image L02-text
+After reload: E08,E11
+image loft-notes
+PASS notes reload, revisit and isolation
+image BOOK_01
+image drag
+PASS BOOK_01 cover, open, cover, turn, return
+image spine1
+image BOOK_02
+image opened
+PASS BOOK_02 cover, open, cover, turn, return
+image BOOK_03
+PASS BOOK_03 cover, open, cover, turn, return
+image BOOK_04
+PASS BOOK_04 cover, open, cover, turn, return
+image spine4
+image BOOK_05
+PASS BOOK_05 cover, open, cover, turn, return
+image spine5
+image BOOK_06
+PASS BOOK_06 cover, open, cover, turn, return
+image BOOK_07
+PASS BOOK_07 cover, open, cover, turn, return
+image BOOK_08
+PASS BOOK_08 cover, open, cover, turn, return
+image BOOK_09
+PASS BOOK_09 cover, open, cover, turn, return
+PASS all covers

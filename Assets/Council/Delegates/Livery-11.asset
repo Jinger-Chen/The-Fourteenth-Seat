@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!28 &2800000
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Livery-11
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 64
+  m_Height: 1
+  m_CompleteImageSize: 256
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 0
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 1
+    m_WrapV: 1
+    m_WrapW: 1
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 256
+  _typelessdata: eee0d0ffd1c5b7ffc1b5a8ff948b81ff513930ff3e2e36ff291e24fffff3ceff5e443aff4d362eff32231effe1d8ceff916079ffceb1adffcab5b5ffe8ddd0ffae8b98ff80546affa29c94ffcb9b7dfffff6e4fff2dab7ffac895dffddb178ffebbc80ff32231eff4d362eff5e443aff50382fff4e372eff453029ff3e2b24ff291d18ff160f0dff120d0bff382721ff2e201bff0f0b09ff281307ff723813ffa25b19ff392822ff2c1f1aff281c18ff201613ff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff160f0dff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 

@@ -1,0 +1,33 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+Starting
+Entered 穹顶书库 transition False
+Table 02 (-3.80, 0.83, -3.17) (0.62, 0.62, 0.62) slots 5
+PASS 9 raised signs on 穹顶书库 复古筒式吸尘器 · 慧骃文铭牌 160/160/160/140/160/160/160/160/140
+image table02
+image detail
+Table 03 (6.12, 0.83, -0.97) (0.91, 0.91, 0.91) slots 5
+PASS 9 raised signs on 穹顶书库 复古筒式吸尘器 · 慧骃文铭牌 160/160/160/140/160/160/160/160/140
+image table03
+Entered 照片拱廊 transition False
+PASS original library mesh 8244 vertices / 4272 triangles / 5 finishes. Motor located on canister
+PASS 9 raised signs on 照片拱廊 复古筒式吸尘器 · 慧骃文铭牌 160/160/160/140/160/160/160/160/140
+image yield
+image pass
+PASS passage and right of way
+image wide0
+image wide55
+Stroke 21.04759 - 21.30001 max hand error 1.907349E-06
+image side
+image front
+image canister
+image label
+PASS X, stow wand, stop motor, read equipment label and return
+image draw
+image point
+PASS Y-09 receives drawing and points to register
+PASS solid canister and walk past cleaner
+PASS roster and receipt accessible
+image westPlate
+image west
+CLEANER TEST COMPLETE

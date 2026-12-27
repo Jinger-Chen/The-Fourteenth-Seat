@@ -1,0 +1,22 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+0 穹顶书库 welcome
+PASS A in hall, local displacement (0.000, 0.000, 0.000)
+PASS LeftArrow in hall, local displacement (-0.375, 0.000, 0.000)
+PASS RightArrow in hall, local displacement (0.450, 0.000, 0.000)
+PASS UpArrow in hall, local displacement (0.000, -0.041, 0.448)
+PASS DownArrow in hall, local displacement (0.000, 0.034, -0.374)
+PASS X -> welcome
+PASS A -> topics
+topic cursor 0 -> 1
+topic cursor 1 -> 0
+PASS B -> walk
+direct load 照片拱廊
+1 照片拱廊 dock
+image gate-locked
+click at sign, open=False
+E at sign, open=False
+X at sign, open=False
+image gate-read
+PASS Y opened translation: 可以通行
+PASS B closed translation

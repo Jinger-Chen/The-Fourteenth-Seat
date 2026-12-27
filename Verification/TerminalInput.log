@@ -1,0 +1,19 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+focus Office_1 BOOK_09 at (3.60, 0.94, 4.16)
+PASS Office_1 nine records, wrap, pointer, reverse, read and back
+focus Office_2 BOOK_03 at (-5.44, 0.94, 1.04)
+PASS Office_2 nine records, wrap, pointer, reverse, read and back
+focus Office_3 BOOK_01 at (1.84, 0.94, -5.28)
+PASS Office_3 nine records, wrap, pointer, reverse, read and back
+focus Table_Reader BOOK_04 at (-1.81, 0.94, 4.62)
+image table-without-overlay
+image table-catalogue
+PASS Table_Reader nine records, wrap, pointer, reverse, read and back
+ready BOOK_04
+Right -> BOOK_05
+image table-next
+Y -> BOOK_05
+image table-reading
+B -> BOOK_05
+PASS table keyboard

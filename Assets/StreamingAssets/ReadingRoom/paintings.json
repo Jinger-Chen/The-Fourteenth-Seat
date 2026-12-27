@@ -1,0 +1,130 @@
+{
+  "works": [
+    {
+      "id": "ART_01",
+      "image": 1,
+      "title": "文明的继承者",
+      "en": "The Heirs of Civilization",
+      "room": "主廊 · 入口左侧",
+      "location": "Main gallery · left of the entrance",
+      "caption": "本作品纪念慧骃从被描绘的对象转变为历史叙述主体的过程。",
+      "english": "This portrait marks the moment the Houyhnhnms began to tell their own history.",
+      "detail": "两只前蹄交叠在画框下沿。沿着身后的河道看去，找不到一位骑手。",
+      "detailEn": "Two forehooves rest one over the other at the edge of the frame. Follow the river into the hills. There is no rider in sight.",
+      "signs": [
+        "arch",
+        "hold",
+        "leaf",
+        "mirror"
+      ]
+    },
+    {
+      "id": "ART_02",
+      "image": 7,
+      "title": "秩序的建立",
+      "en": "The Establishment of Order",
+      "room": "主廊 · 双马像",
+      "location": "Main gallery · double portrait",
+      "caption": "文明的形成，始于每一个个体对自身位置与职责的认识。",
+      "english": "Civilization begins when each of us knows our place and our duties.",
+      "detail": "两匹马并肩站在白屋前。三根叉齿朝上，屋顶的尖角正好落在两张脸之间。谁在屋里？",
+      "detailEn": "Two horses stand shoulder to shoulder. The fork points up. The roof peaks between their faces. Who is inside the house?",
+      "signs": [
+        "brace",
+        "volume",
+        "countermark",
+        "leaf"
+      ]
+    },
+    {
+      "id": "ART_03",
+      "image": 5,
+      "title": "理性的胜利",
+      "en": "The Triumph of Reason",
+      "room": "主廊 · 马蹄桌对面",
+      "location": "Main gallery · opposite the horseshoe table",
+      "caption": "理性使我们不必通过力量证明自身的优越。",
+      "english": "Reason frees us from having to prove our superiority by force.",
+      "detail": "红披风被风卷起，前蹄高高举过山脊。画家为什么要用出征的姿态来表现理性？",
+      "detailEn": "The wind catches a red cloak. A forehoof rises above the ridge. Why did the painter choose the pose of a commander to depict reason?",
+      "signs": [
+        "strike",
+        "track",
+        "hold",
+        "arch"
+      ]
+    },
+    {
+      "id": "ART_04",
+      "image": 3,
+      "title": "同席者",
+      "en": "The Companions",
+      "room": "西廊 · 双椅对面",
+      "location": "West gallery · opposite the paired chairs",
+      "caption": "花冠下的白马直视着你。黑猫和小猴从它的双肩后探出头来。",
+      "english": "A white horse looks straight at you from beneath a crown of flowers. A cat and a monkey peer over its shoulders.",
+      "detail": "三双眼睛都望向画外，只有白马穿着礼服。若把两侧裁去，这幅画会少掉谁的目光？",
+      "detailEn": "Three pairs of eyes look out of the frame. Only the horse wears formal dress. Whose gaze would be lost if the edges were trimmed?",
+      "signs": [
+        "mirror",
+        "ribbon",
+        "hold",
+        "leaf"
+      ]
+    },
+    {
+      "id": "ART_05",
+      "image": 2,
+      "title": "桥上的声音",
+      "en": "A Voice on the Bridge",
+      "room": "西廊 · 北端转角",
+      "location": "West gallery · northern bend",
+      "caption": "桥栏笔直地伸向远处，天和水却弯成了一圈圈声波。",
+      "english": "The railing runs straight into the distance. The sky and the water bend like waves of sound.",
+      "detail": "先看张开的嘴，再找桥尽头的两个身影。他们听到了吗？",
+      "detailEn": "Look at the open mouth, then at the two figures at the far end of the bridge. Did they hear it?",
+      "signs": [
+        "arch",
+        "mirror",
+        "ribbon",
+        "track"
+      ]
+    },
+    {
+      "id": "ART_06",
+      "image": 6,
+      "title": "同一种金色",
+      "en": "A Single Gold",
+      "room": "北廊 · 休息区对面",
+      "location": "North gallery · opposite the rest area",
+      "caption": "柠黄、深蓝和玫红把一匹马压成三块醒目的颜色，连鬃毛也像从纸上剪下来的一样。",
+      "english": "Lemon yellow, deep blue and rose reduce the horse to three blocks of colour. Even the mane looks cut from paper.",
+      "detail": "从走廊的另一头也能认出这张脸。走近后，你能说出它和别的马有什么不同吗？",
+      "detailEn": "You can recognize this face from the far end of the gallery. Up close, what distinguishes this horse from any other?",
+      "signs": [
+        "volume",
+        "threshold",
+        "leaf",
+        "strike"
+      ]
+    },
+    {
+      "id": "ART_07",
+      "image": 4,
+      "title": "风停在衣领之外",
+      "en": "The Wind Stops at the Collar",
+      "room": "东廊 · 阅读角以北",
+      "location": "East gallery · north of the reading nook",
+      "caption": "蓝色衣领熨得笔直，背后的云纹却打着旋。画中马把头微微偏向一边。",
+      "english": "The blue collar is pressed straight. Behind it, clouds curl into spirals. The sitter turns slightly away.",
+      "detail": "仔细看鬃毛的末梢。它们顺着云的方向飘起，越过了衣领划出的边界。",
+      "detailEn": "Look at the tips of the mane. They follow the wind in the clouds, lifting clear of the line drawn by the collar.",
+      "signs": [
+        "ribbon",
+        "hold",
+        "threshold",
+        "brace"
+      ]
+    }
+  ]
+}

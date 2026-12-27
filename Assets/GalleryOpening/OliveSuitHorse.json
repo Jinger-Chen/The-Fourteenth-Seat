@@ -1,0 +1,554 @@
+{
+  "source": "慧骃国_双马修订.blend",
+  "source_horse_root": "01 橄榄西装马",
+  "source_axis": "Blender: Z up, nose -X",
+  "normalized_blender_axis": "Z up, nose -Y",
+  "fbx_axis": "FBX exporter -Z forward convention and +Y up, nose geometry +Z",
+  "unity_axis_expected": "+Y up, nose +Z. Confirm in the Unity importer with Bake Axis Conversion enabled.",
+  "original_scale_m_per_unit": 1.0,
+  "pivot_source": [
+    -0.001399,
+    0.0,
+    0.0
+  ],
+  "source_mesh_bounds_blender": {
+    "min": [
+      -1.503751,
+      -0.5,
+      0.0
+    ],
+    "max": [
+      1.500952,
+      0.5,
+      2.979012
+    ],
+    "size": [
+      3.004703,
+      1.0,
+      2.979012
+    ]
+  },
+  "normalized_mesh_bounds_blender": {
+    "min": [
+      -0.5,
+      -1.502351,
+      0.0
+    ],
+    "max": [
+      0.5,
+      1.502351,
+      2.979012
+    ],
+    "size": [
+      1.0,
+      3.004703,
+      2.979012
+    ]
+  },
+  "expected_mesh_bounds_unity_size": [
+    1.0,
+    2.979012,
+    3.004703
+  ],
+  "counts": {
+    "parts": 44,
+    "vertices": 2023,
+    "polygons": 1956,
+    "triangles": 3878
+  },
+  "material_source": "Solid color from each original Principled BSDF Base Color. Roughness and metallic defaults recorded for Unity material remapping.",
+  "materials": [
+    {
+      "name": "铜扣",
+      "base_color_linear_RGBA": [
+        0.278894,
+        0.174647,
+        0.05448,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#907442",
+      "roughness": 0.78,
+      "metallic": 0.16
+    },
+    {
+      "name": "橄榄呢 · 压缝",
+      "base_color_linear_RGBA": [
+        0.082283,
+        0.056128,
+        0.021219,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#514328",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "马蹄",
+      "base_color_linear_RGBA": [
+        0.08022,
+        0.045186,
+        0.025187,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#503C2C",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "蹄壁",
+      "base_color_linear_RGBA": [
+        0.107023,
+        0.064803,
+        0.035601,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#5C4835",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗毛",
+      "base_color_linear_RGBA": [
+        0.40724,
+        0.097587,
+        0.020289,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#AB5827",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗毛 · 背光",
+      "base_color_linear_RGBA": [
+        0.318547,
+        0.061246,
+        0.012286,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#99461D",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗毛 · 明面",
+      "base_color_linear_RGBA": [
+        0.48515,
+        0.124772,
+        0.022174,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#B96329",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "白斑",
+      "base_color_linear_RGBA": [
+        0.947307,
+        0.863157,
+        0.723055,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#F9EFDD",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 眼神光",
+      "base_color_linear_RGBA": [
+        1.0,
+        0.896269,
+        0.617207,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FFF3CE",
+      "roughness": 0.3,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 耳内暖影",
+      "base_color_linear_RGBA": [
+        0.23074,
+        0.039546,
+        0.009721,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#843819",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 耳蜗",
+      "base_color_linear_RGBA": [
+        0.097587,
+        0.020289,
+        0.005182,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#582710",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 耳尖",
+      "base_color_linear_RGBA": [
+        0.584078,
+        0.177888,
+        0.038204,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#C97537",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "镜框 · 玳瑁",
+      "base_color_linear_RGBA": [
+        0.097587,
+        0.029557,
+        0.01096,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#58301B",
+      "roughness": 0.46,
+      "metallic": 0.05
+    },
+    {
+      "name": "镜框 · 磨边",
+      "base_color_linear_RGBA": [
+        0.177888,
+        0.056128,
+        0.017642,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#754324",
+      "roughness": 0.47,
+      "metallic": 0.05
+    },
+    {
+      "name": "细棉衬衫",
+      "base_color_linear_RGBA": [
+        0.973445,
+        0.887923,
+        0.768151,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#FCF2E3",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "衣领内衬",
+      "base_color_linear_RGBA": [
+        0.775822,
+        0.665387,
+        0.520996,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#E4D5BF",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "橄榄呢",
+      "base_color_linear_RGBA": [
+        0.177888,
+        0.122139,
+        0.042311,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#75623A",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "橄榄呢 · 背光",
+      "base_color_linear_RGBA": [
+        0.168269,
+        0.109462,
+        0.036889,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#725D36",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "橄榄呢 · 朝光",
+      "base_color_linear_RGBA": [
+        0.242281,
+        0.158961,
+        0.05448,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#876F42",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "翻领",
+      "base_color_linear_RGBA": [
+        0.215861,
+        0.141263,
+        0.045186,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#80693C",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "鬃尾",
+      "base_color_linear_RGBA": [
+        0.171441,
+        0.040915,
+        0.009721,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#733919",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "鬃尾 · 暗面",
+      "base_color_linear_RGBA": [
+        0.104616,
+        0.027321,
+        0.008023,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#5B2E16",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "鬃尾 · 明面",
+      "base_color_linear_RGBA": [
+        0.254152,
+        0.061246,
+        0.015209,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#8A4621",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "领带 · 海军蓝",
+      "base_color_linear_RGBA": [
+        0.013702,
+        0.051269,
+        0.141263,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#1F4069",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "领带 · 缎面",
+      "base_color_linear_RGBA": [
+        0.029557,
+        0.095307,
+        0.234551,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#305785",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "领带 · 折面",
+      "base_color_linear_RGBA": [
+        0.009721,
+        0.03434,
+        0.093059,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#193456",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "下颌",
+      "base_color_linear_RGBA": [
+        0.346704,
+        0.076185,
+        0.016807,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#9F4E23",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "口鼻 · 鼻梁",
+      "base_color_linear_RGBA": [
+        0.278894,
+        0.124772,
+        0.05448,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#906342",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "口鼻色",
+      "base_color_linear_RGBA": [
+        0.184475,
+        0.095307,
+        0.043735,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#77573B",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 鼻翼",
+      "base_color_linear_RGBA": [
+        0.141263,
+        0.057805,
+        0.025187,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#69442C",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 鼻孔内缘",
+      "base_color_linear_RGBA": [
+        0.074214,
+        0.025187,
+        0.009134,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#4D2C18",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 鼻孔",
+      "base_color_linear_RGBA": [
+        0.019382,
+        0.008568,
+        0.004777,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#26170F",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "嘴线",
+      "base_color_linear_RGBA": [
+        0.021219,
+        0.01033,
+        0.005605,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#281A11",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "口唇",
+      "base_color_linear_RGBA": [
+        0.084376,
+        0.042311,
+        0.024158,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#523A2B",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "眼窝",
+      "base_color_linear_RGBA": [
+        0.198069,
+        0.05448,
+        0.013702,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#7B421F",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 睫线",
+      "base_color_linear_RGBA": [
+        0.029557,
+        0.009134,
+        0.005182,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#301810",
+      "roughness": 0.83,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 瞳仁",
+      "base_color_linear_RGBA": [
+        0.008568,
+        0.004391,
+        0.003035,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#170E0A",
+      "roughness": 0.36,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 虹膜",
+      "base_color_linear_RGBA": [
+        0.246201,
+        0.057805,
+        0.019382,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#884426",
+      "roughness": 0.38,
+      "metallic": 0.0
+    },
+    {
+      "name": "栗马 · 琥珀",
+      "base_color_linear_RGBA": [
+        0.434154,
+        0.135633,
+        0.038204,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#B06737",
+      "roughness": 0.44,
+      "metallic": 0.0
+    },
+    {
+      "name": "眼睑",
+      "base_color_linear_RGBA": [
+        0.093059,
+        0.030713,
+        0.01096,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#56311B",
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "name": "帽檐暗面",
+      "base_color_linear_RGBA": [
+        0.061246,
+        0.038204,
+        0.012286,
+        1.0
+      ],
+      "base_color_sRGB_hex": "#46371D",
+      "roughness": 0.78,
+      "metallic": 0.0
+    }
+  ]
+}

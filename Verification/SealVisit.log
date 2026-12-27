@@ -1,0 +1,18 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+PASS stairs to east bridge 211 steps at (7.28, 5.85, 0.00)
+Before reading: E08,E11
+L01 at (7.28, 5.85, 0.00) focus L01
+image L01-shelf
+image L01-text
+L03 at (0.00, 5.85, 7.28) focus L03
+image L03-shelf
+PASS printed seal on L03 1640x1056
+image letter-detail
+image L03-text
+L02 at (-7.28, 5.85, 0.00) focus L02
+image L02-shelf
+image L02-text
+After reload: E08,E11
+image loft-notes
+PASS notes reload, revisit and isolation

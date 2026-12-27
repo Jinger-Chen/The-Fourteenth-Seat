@@ -1,0 +1,5 @@
+作者：特里王。
+来源：https://huozi.cool/
+官网授权说明：https://huozi.cool/api/license-config
+作者官网授权说明：免费商用；允许修改
+本文件为来源记录，随附官网公开授权说明的原始 JSON。

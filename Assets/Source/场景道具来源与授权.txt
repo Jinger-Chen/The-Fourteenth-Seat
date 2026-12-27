@@ -1,0 +1,27 @@
+翻开的书 / Open Book：Quaternius，CC0 1.0
+https://poly.pizza/m/FsCIGEfTEs
+成组书本 / Books：CreativeTrio，CC0 1.0
+https://poly.pizza/m/dxt7dETAy9
+其余三组道具来自用户提供的《参考图建模 / Lowpoly版》：方形金属壶、壶杯托盘、PH 风格层叠灯。
+本场景调整了灰度、缩放、布置。保留蹄踏及其可见连杆，作为静态设计。吊灯没有启用发光，蹄踏开关单独放在地面。
+
+新增陈设（同一网格旋转 180° 成对放置）
+办公舱与吸尘器来自用户提供的 GLB。办公舱采用加长 15% 的展开版本，摆放缩放为 106%。
+地球仪 / Globe，CreativeTrio，CC0 1.0
+https://poly.pizza/m/Y4Dof9b2p5
+https://creativecommons.org/publicdomain/zero/1.0/
+统一尺寸和摆放。
+留声机 / Gramophone，Don Carson，CC-BY 3.0
+https://poly.pizza/m/9MZ0sCt1REv
+https://creativecommons.org/licenses/by/3.0/
+统一尺寸和摆放；号角改为缎面黄铜。
+沙漏 / Hour Glass，Poly by Google，CC-BY 3.0
+https://poly.pizza/m/0nA658LJlU7
+https://creativecommons.org/licenses/by/3.0/
+统一尺寸和摆放。
+
+马蹄桌轮廓参考：https://stockholmskallan.stockholm.se/post/30996
+马蹄桌与球形电视版
+球形电视来自用户提供的《SpaceAge_白金箔与串珠版》。红椅与半球拉绳台灯来自同批建模资产。
+
+三组陈设版：办公舱由加长 15% 的展开模型修整折板和接缝。三舱电脑均来自用户提供的白金箔与串珠版球形电视。两台复古筒式吸尘器分别移至马蹄桌。

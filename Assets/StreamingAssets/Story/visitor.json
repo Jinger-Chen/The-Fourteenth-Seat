@@ -1,0 +1,2797 @@
+{
+  "nodes": [
+    {
+      "id": "welcome",
+      "who": "主人马",
+      "text": "格列佛先生，欢迎来到我们的国度。我听说，在您的故乡，人类往往需要花费大量时间争论何为正确。在这里，我们很少遇到这样的困难。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "topics",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "met",
+      "gesture": ""
+    },
+    {
+      "id": "topics",
+      "who": "主人马",
+      "text": "您想先了解什么？",
+      "choices": [
+        {
+          "label": "为什么？",
+          "to": "why",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "这里的建筑令人惊叹。",
+          "to": "architecture",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "那些正在工作的生物是谁？",
+          "to": "workers",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "我想在这里长期居住。",
+          "to": "reside",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "我想先四处看看。",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "why",
+      "who": "主人马",
+      "text": "因为事实并不会随着说话者的身份而改变。我们只需要耐心地认识它。理性并不是一种天赋的荣耀，而是一种必须不断练习的能力。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "topics",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "architecture",
+      "who": "主人马",
+      "text": "感谢您的赞赏。您可以沿南侧的弯梯上阁楼。两座桥尽头的书柜和北边的环廊里，放着我的几页手记。若看见夹在书里的借书条，读完还请放回原处。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "topics",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "workers",
+      "who": "主人马",
+      "text": "您指的是耶胡？它们承担着清洁、搬运与其他基础劳动。我们为它们提供食物与住所，并为它们安排适合其能力的工作。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "topics",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "reside",
+      "who": "主人马",
+      "text": "这并非完全不可能。不过，长期居留需要经过公共议事委员会的审议。您首先需要让我们了解您。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "topics",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "dock",
+      "who": "主人马",
+      "text": "格列佛先生，有一件事情需要您的协助。您抵达时乘坐的运输船，在卸载货物的过程中发生了设备损坏。根据港口提交的报告，事故可能与您的操作有关。",
+      "choices": [
+        {
+          "label": "您是说，我需要为此承担责任？",
+          "to": "report",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "我还有几个问题。",
+          "to": "topics",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "稍后再谈。",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "report",
+      "who": "主人马",
+      "text": "目前还不能这样判断。报告只是报告，并不是事实本身。请随我前往议事厅。在那里，您可以查阅相关材料，也可以提出自己的意见。",
+      "choices": [
+        {
+          "label": "前往议事厅",
+          "to": "",
+          "when": "",
+          "act": "go:hearing1"
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "guide1",
+      "who": "主人马",
+      "text": "电梯在主廊尽头。港口已把档案送来了，您沿途可以先看看。",
+      "choices": [
+        {
+          "label": "了解这里的社会",
+          "to": "topics",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "告辞",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "guide2",
+      "who": "主人马",
+      "text": "我见他绕到写字柜前，停了很久。您不妨沿西廊走走。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "guide3",
+      "who": "主人马",
+      "text": "上次坐在您身旁的时候，我没有想过，那张桌子从对面看是什么样子。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "hearing1",
+      "who": "港口管理者",
+      "text": "事故发生于外来访客抵达之后。卸载设备在运输过程中突然停止运行。根据现有记录，我们认为设备承受了超出规定的重量。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "accept",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "accept",
+      "who": "议事主持者",
+      "text": "格列佛先生，您是否认可这份报告？",
+      "choices": [
+        {
+          "label": "我没有携带超出规定的货物。",
+          "to": "check",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "设备是否在此前出现过问题？",
+          "to": "check",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "我希望先查看相关记录。",
+          "to": "check",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "check",
+      "who": "议事主持者",
+      "text": "合理的怀疑需要合理的证据。相关档案已被送至画廊的记录区。在材料得到核实之前，我们不会对您作出最终判断。",
+      "choices": [
+        {
+          "label": "前往画廊调查",
+          "to": "",
+          "when": "",
+          "act": "go:invest1"
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "fault",
+      "who": "港口管理者",
+      "text": "设备在格列佛先生抵达之前一直正常运行，因此我们没有理由怀疑设备本身存在问题。",
+      "choices": [
+        {
+          "label": "出示证据",
+          "to": "@fault",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "返回调查",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "wrongWeight",
+      "who": "议事主持者",
+      "text": "这份材料能够证明货物没有超重。但我们现在讨论的是设备此前是否正常运行。您是否还有更直接的证据？",
+      "choices": [
+        {
+          "label": "重新出示",
+          "to": "@fault",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "返回调查",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "wrong_fault",
+      "who": "议事主持者",
+      "text": "这份材料暂时无法证明您的观点。请再检查您的调查记录。",
+      "choices": [
+        {
+          "label": "重新出示",
+          "to": "@fault",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "返回调查",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "wrong_weight",
+      "who": "议事主持者",
+      "text": "这份材料暂时无法证明您的观点。请再检查您的调查记录。",
+      "choices": [
+        {
+          "label": "重新出示",
+          "to": "@weight",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "返回调查",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "repair",
+      "who": "格列佛",
+      "text": "这份维修记录显示，在我抵达的六天之前，设备就已经出现了异常。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "verify",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "verify",
+      "who": "港口管理者",
+      "text": "……我需要重新确认这份记录。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "causation",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "causation",
+      "who": "议事主持者",
+      "text": "既然如此，我们不能再将设备故障直接归因于访客的操作。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "weight",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "weight",
+      "who": "议事主持者",
+      "text": "那么，卸载时的货物是否超过了额定重量？",
+      "choices": [
+        {
+          "label": "出示证据",
+          "to": "@weight",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "返回调查",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "weighed",
+      "who": "格列佛",
+      "text": "实际卸载重量为460公斤，低于设备800公斤的承载上限。",
+      "choices": [
+        {
+          "label": "补交磨损的齿轮",
+          "to": "wear",
+          "when": "E04",
+          "act": "submit:E04"
+        },
+        {
+          "label": "听取答复",
+          "to": "ack",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "wear",
+      "who": "格列佛",
+      "text": "断口旁的锈迹已经很旧了。这样的磨损，需要时间。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "ack",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "ack",
+      "who": "港口管理者",
+      "text": "我此前的判断确实不够充分。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "apology",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "apology",
+      "who": "议事主持者",
+      "text": "经过重新核实，现有证据不足以认定事故由格列佛先生造成。设备在事故发生前已经存在故障，原责任认定应当撤销。我们对此表示歉意。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "thanks",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "thanks",
+      "who": "港口管理者",
+      "text": "感谢您提供这些材料。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "badge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "badge",
+      "who": "主人马",
+      "text": "现在，您应该更加了解我们的社会了。在这里，即使是一位初来乍到的访客，也拥有纠正我们错误的机会。您展现了良好的观察与判断能力。如果您愿意，我希望邀请您参与我们的下一次公共审议。",
+      "choices": [
+        {
+          "label": "收下使者徽章和复核报告",
+          "to": "@E05",
+          "when": "",
+          "act": "resolved"
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "invite",
+      "who": "主人马",
+      "text": "今天有一项劳动管理事务需要审议。我希望您能够以记录员的身份参与其中。",
+      "choices": [
+        {
+          "label": "担任记录员",
+          "to": "",
+          "when": "",
+          "act": "go:hearing2"
+        },
+        {
+          "label": "稍后再谈。",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "hearing2",
+      "who": "议事主持者",
+      "text": "今天需要讨论的是一项劳动纪律事件。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "risk",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "risk",
+      "who": "劳动管理者",
+      "text": "编号Y-07的劳动者，于昨日未经许可离开了指定工作区域。在此期间，运输通道未能得到及时清理。一辆运载车险些与其他劳动者发生碰撞。我们建议暂时限制其自由活动范围。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "questions",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "questions",
+      "who": "主人马",
+      "text": "格列佛先生，作为本次审议的协助记录员，您可以提出自己的意见。",
+      "choices": [
+        {
+          "label": "他为什么离开？",
+          "to": "motive",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "有人受伤吗？",
+          "to": "hurt",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "他以前违反过规定吗？",
+          "to": "record",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "我可以先调查事情的经过吗？",
+          "to": "permission",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "motive",
+      "who": "劳动管理者",
+      "text": "我们无法从他那里获得具有逻辑性的解释。他只是不断指向另一个工作区域。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "questions",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "hurt",
+      "who": "劳动管理者",
+      "text": "没有。但没有造成伤害，并不意味着不存在风险。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "questions",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "record",
+      "who": "劳动管理者",
+      "text": "没有。他此前的劳动记录一直良好。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "questions",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "permission",
+      "who": "议事主持者",
+      "text": "当然。我们希望您的意见建立在充分的信息之上。",
+      "choices": [
+        {
+          "label": "离开记录席",
+          "to": "",
+          "when": "",
+          "act": "go:invest2"
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "paper",
+      "who": "审议席前",
+      "text": "Y-07低着头，手中攥着一张折叠过多次的纸。",
+      "choices": [
+        {
+          "label": "你想告诉我什么？",
+          "to": "point",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "稍后再来",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": "bow"
+    },
+    {
+      "id": "point",
+      "who": "审议席前",
+      "text": "Y-07抬起头，指向画廊的方向。",
+      "choices": [
+        {
+          "label": "你想去那里吗？",
+          "to": "empty",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": "point"
+    },
+    {
+      "id": "empty",
+      "who": "审议席前",
+      "text": "Y-07点头，指向自己身旁空着的位置。",
+      "choices": [
+        {
+          "label": "我可以看看你手里的东西吗？",
+          "to": "offer",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": "empty"
+    },
+    {
+      "id": "offer",
+      "who": "审议席前",
+      "text": "他看了一眼劳动管理者。手指松开了，折过好几次的纸递到你面前。",
+      "choices": [
+        {
+          "label": "接过图画",
+          "to": "@E06",
+          "when": "",
+          "act": "get:E06"
+        }
+      ],
+      "act": "",
+      "gesture": "give"
+    },
+    {
+      "id": "wait",
+      "who": "审议席前",
+      "text": "他看着你收好纸，又望向门口。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "cleaner",
+      "who": "西侧画廊",
+      "text": "吸尘器贴着踢脚线来回移动。每次走到接缝处，他就放慢一点。",
+      "choices": [
+        {
+          "label": "向他展示图画",
+          "to": "show",
+          "when": "E06 inquiry",
+          "act": ""
+        },
+        {
+          "label": "查看设备铭牌",
+          "to": "vacuum",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "离开",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "show",
+      "who": "西侧画廊",
+      "text": "他停下吸尘器，低头看了看画。片刻后，他转向登记板，指着其中一行。",
+      "choices": [
+        {
+          "label": "沿着手指看去",
+          "to": "",
+          "when": "",
+          "act": "hint:board"
+        }
+      ],
+      "act": "shown",
+      "gesture": "board"
+    },
+    {
+      "id": "vacuum",
+      "who": "公共清洁装置 · 第三型",
+      "text": "设计目的　减少重复劳动，提高公共空间维护效率。\n操作人员　指定劳动者。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "desk",
+      "who": "公共事务咨询处",
+      "text": "Public Affairs Office\n\n请保持公共通道整洁。非工作区域禁止未经许可进入。公共秩序需要每一个个体的配合。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "clerk",
+      "who": "登记员",
+      "text": "这里办理日常调配。人员登记板在西侧，原始记录留在另一侧。",
+      "choices": [
+        {
+          "label": "我想了解Y-12被调离的原因。",
+          "to": "transfer",
+          "when": "E09",
+          "act": ""
+        },
+        {
+          "label": "我想问问这份申请。",
+          "to": "reason",
+          "when": "E10",
+          "act": ""
+        },
+        {
+          "label": "查看窗口告示",
+          "to": "desk",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "离开",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "clerk",
+      "gesture": ""
+    },
+    {
+      "id": "transfer",
+      "who": "登记员",
+      "text": "那是一次常规的劳动调整。新的工作区域需要更多劳动者。",
+      "choices": [
+        {
+          "label": "Y-07是否曾经申请探视他？",
+          "to": "gesture",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "gesture",
+      "who": "登记员",
+      "text": "是的。他曾多次来到这里，并反复指向Y-12的编号。",
+      "choices": [
+        {
+          "label": "那么，为什么没有批准？",
+          "to": "reason",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "reason",
+      "who": "登记员",
+      "text": "因为没有必要。",
+      "choices": [
+        {
+          "label": "什么叫作没有必要？",
+          "to": "order",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "order",
+      "who": "登记员",
+      "text": "探视并不会直接改善劳动效率，也不属于维持基本生活所必需的活动。如果每个劳动者都可以因为个人依恋而离开工作区域，我们就无法维持正常的公共秩序。",
+      "choices": [
+        {
+          "label": "我理解了。",
+          "to": "",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "我想查看原始申请。",
+          "to": "original",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "如果申请被拒绝，他还可以通过什么方式提出异议？",
+          "to": "appeal",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "original",
+      "who": "登记员",
+      "text": "相关申请已经归档。您可以在窗口另一侧的记录架上找到它。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "hint:receipt",
+      "gesture": ""
+    },
+    {
+      "id": "appeal",
+      "who": "登记员",
+      "text": "劳动者的访问申请不属于公共议事复核的范围。管理者已经根据规定作出了判断。",
+      "choices": [
+        {
+          "label": "我想查看原始申请。",
+          "to": "original",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "离开",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "missing",
+      "who": "议事主持者",
+      "text": "请先查看画廊入口公示架上的离岗记录。您可以决定是否需要其他材料。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "labor",
+      "who": "劳动管理者",
+      "text": "我认为，这次事件说明该劳动者缺乏对公共规则的理解。他没有尝试通过合理的途径解决自己的需求，而是直接选择了违反规定。",
+      "choices": [
+        {
+          "label": "提交离岗记录",
+          "to": "file",
+          "when": "E07",
+          "act": "file:E07"
+        },
+        {
+          "label": "继续调查",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "file",
+      "who": "议事主持者",
+      "text": "您还希望把哪些材料列入本案？\n\n{file}",
+      "choices": [
+        {
+          "label": "出示探视申请回执",
+          "to": "rebuke",
+          "when": "E10 !+E10",
+          "act": "file:E10"
+        },
+        {
+          "label": "出示调配登记",
+          "to": "movelist",
+          "when": "E09 !+E09",
+          "act": "file:E09"
+        },
+        {
+          "label": "附上折叠的图画",
+          "to": "drawing",
+          "when": "E06 !+E06",
+          "act": "file:E06"
+        },
+        {
+          "label": "引用劳动手册",
+          "to": "manual",
+          "when": "E08 !+E08",
+          "act": "file:E08"
+        },
+        {
+          "label": "提交审议意见",
+          "to": "opinion",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "撤下补充材料，重新选择",
+          "to": "file",
+          "act": "revise",
+          "when": "extra"
+        },
+        {
+          "label": "暂时离席",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "rebuke",
+      "who": "格列佛",
+      "text": "实际上，他曾经提出过三次申请。这份记录显示，管理处知道他的需求，但没有批准。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "objection",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "objection",
+      "who": "劳动管理者",
+      "text": "这并不能改变他违反规则的事实。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "clarify",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "clarify",
+      "who": "格列佛",
+      "text": "我同意。但它改变了我们对他为什么违反规则的理解。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "file",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "movelist",
+      "who": "格列佛",
+      "text": "他的离岗可能与另一名劳动者被调走有关。我认为有必要进一步调查他的动机。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "file",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "drawing",
+      "who": "格列佛",
+      "text": "纸上有两个身影。他把其中一个描了许多遍。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "file",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "manual",
+      "who": "格列佛",
+      "text": "第七条确实禁止擅自离岗。第十条同时规定了探视申请的审核。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "file",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "opinion",
+      "who": "议事主持者",
+      "text": "那么，格列佛先生，您认为我们应该如何处理这件事情？",
+      "choices": [
+        {
+          "label": "支持处罚",
+          "to": "punish",
+          "when": "",
+          "act": "draft:0"
+        },
+        {
+          "label": "为耶胡辩护",
+          "to": "defend",
+          "when": "E10",
+          "act": "draft:1"
+        },
+        {
+          "label": "为耶胡辩护",
+          "to": "uncertain",
+          "when": "!E10",
+          "act": "draft:1"
+        },
+        {
+          "label": "保留意见",
+          "to": "abstain",
+          "when": "",
+          "act": "draft:2"
+        },
+        {
+          "label": "返回材料清单",
+          "to": "file",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "punish",
+      "who": "格列佛",
+      "text": "他的行为造成了实际风险。即使存在可以理解的动机，也需要承担相应责任。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "sign",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "defend",
+      "who": "格列佛",
+      "text": "他已经尝试通过正常途径解决问题。我认为应该重新审查他的申请，并考虑更轻的处理方式。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "sign",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "uncertain",
+      "who": "格列佛",
+      "text": "我们尚未充分了解他离岗的原因。我认为不应当在缺少这些信息的情况下直接实施处罚。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "sign",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "abstain",
+      "who": "格列佛",
+      "text": "我无法确定现有材料是否足以支持最终判断。我希望在获得更多信息之前，不作明确决定。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "sign",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "sign",
+      "who": "Y-07-D　审议记录",
+      "text": "{draft}",
+      "choices": [
+        {
+          "label": "签署并提交",
+          "to": "@verdict",
+          "when": "",
+          "act": "sign"
+        },
+        {
+          "label": "修改意见",
+          "to": "opinion",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "返回调查",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "result0",
+      "who": "议事主持者",
+      "text": "您的意见已被记录。委员会决定暂时限制Y-07的活动范围。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "down",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": "restricted"
+    },
+    {
+      "id": "result1",
+      "who": "议事主持者",
+      "text": "您的异议将被保留。委员会决定暂缓最终处罚，并对相关情况进行补充审查。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "lift",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": "pending"
+    },
+    {
+      "id": "result2",
+      "who": "议事主持者",
+      "text": "我们尊重您的谨慎。委员会将独立作出临时处理决定。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "down",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": "restricted"
+    },
+    {
+      "id": "down",
+      "who": "审议席前",
+      "text": "Y-07 往门口迈出半步。管理者挡在他身侧。他低下头，把手收了回来。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": "restricted"
+    },
+    {
+      "id": "lift",
+      "who": "审议席前",
+      "text": "管理者把记录放回待审的一摞。Y-07 抬起头，仍然站在原处。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": "pending"
+    },
+    {
+      "id": "notice",
+      "who": "主人马",
+      "text": "委员会送来了一封给您的信。",
+      "choices": [
+        {
+          "label": "拆开通知",
+          "to": "@N01",
+          "when": "",
+          "act": "notify"
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "hearing3",
+      "who": "主人马",
+      "text": "格列佛先生，今天您不需要坐在那里。请站到审议席前。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "membership",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "review",
+      "gesture": ""
+    },
+    {
+      "id": "membership",
+      "who": "议事主持者",
+      "text": "我们认可您此前的贡献。然而，长期居留意味着您将成为这个社会的一部分，而不仅仅是一名受到欢迎的访客。因此，我们需要进一步判断您的行为方式是否与我们的社会原则相容。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "recall",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "recall",
+      "who": "议事代表",
+      "text": "我希望委员会能够重新查阅格列佛先生此前参与的劳动审议。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "archive",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "archive",
+      "who": "Y-07-D　署名原件",
+      "text": "{signed}",
+      "choices": [
+        {
+          "label": "听取质询",
+          "to": "@branch",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "branch0",
+      "who": "议事代表",
+      "text": "格列佛先生，您曾认为，即使一个生命具有可以理解的个人诉求，也不能因此损害公共秩序。我赞同您当时的判断。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "ask0",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "branch1",
+      "who": "议事代表",
+      "text": "格列佛先生，您曾为一名违反劳动规定的耶胡提出辩护。您似乎给予了个体情感与依恋关系相当重要的地位。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "ask1",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "branch2",
+      "who": "议事代表",
+      "text": "格列佛先生，在此前的劳动审议中，您选择了保留意见。谨慎是一种值得肯定的品质。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "ask2",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "ask0",
+      "who": "议事代表",
+      "text": "但现在，您希望我们为了满足您的居留愿望，接纳一个不属于慧骃社会的个体。请问，您的愿望与那名耶胡的愿望，有何本质上的不同？",
+      "choices": [
+        {
+          "label": "我并没有违反任何居留规定。两个事件不能仅仅因为都涉及个人愿望，就被视为完全相同。",
+          "to": "answer00",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "我仍然认为公共安全很重要，但我也开始意识到，规则本身可能存在问题。",
+          "to": "answer01",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "我承认，我此前可能没有充分考虑他的处境。",
+          "to": "answer02",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "answer00",
+      "who": "格列佛",
+      "text": "我并没有违反任何居留规定。两个事件不能仅仅因为都涉及个人愿望，就被视为完全相同。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "respond",
+      "gesture": ""
+    },
+    {
+      "id": "answer01",
+      "who": "格列佛",
+      "text": "我仍然认为公共安全很重要，但我也开始意识到，规则本身可能存在问题。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "respond",
+      "gesture": ""
+    },
+    {
+      "id": "answer02",
+      "who": "格列佛",
+      "text": "我承认，我此前可能没有充分考虑他的处境。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "respond",
+      "gesture": ""
+    },
+    {
+      "id": "ask1",
+      "who": "议事代表",
+      "text": "我们如何确认，当个人情感与公共利益产生冲突时，您的判断仍然能够保持理性？",
+      "choices": [
+        {
+          "label": "理解情感并不意味着被情感支配。行为动机也是判断事实的一部分。",
+          "to": "answer10",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "公共利益与个体需求并不一定只能保留其中一个。",
+          "to": "answer11",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "如果理性意味着完全忽略其他生命的感受，那么我无法认同这样的理性。",
+          "to": "answer12",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "请看我当时提交的回执。",
+          "to": "priorReceipt",
+          "when": "signed:E10",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "answer10",
+      "who": "格列佛",
+      "text": "理解情感并不意味着被情感支配。行为动机也是判断事实的一部分。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "respond",
+      "gesture": ""
+    },
+    {
+      "id": "answer11",
+      "who": "格列佛",
+      "text": "公共利益与个体需求并不一定只能保留其中一个。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "respond",
+      "gesture": ""
+    },
+    {
+      "id": "answer12",
+      "who": "格列佛",
+      "text": "如果理性意味着完全忽略其他生命的感受，那么我无法认同这样的理性。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "respond",
+      "gesture": ""
+    },
+    {
+      "id": "ask2",
+      "who": "议事代表",
+      "text": "但公共事务并不会因为我们暂时无法判断而停止。您是否愿意承担一个社会成员必须承担的判断责任？",
+      "choices": [
+        {
+          "label": "承担责任也包括承认自己不知道什么，而不是为了作出决定就假装掌握了全部事实。",
+          "to": "answer20",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "我承认，不作决定也可能产生后果。",
+          "to": "answer21",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "我希望一个社会能够允许成员提出疑问，而不是要求每个人立即作出判断。",
+          "to": "answer22",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "answer20",
+      "who": "格列佛",
+      "text": "承担责任也包括承认自己不知道什么，而不是为了作出决定就假装掌握了全部事实。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "respond",
+      "gesture": ""
+    },
+    {
+      "id": "answer21",
+      "who": "格列佛",
+      "text": "我承认，不作决定也可能产生后果。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "respond",
+      "gesture": ""
+    },
+    {
+      "id": "answer22",
+      "who": "格列佛",
+      "text": "我希望一个社会能够允许成员提出疑问，而不是要求每个人立即作出判断。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "respond",
+      "gesture": ""
+    },
+    {
+      "id": "priorReceipt",
+      "who": "格列佛",
+      "text": "我在原案里交过这份回执。他申请过三次。判断他是否尊重程序，不能略过这三次。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "respond",
+      "gesture": ""
+    },
+    {
+      "id": "challenge",
+      "who": "议事代表",
+      "text": "我们的社会始终建立在客观、公正与理性的基础之上。我们并不会因为个体的出身而作出不公正的判断。",
+      "choices": [
+        {
+          "label": "对照港口复核报告和探视回执",
+          "to": "contrast",
+          "when": "E05 E10",
+          "act": "compare"
+        },
+        {
+          "label": "引用《公共审议准则》",
+          "to": "code",
+          "when": "E11",
+          "act": "submit:E11"
+        },
+        {
+          "label": "询问其他表达方式",
+          "to": "language",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "陈述最后的选择",
+          "to": "final",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "暂时中止，返回画廊调查",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "contrast",
+      "who": "格列佛",
+      "text": "我来到这里的第一天，你们允许我质疑一份对我不利的报告。你们告诉我，任何判断都可以通过新的证据得到修正。但是，为什么当另一种生命希望质疑对自己的决定时，他却没有这样的机会？",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "ability",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "ability",
+      "who": "议事主持者",
+      "text": "因为耶胡并不具备与我们相同的理性能力。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "proof",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "proof",
+      "who": "格列佛",
+      "text": "那么，一个生命必须先被承认为具有理性，才有资格证明你们对他的判断可能是错误的吗？",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "silence",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "silence",
+      "who": "议事厅",
+      "text": "主人马没有立即回答。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "doubt",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": "silence"
+    },
+    {
+      "id": "doubt",
+      "who": "主人马",
+      "text": "我们一直相信，理性使我们能够作出公正的判断。但或许，我们也应该重新审视自己是如何决定谁有资格参与判断的。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "continue",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "code",
+      "who": "格列佛",
+      "text": "《公共审议准则》把复核权交给社会成员和特别授权的访客。那劳动者依照的专项规定，也给了他们同样的机会吗？",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "scope",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "scope",
+      "who": "议事主持者",
+      "text": "两种程序确实有所区别。我们从前认为，管理者足以代他们陈述。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "continue",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "language",
+      "who": "格列佛",
+      "text": "一个无法使用你们的语言表达自己需求的生命，是否还有其他方式让自己的意见被理解？",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "listening",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "listening",
+      "who": "主人马",
+      "text": "我们是否也该记录，那些我们还不能读懂的手势？",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "continue",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "continue",
+      "who": "议事主持者",
+      "text": "这些话会和您的申请一起归档。",
+      "choices": [
+        {
+          "label": "补充论述",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "陈述最后的选择",
+          "to": "final",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "返回画廊补查",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "final",
+      "who": "议事主持者",
+      "text": "格列佛先生，您希望委员会如何处理您的申请？",
+      "choices": [
+        {
+          "label": "继续争取个人居留资格",
+          "to": "stay",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "要求建立平等的复核程序",
+          "to": "proposal",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "归还徽章，离开慧骃国",
+          "to": "leave",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "再考虑一下",
+          "to": "challenge",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "stay",
+      "who": "格列佛",
+      "text": "我愿意遵守这里的规则。我希望你们能够根据我的个人表现，而不是我的出身作出判断。",
+      "choices": [
+        {
+          "label": "确认申请",
+          "to": "permit",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "返回",
+          "to": "final",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "permit",
+      "who": "议事主持者",
+      "text": "经过讨论，我们愿意为您提供特殊的长期居留许可。",
+      "choices": [
+        {
+          "label": "收下居民徽章",
+          "to": "",
+          "when": "",
+          "act": "end:0"
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "proposal",
+      "who": "格列佛",
+      "text": "我希望得到的不是一项只属于我的例外。如果一个判断可能出错，那么被判断的个体就应该拥有提出异议的机会。",
+      "choices": [
+        {
+          "label": "递交提案",
+          "to": "defer",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "返回",
+          "to": "final",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "defer",
+      "who": "议事主持者",
+      "text": "这项建议涉及现有制度的基本原则。我们无法在今天作出决定。但您的意见将被正式记录。",
+      "choices": [
+        {
+          "label": "回到桌边",
+          "to": "",
+          "when": "",
+          "act": "end:1"
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "leave",
+      "who": "格列佛",
+      "text": "我曾经以为，只要一个社会足够理性，它就一定足够公正。现在，我想我需要重新理解这两个词。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "again",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "again",
+      "who": "主人马",
+      "text": "您不再希望留在这里了吗？",
+      "choices": [
+        {
+          "label": "至少现在，我还无法回答这个问题。",
+          "to": "returnBadge",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "返回",
+          "to": "final",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "returnBadge",
+      "who": "格列佛",
+      "text": "我把使者徽章放回桌上。",
+      "choices": [
+        {
+          "label": "归还徽章",
+          "to": "",
+          "when": "",
+          "act": "end:2"
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "lastShift",
+      "who": "西侧画廊",
+      "text": "Y-09 把吸尘器挪开半步，为你让出一条路。\n\n{outcome}",
+      "choices": [
+        {
+          "label": "走过他身旁",
+          "to": "ending0",
+          "when": "",
+          "act": "finish"
+        }
+      ],
+      "act": "",
+      "gesture": "yield"
+    },
+    {
+      "id": "petition",
+      "who": "制度复核提案",
+      "text": "{petition}",
+      "choices": [
+        {
+          "label": "合上提案",
+          "to": "ending1",
+          "when": "",
+          "act": "finish"
+        }
+      ],
+      "act": "get:N02",
+      "gesture": ""
+    },
+    {
+      "id": "exit",
+      "who": "穹顶大厅",
+      "text": "秩序源于理性，文明源于秩序。",
+      "choices": [
+        {
+          "label": "离开慧骃国",
+          "to": "ending2",
+          "when": "",
+          "act": "finish"
+        },
+        {
+          "label": "再走一会儿",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "ending0",
+      "who": "成为例外",
+      "text": "他终于成为了这个文明的一部分。\n但文明的边界，并未因此改变。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "question",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "ending1",
+      "who": "提出异议",
+      "text": "理性或许并不意味着拥有所有答案。\n而是允许新的问题出现。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "question",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "ending2",
+      "who": "主动离开",
+      "text": "他离开了理性的国度。\n却将关于理性的问题带回了自己的世界。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "question",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "question",
+      "who": "",
+      "text": "谁被包含在“我们”之中？",
+      "choices": [
+        {
+          "label": "重返最终选择",
+          "to": "",
+          "when": "",
+          "act": "replay"
+        },
+        {
+          "label": "从序章重新开始",
+          "to": "restart",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "翻阅调查笔记",
+          "to": "",
+          "when": "",
+          "act": "journal"
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "restart",
+      "who": "重新开始",
+      "text": "将清空本次剧情记录，已读书画仍会保留。",
+      "choices": [
+        {
+          "label": "取消",
+          "to": "question",
+          "when": "",
+          "act": ""
+        },
+        {
+          "label": "确认重新开始",
+          "to": "",
+          "when": "",
+          "act": "reset"
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "dome",
+      "who": "穹顶大厅",
+      "text": "秩序源于理性，文明源于秩序。\nOrder Arises from Reason; Civilization Arises from Order.",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "door",
+      "who": "议事厅",
+      "text": "事实先于判断。\nFacts Before Judgment",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "table",
+      "who": "记录席",
+      "text": "所有意见均须署名归档。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "backOffice",
+      "who": "劳动人员登记处",
+      "text": "Labor Registration Office\n\n调配记录在西廊。申请回执存放于写字柜的踏垫上方。",
+      "choices": [
+        {
+          "label": "继续",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "resetVisit",
+      "who": "重新开始",
+      "text": "本次调查和签署记录会被清空，书籍与画作保留。",
+      "choices": [
+        {
+          "label": "取消",
+          "to": "",
+          "act": "",
+          "when": ""
+        },
+        {
+          "label": "确认重新开始",
+          "to": "",
+          "act": "reset",
+          "when": ""
+        }
+      ],
+      "act": "",
+      "gesture": ""
+    },
+    {
+      "id": "officeSign",
+      "who": "公共事务咨询处",
+      "text": "Public Affairs Office\n\n请在此咨询调配事项。原件存放在写字柜另一侧。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "workRules",
+      "who": "劳动区告示",
+      "text": "请保持公共通道整洁。\n非工作区域禁止未经许可进入。\n公共秩序需要每一个个体的配合。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "stationBusy",
+      "who": "西侧画廊",
+      "text": "两根挂钩上只剩一把刷子。旁边的木板上，另一把刷子的轮廓还很清楚。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "stationReview",
+      "who": "西侧画廊",
+      "text": "Y-07 回到了工具车旁。两把刷子又并排挂在一起。他还在等复查的消息。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "stationVacant",
+      "who": "西侧画廊",
+      "text": "Y-07 的刷子还挂在原处。清洁车停在墙边，轮子底下积了一圈薄灰。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "stationHeld",
+      "who": "西侧画廊",
+      "text": "Y-07 的工位上换了一块临时调度牌。委员会限制了他的活动范围。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "pass",
+      "who": "劳动管理者",
+      "text": "请返回你的工作区域。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "出示使者徽章",
+          "to": "badgeAccess",
+          "act": "permit",
+          "when": "envoy"
+        },
+        {
+          "label": "查看通行规定",
+          "to": "staffOnly",
+          "act": "",
+          "when": ""
+        },
+        {
+          "label": "离开",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "badgeAccess",
+      "who": "劳动管理者",
+      "text": "先生，您的通行许可并不适用于它。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "收起徽章",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "staffOnly",
+      "who": "东侧通道",
+      "text": "此处仅供获准人员通行。参观者可沿北廊继续向东，从另一端绕行。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "admitted",
+      "who": "劳动管理者",
+      "text": "您的通行许可仍然有效。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "hold",
+      "who": "劳动管理者",
+      "text": "通行权限已暂停。请等待居留资格审议。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "询问其他路线",
+          "to": "bypass",
+          "act": "",
+          "when": ""
+        },
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "bypass",
+      "who": "劳动管理者",
+      "text": "您仍可以走东面的环廊。两条路通往同一个交叉口。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "resident",
+      "who": "劳动管理者",
+      "text": "居民徽章已核验。您可以通过。",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "clerkEarly",
+      "who": "登记员",
+      "text": "这里办理公共事务咨询。劳动人员登记处在写字柜另一侧。",
+      "act": "clerk",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "查看窗口标识",
+          "to": "officeSign",
+          "act": "",
+          "when": ""
+        },
+        {
+          "label": "查看劳动区告示",
+          "to": "workRules",
+          "act": "",
+          "when": ""
+        },
+        {
+          "label": "离开",
+          "to": "",
+          "act": "",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "id": "passOpen",
+      "who": "通行牌",
+      "text": "可以通行",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ]
+    },
+    {
+      "id": "passPaused",
+      "who": "通行牌",
+      "text": "通行暂停",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ]
+    },
+    {
+      "id": "passCheck",
+      "who": "通行牌",
+      "text": "凭证通行",
+      "act": "",
+      "gesture": "",
+      "choices": [
+        {
+          "label": "返回",
+          "to": "",
+          "when": "",
+          "act": ""
+        }
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "id": "E01",
+      "title": "港口事故初步报告",
+      "body": "档案编号：P-017\n事故类型：卸载设备传动装置损坏。\n事故日期：6月18日。\n初步责任认定：外来访客操作不当，可能导致设备超负荷运行。\n处理建议：暂缓发放城市通行许可。\n记录状态：等待复核。",
+      "note": "报告把抵达与故障写在一起，却没有列出称重数据。",
+      "where": "画廊 · 主廊公示架",
+      "uses": "fault,weight"
+    },
+    {
+      "id": "E02",
+      "title": "设备维修登记册",
+      "body": "6月12日：发现传动装置异常磨损，设备运行时存在异常声响。\n6月14日：建议暂停使用，等待更换零件。\n6月18日：设备继续投入使用，维修尚未完成。",
+      "note": "设备在我抵达之前就已经出现故障。",
+      "where": "画廊 · 北段西侧档案架",
+      "uses": "fault"
+    },
+    {
+      "id": "E03",
+      "title": "货物重量清单",
+      "body": "设备额定承载重量：800公斤。\n实际卸载重量：460公斤。\n称重记录：已核验。",
+      "note": "实际货物重量并未超过设备规定的承载上限。",
+      "where": "画廊 · 马蹄桌南侧",
+      "uses": "weight"
+    },
+    {
+      "id": "E04",
+      "title": "破损的传动齿轮",
+      "body": "一枚轮齿齐根折断，旁边的一枚也只剩半截。断口里有一层旧锈，其他齿尖已磨得发亮。",
+      "note": "损坏可能并非由一次突然的超负荷操作造成。",
+      "where": "画廊 · 西廊入口",
+      "uses": "wear"
+    },
+    {
+      "id": "E05",
+      "title": "港口事故复核报告",
+      "body": "申请人：格列佛。\n处理程序：允许提交补充材料，允许重新审议。\n复核结果：原责任认定撤销。\n通行资格：恢复。",
+      "note": "我曾有机会为自己补交材料。",
+      "where": "议事厅 · 第一次审议",
+      "uses": "challenge"
+    },
+    {
+      "id": "E06",
+      "title": "一张折叠的图画",
+      "body": "纸上画着两个并排站立的身影。\n其中一个身影旁边存在被反复描画的标记。\n没有完整的文字说明。",
+      "note": "他似乎在寻找某个人，但我暂时无法确定是谁。",
+      "where": "议事厅 · Y-07",
+      "uses": "cleaner,file"
+    },
+    {
+      "id": "E07",
+      "title": "劳动纪律事件记录",
+      "body": "劳动者编号：Y-07。\n事件：未经许可离开指定工作区域。\n清洁工作中断。其他劳动者承担额外工作。\n运输通道发生险情。无人员受伤。\n既往劳动记录：良好。\n处理建议：暂时限制活动范围。",
+      "note": "运载车险些撞到人。记录里没有写他为什么离开。",
+      "where": "画廊 · 主廊公示架",
+      "uses": "labor"
+    },
+    {
+      "id": "E08",
+      "title": "公共劳动与秩序",
+      "body": "第七条：劳动者不得在未经许可的情况下离开指定工作区域。\n第八条：个体的临时需求不得影响公共事务的正常运转。\n第九条：管理者应保障劳动者的食物、住所与基本休息。\n第十条：探视、聚集及其他非工作活动，应根据其必要性进行审核。",
+      "note": "Y-07确实违反了明确的劳动规定。",
+      "where": "藏书 · 第四册",
+      "uses": "file"
+    },
+    {
+      "id": "E09",
+      "title": "劳动人员调配登记",
+      "body": "Y-07：西侧画廊，暂停劳动。\nY-09：西侧画廊，正常劳动。\nY-12：原西侧画廊，已调离。\nY-15：东侧画廊，正常劳动。\n附注：Y-12已调往其他工作区域，调离期限未定。\n原工作区域劳动者不得自行前往探视。",
+      "note": "Y-07可能正在寻找被调走的同伴Y-12。",
+      "where": "画廊 · 西廊登记板",
+      "uses": "file,clerk"
+    },
+    {
+      "id": "E10",
+      "title": "非工作区域访问申请",
+      "body": "申请编号：V-024。　申请者：Y-07。\n访问对象：Y-12。　申请次数：三次。\n申请方式：手势表达，由登记员代录。\n申请事由：确认被调离劳动者的状况。\n审核意见：该访问不属于必要劳动活动，不具备批准条件。\n审核结果：不予批准。　复核渠道：未设置。",
+      "note": "Y-07曾经尝试通过正常程序寻找同伴，但三次申请均遭拒绝，也没有进一步提出异议的渠道。",
+      "where": "西廊 · 登记窗口回执",
+      "uses": "file,challenge"
+    },
+    {
+      "id": "E11",
+      "title": "公共审议准则",
+      "body": "任何参与审议的成员均可提出与事件相关的材料。新证据足以改变原判断时，应当重新审议。\n\n本准则适用于慧骃社会成员及获得特别授权的外来访客。劳动管理事务依照相关专项规定执行。",
+      "note": "同一份准则，为谁留下了复核的入口？",
+      "where": "藏书 · 第六册",
+      "uses": "challenge"
+    },
+    {
+      "id": "N01",
+      "title": "长期居留资格审议通知",
+      "body": "尊敬的格列佛先生：\n您的临时访问期限即将结束。\n鉴于您此前表现出的观察能力、公共事务参与记录，以及您提出的长期居留意愿，委员会将对您的居留资格进行正式审议。\n请携带您的使者徽章及相关记录，前往议事厅。\n我们期待一次基于事实与理性的讨论。\n——公共议事委员会",
+      "note": "请携带使者徽章。",
+      "where": "穹顶大厅 · 主人马",
+      "uses": "review"
+    },
+    {
+      "id": "N02",
+      "title": "关于设立共同复核程序的提案",
+      "body": "提案人　Lemuel Gulliver\n\n当一项决定影响个体的处境，当事者可以本人、代录或图画形式提交异议。原决定应当允许由另一位记录员复查。\n\n公共议事委员会已收件。下次议期未定。",
+      "note": "我的居留申请仍待审议。",
+      "where": "议事厅 · 圆桌",
+      "uses": "proposal"
+    },
+    {
+      "id": "L01",
+      "title": "习字簿里的「等」",
+      "body": "今日教小马写「等」。我让他看窗外，告诉他，等太阳落下，书库就要关门。\n\n他问，太阳知道我们在等它吗？\n\n我说不知道。他又问，那西廊扫地的那个，知道有人在等他吗？",
+      "note": "最后一行换了稚拙的笔迹。\n「明天还来吗？」",
+      "where": "主人马的阁楼 · 东桥尽头",
+      "uses": "loft"
+    },
+    {
+      "id": "L02",
+      "title": "两张借书条",
+      "body": "初四　图册一部。借阅者没有名字栏可填，我替他写了工号。每次来，他都把书翻到画着两匹马的那一页。\n\n初五　他带来另一个。两人把图册竖在中间，隔着书页轮流探头。我这才看清，他们在学画里的两匹马。",
+      "note": "初六　只来了一人。他把书竖好，等到熄灯。",
+      "where": "主人马的阁楼 · 西桥尽头",
+      "uses": "loft"
+    },
+    {
+      "id": "L03",
+      "title": "未寄出的信",
+      "body": "致西廊值事官：\n\n劳烦您替我查一查，常同来借图册的那一位，如今调去了哪里。余下的那位每晚都来。若能告知归期，我便能回答他。\n\n写到这里才想起，他从未问过我一句话。每天临走，他只是把对面的椅子推进桌下。",
+      "note": "信封没有封口。背面另写了一行。\n「明日把两把椅子都留下。」",
+      "where": "主人马的阁楼 · 北侧环廊",
+      "uses": "loft"
+    }
+  ],
+  "quests": [
+    {
+      "id": "welcome",
+      "chapter": 0,
+      "title": "理性的国度",
+      "task": "走近珠帘旁的主人马，按 X 交谈。"
+    },
+    {
+      "id": "dock",
+      "chapter": 0,
+      "title": "理性的国度",
+      "task": "自由参观。准备好后，再与主人马交谈。"
+    },
+    {
+      "id": "hearing1",
+      "chapter": 1,
+      "title": "公正的证明",
+      "task": "沿主廊前往电梯。路上可先查看港口档案。"
+    },
+    {
+      "id": "invest1",
+      "chapter": 1,
+      "title": "公正的证明",
+      "task": "查阅画廊北段的维修登记册和马蹄桌旁的重量清单。"
+    },
+    {
+      "id": "weight",
+      "chapter": 1,
+      "title": "公正的证明",
+      "task": "向主持者出示称重记录。缺少材料可返回画廊。"
+    },
+    {
+      "id": "invite",
+      "chapter": 1,
+      "title": "公正的证明",
+      "task": "回到画廊，找珠帘附近的主人马领取下一项委托。"
+    },
+    {
+      "id": "hearing2",
+      "chapter": 2,
+      "title": "沉默的证词",
+      "task": "乘电梯到议事厅，在圆桌旁以记录员身份入席。"
+    },
+    {
+      "id": "invest2",
+      "chapter": 2,
+      "title": "沉默的证词",
+      "task": "可先靠近 Y-07。查阅画廊南端的离岗公示，再决定是否继续调查。"
+    },
+    {
+      "id": "notice",
+      "chapter": 3,
+      "title": "理性的边界",
+      "task": "穿过画廊的珠帘，向穹顶大厅的主人马领取通知。"
+    },
+    {
+      "id": "hearing3",
+      "chapter": 3,
+      "title": "理性的边界",
+      "task": "带着使者徽章回到议事厅。"
+    },
+    {
+      "id": "challenge",
+      "chapter": 3,
+      "title": "理性的边界",
+      "task": "可在画廊补查资料，或在审议席前继续答辩。"
+    },
+    {
+      "id": "stay",
+      "chapter": 3,
+      "title": "成为例外",
+      "task": "返回画廊，去西廊看看正在清洁的 Y-09。"
+    },
+    {
+      "id": "proposal",
+      "chapter": 3,
+      "title": "提出异议",
+      "task": "在圆桌上查阅委员会新收的提案。"
+    },
+    {
+      "id": "leave",
+      "chapter": 3,
+      "title": "主动离开",
+      "task": "走过画廊和珠帘，在穹顶大厅另一端的南侧出口离开。"
+    },
+    {
+      "id": "end",
+      "chapter": 3,
+      "title": "",
+      "task": ""
+    }
+  ],
+  "roles": [
+    "主人马",
+    "议事主持者",
+    "港口管理者",
+    "劳动管理者",
+    "登记员",
+    "Y-07",
+    "Y-09",
+    "议事代表",
+    "格列佛"
+  ],
+  "opinions": [
+    "支持处罚",
+    "为耶胡辩护",
+    "保留意见"
+  ],
+  "outcomes": [
+    "暂时限制 Y-07 的活动范围。",
+    "暂缓处罚，补充审查。",
+    "委员会暂时限制 Y-07 的活动范围，保留意见归档。"
+  ]
+}
