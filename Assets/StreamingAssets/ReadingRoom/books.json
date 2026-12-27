@@ -171,27 +171,27 @@
       "pages": [
         {
           "heading": "Work areas",
-          "text": "Workers must obtain permission before leaving their assigned work areas.\n\nSupervisors must keep public passageways clear and transport facilities in working order."
+          "text": "Article 7. Workers need permission to leave their assigned areas.\n\nArticle 8. Supervisors must keep passageways clear and transport facilities in working order."
         },
         {
           "heading": "Nonessential activities",
-          "text": "Visits, gatherings and other activities outside work are subject to review. Each must be judged on the grounds of necessity.\n\nSupervisors must provide workers with food, shelter and adequate rest."
+          "text": "Article 9. Supervisors must provide food, shelter and adequate rest.\n\nArticle 10. Visits, gatherings and other activities outside work are reviewed for necessity."
         }
       ],
       "evidence": "labor_manual",
-      "note": "Y-07 broke an explicit work rule.",
+      "note": "Y-07 had no permission to leave. Who was responsible for the passage that day?",
       "zh": {
         "title": "公共劳动与秩序",
         "credit": "公共劳动管理处",
-        "note": "Y-07确实违反了明确的劳动规定。",
+        "note": "Y-07 没有得到离岗许可。当天的通道由谁负责？",
         "pages": [
           {
             "heading": "工作区域",
-            "text": "劳动者不得在未经许可的情况下离开指定工作区域。\n\n管理者有义务保障公共通道与运输设施的正常运行。"
+            "text": "第七条：劳动者不得在未经许可的情况下离开指定工作区域。\n\n第八条：管理者有义务保障公共通道与运输设施的正常运行。"
           },
           {
             "heading": "非必要活动",
-            "text": "探视、聚集及其他非工作活动，应根据其必要性进行审核。\n\n管理者应保障劳动者的食物、住所与基本休息。"
+            "text": "第九条：管理者应保障劳动者的食物、住所与基本休息。\n\n第十条：探视、聚集及其他非工作活动，应根据其必要性进行审核。"
           }
         ],
         "zone": "主廊 · 候检区南侧"

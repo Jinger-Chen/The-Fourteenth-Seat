@@ -35,7 +35,7 @@ using System.Linq;
     public bool firstCaseResolved, hasEnvoyBadge, hasResidentBadge, residencyReviewStarted;
     public string secondCaseDecision="",secondCaseOutcome="",signedCaseRecord="",finalDecision="",endingType="";
     public int verdict=-1;
-    public bool showedDrawing, spokeToClerk, authorizedEast, sawPassage;
+    public bool showedDrawing, spokeToClerk, authorizedEast, sawPassage, comparedReceipt;
     public string workStatus="", eastAccess="";
 }
 
@@ -69,6 +69,8 @@ public sealed class VisitorStory
             throw new ArgumentException("Invalid visitor checkpoint");
         S.showedDrawing |= S.completedDialogueNodes.Contains("show")||S.hint=="board";
         S.spokeToClerk |= S.completedDialogueNodes.Contains("clerk");
+        S.comparedReceipt |= S.completedDialogueNodes.Contains("contrast")||
+            (Submitted("E10")&&!S.signedExhibits.Contains("E10"));
         RefreshGallery();
     }
     // Work assignments depend on the sealed record. Access depends on today's hearing.
@@ -81,32 +83,62 @@ public sealed class VisitorStory
         S.workStatus=S.verdict<0?(S.currentChapter<2?"working":"hearing"):
             S.verdict==1?"awaiting_review":S.verdict==0?"restricted":"committee_restriction";
         S.eastAccess=S.hasResidentBadge?"resident":
-            S.residencyReviewStarted&&string.IsNullOrEmpty(S.finalDecision)?"suspended":
+            S.residencyReviewStarted&&(string.IsNullOrEmpty(S.finalDecision)||S.finalDecision==Endings[1])?"suspended":
             S.hasEnvoyBadge?(S.authorizedEast?"authorized":"show_badge"):"public";
     }
     public void MarkPassage(){if(!S.sawPassage){S.sawPassage=true;Changed?.Invoke();}}
     public bool IsLoft(string key)=>Docs.TryGetValue(key,out var doc)&&doc.uses=="loft";
     public bool Has(string key)=>IsLoft(key)?S.loftRead.Contains(key):S.collectedEvidence.Contains(key);
     public bool Submitted(string key)=>S.submittedEvidence.Contains(key);
+    public bool HasPortPair=>Has("E02")&&Has("E03");
+    // Extra leads never change the documents required to give an opinion.
+    public string WestLead {
+        get {
+            if((Stage!="invest2"&&Stage!="challenge")||Has("E10"))return "";
+            if(S.hint=="receipt")return "E10";
+            if(Has("E09"))return "clerk";
+            if(S.showedDrawing||S.hint=="board")return "E09";
+            return Has("E06")?"y09":"";
+        }
+    }
     public string Task {
         get {
             if(Stage=="invest1"){
-                if(Has("E02")&&Has("E03"))return "回到议事厅，分别说明设备状况与货物重量。";
+                if(HasPortPair)return "两份记录已齐，可以在议事厅当场出示。";
                 if(Has("E02"))return "查阅马蹄桌南侧的货物重量清单。";
                 if(Has("E03"))return "查阅主廊北段西侧的设备维修登记册。";
             }
             if(Stage=="invest2"||Stage=="challenge"){
-                if(S.hint=="receipt"&&!Has("E10"))return "绕到写字柜前，站上踏垫，抬头查阅申请回执。";
-                if(S.hint=="board"&&!Has("E09"))return "沿着 Y-09 所指的方向，查看劳动人员登记板。";
-                if(Stage=="invest2"&&Has("E07"))return "可以回厅陈述意见，也可以去西廊看看工人和登记窗口。";
+                if(Stage=="invest2"&&!Has("E07"))
+                    return Has("E06")?"去画廊南端看离岗公示。路过西廊时，可以把画给 Y-09 看。":Quest.task;
+                string next=Stage=="invest2"?"可回厅陈述意见":"可回厅继续答辩";
+                switch(WestLead){
+                    case "E10":return next+"，也可站上写字柜前的踏垫，抬头看回执。";
+                    case "clerk":return next+"，也可向登记员追问调配记录。";
+                    case "E09":return next+"，也可去看 Y-09 指过的登记板。";
+                    case "y09":return next+"，也可把画给西廊的清洁工 Y-09 看。";
+                }
+                if(Has("E10"))return Stage=="invest2"?"回执已收录。回到记录席，决定是否把它附入案卷。":
+                    "可在圆桌前对照港口复核报告与探视回执，或陈述最后的选择。";
+                if(Stage=="invest2")return "已读公示。可以回厅陈述意见，或再去西廊找找线索。";
             }
             return Quest.task;
         }
+    }
+    public string ExhibitStatus(string key){
+        if(key=="E06"||key=="E07"||key=="E08"||key=="E09"||key=="E10"){
+            if(S.verdict<0)return S.hearingExhibits.Contains(key)?"已列入草稿":"尚未入卷";
+            string filed=S.signedExhibits.Contains(key)?"原案已附":"原案未附";
+            return key=="E10"&&S.comparedReceipt ? filed+" · 第三案已对照" : filed;
+        }
+        if(key=="E05"&&S.comparedReceipt)return "第三案已对照";
+        return Submitted(key)?"已出示":"";
     }
     public void Collect(string id)
     {
         if(Has(id))return;
         if(!Docs.ContainsKey(id))throw new ArgumentException(id);
+        if((id=="E09"&&S.hint=="board")||(id=="E10"&&S.hint=="receipt"))S.hint="";
         if(IsLoft(id))S.loftRead.Add(id);
         else {S.collectedEvidence.Add(id); S.foundIn.Add(S.currentChapter);}
         Collected?.Invoke(id); Changed?.Invoke();
@@ -152,7 +184,11 @@ public sealed class VisitorStory
     {
         if(draft<0)throw new InvalidOperationException("No opinion");
         return "Y-07 未经许可离岗。运输通道发生险情，无人受伤。\n\n提交材料　"+ListNames(S.hearingExhibits)+
-            "\n记录意见　"+Data.opinions[draft]+"\n处理结果　"+Data.outcomes[draft]+
+            "\n记录意见　"+Data.opinions[draft]+
+            (sign?"\n处理结果　"+Data.outcomes[draft]:
+                (Has("E10")&&!S.hearingExhibits.Contains("E10")?"\n已读的探视回执未附入本案。":
+                S.hearingExhibits.Count==1?"\n本案只附了离岗公示。您仍可离席调查。":"")+
+                "\n签署后，意见和附件将一并封存，不能撤回。")+
             "\n\n记录员　"+(sign?"Lemuel Gulliver":"Lemuel Gulliver　（待签署）");
     }
     bool Allowed(string when)
@@ -160,7 +196,8 @@ public sealed class VisitorStory
         if(string.IsNullOrEmpty(when))return true;
         foreach(var raw in when.Split(' ')){
             bool no=raw.StartsWith("!");string key=raw.TrimStart('!');
-            bool val=key=="inquiry"?IsLabor:key=="envoy"?S.hasEnvoyBadge:key=="extra"?S.hearingExhibits.Count>1:key.StartsWith("+")?S.hearingExhibits.Contains(key.Substring(1)):
+            bool val=key=="interested"?S.completedDialogueNodes.Contains("reside"):
+                key=="inquiry"?IsLabor:key=="envoy"?S.hasEnvoyBadge:key=="extra"?S.hearingExhibits.Count>1:key.StartsWith("+")?S.hearingExhibits.Contains(key.Substring(1)):
                 key.StartsWith("signed:")?S.signedExhibits.Contains(key.Substring(7)):Has(key);
             if(no==val)return false;
         }
@@ -180,6 +217,7 @@ public sealed class VisitorStory
             foreach(var k in S.collectedEvidence.Where(v=>v=="E01"||v=="E02"||v=="E03"||v=="E04")){
                 bool ok=k==(first?"E02":"E03");
                 string next=ok?(first?"repair":"weighed"):(first&&k=="E03"?"wrongWeight":"wrong_"+id.Substring(1));
+                if(first&&k=="E04")next="gearLead";
                 Options.Add(new StoryOption(Docs[k].title,next,ok?"submit:"+k:""));
             }
             Options.Add(new StoryOption("返回调查"));return;
@@ -228,7 +266,7 @@ public sealed class VisitorStory
             case "get":Collect(a);break;
             case "hint":S.hint=a;break;
             case "submit":Submit(a);if(a=="E02")Go("weight");break;
-            case "compare":Submit("E05");Submit("E10");break;
+            case "compare":Submit("E05");Submit("E10");S.comparedReceipt=true;break;
             case "resolved":
                 if(!Submitted("E02")||!Submitted("E03"))throw new InvalidOperationException("Incomplete hearing");
                 S.firstCaseResolved=S.hasEnvoyBadge=true;Collect("E05");Go("invite");break;
@@ -255,7 +293,7 @@ public sealed class VisitorStory
                 S.hasEnvoyBadge=e==1; S.hasResidentBadge=e==0;
                 Go(new[]{"stay","proposal","leave"}[e]);break;
             case "finish":Go("end");break;
-            case "replay":
+            case "resume":case "replay":
                 S.hasResidentBadge=false;S.hasEnvoyBadge=true;S.finalDecision=S.endingType="";
                 int pos=S.collectedEvidence.IndexOf("N02");
                 if(pos>=0){S.collectedEvidence.RemoveAt(pos);S.foundIn.RemoveAt(pos);}

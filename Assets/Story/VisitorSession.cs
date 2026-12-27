@@ -13,7 +13,7 @@ public sealed partial class GalleryReader
     static GameObject horseSource,yahooSource;
     static bool arrived;
     static string saveError;
-    static string SavePath=>Path.Combine(Application.persistentDataPath,"visitor-v1.json");
+    static string SavePath=>Path.Combine(ReadingLog.SaveDirectory,"visitor-v1.json");
     static bool campaign;
     string Room=>gameObject.scene.name;
     bool starting;
@@ -39,7 +39,11 @@ public sealed partial class GalleryReader
     }
     static void LoadStory(){
         var data=JsonUtility.FromJson<StoryData>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"Story","visitor.json")));
-        foreach(var file in new[]{SavePath,SavePath+".bak"}){
+        // Read an older edition only on first launch. All subsequent writes use the new folder.
+        string source=SavePath;
+        if(!File.Exists(source)&&!File.Exists(source+".bak"))
+            source=ReadingLog.PreviousFile("visitor-v1.json");
+        foreach(var file in new[]{source,source+".bak"}){
             if(!File.Exists(file))continue;
             try{story=new VisitorStory(data,JsonUtility.FromJson<VisitorSave>(File.ReadAllText(file)));break;}
             catch(Exception e){Debug.LogWarning("Visitor checkpoint: "+e.Message);}
@@ -79,7 +83,13 @@ public sealed partial class GalleryReader
         }
         story.S.lastRoom=Room;story.Collected=OnCollect;
         SaveStory();BuildStops();PrepareSound();taskUntil=Time.unscaledTime+6;
-        if(story.Stage=="end")Talk("ending"+Array.IndexOf(VisitorStory.Endings,story.S.endingType));
+        if(Room==Chamber&&story.Id=="final"&&story.Stage=="challenge")ReturnToVote();
+        else if(story.Stage=="end")Talk("ending"+Array.IndexOf(VisitorStory.Endings,story.S.endingType));
+    }
+    void ReturnToVote(){
+        walker.TryPlace(new Vector3(0,1.62f,-4.94f),Quaternion.identity);
+        walker.FacePoint(new Vector3(0,1.34f,5.12f));
+        Talk("final");
     }
     void OnCollect(string key){
         freshEvidence=true;noticeLine=(story.IsLoft(key)?"已记入阁楼手记　":"已记录　")+story.Docs[key].title;
@@ -94,12 +104,18 @@ public sealed partial class GalleryReader
     bool StoryOpen=>mode==Mode.Story;
     void BeginPanel(){
         if(!StoryOpen){Uncapture();mode=Mode.Story;}
-        openedOn=Time.frameCount;cursorIndex=0;lastPointer=Input.mousePosition;panelSince=Time.unscaledTime;
+        openedOn=Time.frameCount;
+        cursorIndex=!journal&&story.Id=="opinion"?-1:0;
+        lastPointer=Input.mousePosition;panelSince=Time.unscaledTime;
+        CancelSigning();
     }
     void Talk(string key){
         story.Open(key);journal=false;BeginPanel();
     }
     void FinishPanel(){
+        CancelSigning();
+        if(RestoreJournal())return;
+        if(story.Stage=="end"&&journal){Talk("question");return;}
         story.Close();journal=false;Close();
         if(freshEvidence)noticeUntil=Time.unscaledTime+2.4f;
         else noticeLine=null;
@@ -111,7 +127,17 @@ public sealed partial class GalleryReader
         string prev=story.Stage;string action=story.Options[i].act;
         story.Choose(i);Sound(action);
         if(action=="journal"){OpenJournal();return;}
+        if(action=="replay"){
+            returnSection=-1;
+            if(Room==Chamber){SyncStops();ReturnToVote();}
+            else {
+                story.S.lastRoom=Chamber;
+                SaveStory();arrived=false;Transfer(Chamber);
+            }
+            return;
+        }
         if(action=="reset"){
+            returnSection=-1;
             foreach(var b in log.readBooks)story.Book(b);
             story.S.lastRoom=Hall;SaveStory();FinishPanel();arrived=false;Transfer(Hall);return;
         }
@@ -130,7 +156,7 @@ public sealed partial class GalleryReader
             case "desk":
                 if(story.Council=="hearing2"||story.Stage=="invest2"){
                     walker.TryPlace(new Vector3(1.11f,1.62f,-5.68f),Quaternion.identity);
-                    walker.FacePoint(new Vector3(0,1.22f,-4.84f));
+                    walker.FacePoint(new Vector3(.16f,1.20f,-4.78f));
                 }else if(story.Council!="table"){
                     walker.TryPlace(new Vector3(0,1.62f,-4.94f),Quaternion.identity);
                     walker.FacePoint(new Vector3(0,1.34f,5.12f));
@@ -162,7 +188,8 @@ public sealed partial class GalleryReader
         if(StoryOpen){HandlePanel();return true;}
         if(Open)return false;
         if(Key(KeyCode.Tab)){OpenJournal();return true;}
-        if(Key(KeyCode.J))taskUntil=Time.unscaledTime+6;
+        if(Key(KeyCode.J))manualHintUntil=taskUntil=Time.unscaledTime+6;
+        if(Key(KeyCode.F)&&walker.DoorInReach is { IsPanelDoor:true } lift&&lift.TryDirect(walker))return true;
         bool click=Input.GetMouseButtonDown(0);
         if(Key(KeyCode.X)||Key(KeyCode.Y)||click){
             UpdateFocus();

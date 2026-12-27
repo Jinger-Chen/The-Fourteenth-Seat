@@ -304,9 +304,10 @@ public static partial class SkyLiftAuthor {
  [MenuItem("慧骃国/观景电梯/构建四场景 Mac 试玩")]
  public static void Build(){
 
-  string name="Gallery Books";
+  string name="The Fourteenth Seat";
+  PlayerSettings.bundleVersion="1.21.0";
   PlayerSettings.productName=name;
-  PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone,"studio.rotunda.gallerybooks");
+  PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone,"studio.rotunda.visitorgallery");
   PlayerSettings.defaultScreenWidth=1440;PlayerSettings.defaultScreenHeight=900;PlayerSettings.fullScreenMode=FullScreenMode.Windowed;
   EditorUserBuildSettings.SetPlatformSettings("Standalone","Architecture","arm64");
   var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,"-liftOutput");

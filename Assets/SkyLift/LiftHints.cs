@@ -44,7 +44,8 @@ static class LiftHints {
   var old=GUI.color;GUI.color=Color.white;
   Item(-217,208,"[Q]",T("切换窗景","Cycle view"));
   for(int i=0;i<3;i++)Mark(i,(i-1)*62,Bottom,31,i==(int)SkyLift.NextLook);
-  Item(217,208,"[E]",T("进入电梯","Enter lift"));
+  Item(217,208,"[E]",T("观景电梯","Ride lift"));
+  if(GalleryReader.Campaign)Item(433,185,"[F]",T("直达","Express"));
   GUI.color=old;
  }
  public static void Cabin(SkyLift lift,bool locked,int focus,bool hint,bool feedback){

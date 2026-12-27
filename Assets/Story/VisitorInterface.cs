@@ -9,6 +9,58 @@ public sealed partial class GalleryReader
 {
     bool journal;
     int cursorIndex,section;
+    int returnSection=-1,returnIndex;
+    float manualHintUntil;
+    const float SignDuration=.8f;
+    KeyCode signKey;
+    float signTime;
+    Rect signArea;
+    void CancelSigning(){signKey=KeyCode.None;signTime=0;}
+    // A signature always needs a new press on this page, never an inherited key.
+    void SelectOption(int index,KeyCode input){
+        if(index<0||index>=story.Options.Count)return;
+        CancelSigning();
+        if(story.Options[index].act!="sign"){Advance(index);return;}
+        cursorIndex=index;signKey=input;signTime=Time.unscaledTime;
+    }
+    bool TickSigning(bool held,bool inside,float now){
+        if(signKey==KeyCode.None)return false;
+        if(!held||!inside||!StoryOpen||journal||story.Id!="sign"||cursorIndex<0||
+            cursorIndex>=story.Options.Count||story.Options[cursorIndex].act!="sign"){
+            CancelSigning();return false;
+        }
+        if(now-signTime<SignDuration)return true;
+        CancelSigning();Advance(cursorIndex);return true;
+    }
+    bool RestoreJournal(){
+        if(returnSection<0)return false;
+        portrait?.Cancel();story.Close();journal=true;BeginPanel();
+        SetSection(returnSection);
+        cursorIndex=Mathf.Clamp(returnIndex,0,Mathf.Max(0,rows.Count-1));
+        returnSection=-1;return true;
+    }
+    void BookJournal(){
+        if(RestoreJournal())return;
+        portrait?.Cancel();OpenJournal();SetSection(4);
+        var id=inspected!=null?inspected.id:current?.id;
+        cursorIndex=Mathf.Max(0,rows.IndexOf(id));
+    }
+    void BackPanel(){
+        CancelSigning();
+        if(!journal){
+            if(AtEnd)return;
+            switch(story.Id){
+                case "restart":Talk("question");return;
+                case "sign":case "punish":case "defend":case "uncertain":case "abstain":Talk("opinion");return;
+                case "opinion":Talk("file");return;
+                case "@fault":Talk("fault");return;
+                case "@weight":Talk("weight");return;
+                case "stay":case "proposal":case "leave":case "again":case "returnBadge":Talk("final");return;
+                case "final":Talk("challenge");return;
+            }
+        }
+        FinishPanel();
+    }
     float panelSince;
     Vector2 lastPointer;
     readonly List<string> rows=new List<string>();
@@ -18,7 +70,7 @@ public sealed partial class GalleryReader
         story.Gesture=="board"&&Time.unscaledTime-panelSince<2.1f;
     bool AtEnd=>story.Id=="question"||story.Id.StartsWith("ending",StringComparison.Ordinal);
     void OpenJournal(){
-        journal=true;BeginPanel();SetSection(0);
+        returnSection=-1;journal=true;BeginPanel();SetSection(0);
     }
     void SetSection(int index){
         section=(index+headings.Length)%headings.Length;rows.Clear();cursorIndex=0;
@@ -53,7 +105,7 @@ public sealed partial class GalleryReader
     string RowText(string key){
         switch(key){
             case "task":return story.Task+"\n\n"+Room+"　"+Inventory+"\n\n"+Assistance()+(saveError!=null?"\n"+saveError:"");
-            case "controls":return "方向键　行走　　 Shift　快走\n鼠标　观察　　 单击　锁定视角\nX　交谈　　 Y　阅读与查看\nA　确认选项　　 B　返回　　 E　过门\nTab　档案　　 J　任务与方向\n\n电梯里长按 E 可跳过行程，请先移开对座椅和按钮的视线。书画使用 L 切换语言。剧情按进度自动保存。";
+            case "controls":return "方向键　行走　　 Shift　快走\n鼠标　观察　　 单击　锁定视角\nX　交谈　　 Y　阅读与查看\nA　确认选项　　 B　返回　　 E　过门\nTab　档案　　 J　任务与方向\n\n电梯口 E 观景，F 直达。舱内看向空处长按 E 跳过。L 切换书画语言。签名须长按确认，提交后自动保存。";
             case "restart":return "从穹顶大厅开始新的一次访问。确认前不会清空当前进度。";
             case "ending":return "重看最后的字幕，或回到居留审议。";
             case "signed":return story.S.signedCaseRecord;
@@ -66,6 +118,9 @@ public sealed partial class GalleryReader
         if(rows.Count==0)return;
         string k=rows[cursorIndex];
         if(k=="ending"){Talk("ending"+Array.IndexOf(VisitorStory.Endings,story.S.endingType));return;}
+        if(k=="restart"||story.Docs.ContainsKey(k)||section==4){
+            returnSection=section;returnIndex=cursorIndex;
+        }
         if(k=="restart"){Talk("resetVisit");return;}
         if(story.Docs.ContainsKey(k)){ReadDocument(k);return;}
         if(section==4){journal=false;mode=Mode.Index;selection=cursorIndex;returnToBook=false;Revisit();return;}
@@ -74,8 +129,7 @@ public sealed partial class GalleryReader
     void HandlePanel(){
         if(openedOn==Time.frameCount||LockedBeat)return;
         if(Key(KeyCode.B)||Key(KeyCode.Escape)||Key(KeyCode.Tab)){
-            if(AtEnd&&!journal)return;
-            FinishPanel();return;
+            BackPanel();return;
         }
         if(journal){
             if(Key(KeyCode.LeftArrow))SetSection(section-1);
@@ -83,13 +137,29 @@ public sealed partial class GalleryReader
         }
         int len=journal?rows.Count:story.Options.Count;
         if(len<1)return;
-        if(Key(KeyCode.UpArrow)||Input.mouseScrollDelta.y>.1f)cursorIndex=(cursorIndex+len-1)%len;
-        if(Key(KeyCode.DownArrow)||Input.mouseScrollDelta.y<-.1f)cursorIndex=(cursorIndex+1)%len;
-        if(Key(KeyCode.A)||(journal&&Key(KeyCode.Y))||Key(KeyCode.Return)||Key(KeyCode.Space)){
-            if(journal)OpenRow();else Advance(cursorIndex);return;
+        if(Key(KeyCode.UpArrow)||Input.mouseScrollDelta.y>.1f){
+            CancelSigning();cursorIndex=cursorIndex<0?len-1:(cursorIndex+len-1)%len;
+        }
+        if(Key(KeyCode.DownArrow)||Input.mouseScrollDelta.y<-.1f){
+            CancelSigning();cursorIndex=(cursorIndex+1)%len;
+        }
+        if(signKey!=KeyCode.None){
+            Vector2 pos=Input.mousePosition;
+            pos.y=Screen.height-pos.y;
+            pos=(pos-new Vector2(Screen.width,Screen.height)*.5f)/DesignScale;
+            if(TickSigning(Input.GetKey(signKey),signKey!=KeyCode.Mouse0||signArea.Contains(pos),Time.unscaledTime))return;
+        }
+        var input=Key(KeyCode.A)?KeyCode.A:Key(KeyCode.Return)?KeyCode.Return:
+            Key(KeyCode.Space)?KeyCode.Space:journal&&Key(KeyCode.Y)?KeyCode.Y:KeyCode.None;
+        if(input!=KeyCode.None){
+            if(journal)OpenRow();else SelectOption(cursorIndex,input);
+            return;
         }
         if(!journal){
-            for(int i=0;i<Mathf.Min(len,9);i++)if(Key((KeyCode)((int)KeyCode.Alpha1+i))){Advance(i);return;}
+            for(int i=0;i<Mathf.Min(len,9);i++){
+                var number=(KeyCode)((int)KeyCode.Alpha1+i);
+                if(Key(number)){SelectOption(i,number);return;}
+            }
         }
     }
     string Assistance(){
@@ -99,16 +169,19 @@ public sealed partial class GalleryReader
             if(k=="invite"||k=="notice"||k=="stay"||k=="leave"||k=="welcome"||k=="dock")return "背对圆桌，乘电梯回画廊。";
             if(k=="invest1"&&!(story.Has("E02")&&story.Has("E03"))||k=="weight"&&!story.Has("E03"))return "乘电梯回画廊。出门沿走廊向前，留意两侧的木架。";
             if(k=="invest2"&&!story.Has("E07"))return "可以先看向 Y-07，再乘电梯回画廊。公示架在珠帘附近。";
-            return "走向圆桌，面向桌面按 "+StopKey(At("desk"))+"。往后退一步，可以在记录席和 Y-07 之间切换视线。";
+            return "走向圆桌，面向桌面按 "+StopKey(At("desk"))+"。"+
+                (k=="invest2"?"往后退一步，可以在记录席和 Y-07 之间切换视线。":"");
         }
         if(Room==Hall)return k=="leave"?"从珠帘向大厅对侧直走，靠近南端。":k=="welcome"||k=="dock"||k=="notice"?"主人马在珠帘右侧。":"主廊在珠帘另一侧。";
         if(k=="invest2"||k=="challenge"){
-            if(story.S.hint=="receipt")return "回执放在写字柜前的踏垫上方。";
-            if(story.Has("E09"))return "可以向写字柜一侧的登记员核实调配情况。";
+            if(story.Has("E10"))return "回执已收录 · "+story.ExhibitStatus("E10")+"。";
+            if(story.WestLead=="E10")return "回执放在写字柜前的踏垫上方。";
+            if(story.WestLead=="clerk")return "可以向写字柜一侧的登记员核实调配情况。";
+            if(story.WestLead=="E09")return "登记板在西廊内侧，靠近白色纸张按 Y。";
             return "主廊两把斑马纹椅对面是西廊。那里有人在清洁。";
         }
         if(k=="stay")return "从电梯往珠帘走，在两把斑马纹椅前右转。";
-        if(k=="invite")return "橄榄色西装的主人马在珠帘附近。";
+        if(k=="invite")return "从电梯往珠帘方向走，留意戴侦探帽、系蓝领带的主人马。";
         if(k=="notice"||k=="leave"||k=="welcome"||k=="dock")return "沿主廊走到珠帘，穿过去就是穹顶大厅。";
         return "电梯和珠帘位于主廊两端，马蹄桌在两把斑马纹椅的北侧。";
     }
@@ -122,14 +195,19 @@ public sealed partial class GalleryReader
             if((k=="invest1"||k=="weight")&&!story.Has("E03"))dest="E03";
             if(k=="invest1"&&!story.Has("E02"))dest="E02";
             if(k=="invest2"&&!story.Has("E07"))dest="notice";
-            if(story.S.hint=="board"&&!story.Has("E09"))dest="E09";
-            if(story.S.hint=="receipt"&&!story.Has("E10"))dest="E10";
+
             if(k=="stay")dest="y09";
         }
         if(Room==Chamber){
             dest=story.Council=="table"||story.Council=="missing"||
                 k=="invest1"&&(!story.Has("E02")||!story.Has("E03"))||k=="weight"&&!story.Has("E03")?"lift":"desk";
         }
+        string line=Bearing(dest);
+        var lead=story.WestLead;
+        if(Room==Arcade&&lead!="")line+="　　 可选 · "+Bearing(lead);
+        return line;
+    }
+    string Bearing(string dest){
         var p=Array.Find(stops,t=>t.key==dest);
         var target=p!=null?p.pos:Room==Chamber?new Vector3(0,0,-10.92f):
             Room==Hall?new Vector3(0,0,7.58f):new Vector3(0,0,dest=="lift"?39.33f:0);
@@ -145,13 +223,23 @@ public sealed partial class GalleryReader
         GUI.color=new Color(1,1,1,alpha);r.y-=1.5f;GUI.Label(r,text,f);GUI.color=old;
     }
     void PaintWalk(){
-        if(!walker.HudVisible||Event.current.type!=EventType.Repaint)return;
+        if(Event.current.type!=EventType.Repaint)return;
+        if(!walker.HudVisible&&Time.unscaledTime>=manualHintUntil)return;
         float k=DesignScale;
         if(Time.unscaledTime<taskUntil&&story.Stage!="end"){
-            WalkLine(story.Task,55*k,23);
+            string task=story.Task;
+            if(Room==Arcade&&story.Stage=="invest2"&&!story.Has("E07"))task="在珠帘旁的公示架按 Y，查阅离岗公示。";
+            if(Room==Hall&&story.Stage=="leave")task="到书库南端的金色门牌前，按 X 确认离开。";
+            if(Room==Chamber&&story.Stage=="weight"&&story.Has("E03"))task="清单已在手里，按 X 出示货物重量清单。";
+            if(Room==Chamber&&story.Stage=="invest1"&&story.HasPortPair)task="在桌前按 X，分别出示维修登记册和重量清单。";
+            else if(Room==Chamber&&story.Stage=="invest2"&&story.Has("E07"))task="按 X 进入第十四席，选择要入卷的材料。也可以继续调查。";
+            else if(Room==Chamber&&story.Stage=="hearing1")task="走向圆桌，按 X 听取港口管理者的陈述。";
+            else if(Room==Chamber&&story.Stage=="hearing3")task="到圆桌前，站在 Y-07 先前站过的位置。";
+            WalkLine(task,55*k,23);
             WalkLine(Direction(),92*k,20);
         }
         if(saveError!=null)WalkLine(saveError,130*k,22);
+        if(!walker.HudVisible)return;
         if(Time.unscaledTime<noticeUntil&&!string.IsNullOrEmpty(noticeLine))WalkLine(noticeLine,Screen.height-144*k,22);
         else noticeLine=null;
         if(point!=null)WalkLine(StopKey(point)+"　 "+StopName(point),Screen.height-FooterInset*k,27);
@@ -200,6 +288,8 @@ public sealed partial class GalleryReader
         int n=story.Options.Count;
         float scale=DesignScale,step=48*scale;
         float first=Screen.height-FooterInset*scale-(n-1)*step;
+        if(story.Id=="lastShift"&&ev.type==EventType.Repaint)
+            WalkLine("Y-07　"+story.S.secondCaseOutcome,first-55*scale,23,opacity);
         Vector2 pointer=Input.mousePosition;
         bool moved=(lastPointer-pointer).sqrMagnitude>1;
         if(moved)lastPointer=pointer;
@@ -277,13 +367,20 @@ public sealed partial class GalleryReader
         Vector2 pointer=Input.mousePosition;
         if((lastPointer-pointer).sqrMagnitude>1){
             lastPointer=pointer;
-            if(new R(x,y,w,n*row).Contains(mouse))cursorIndex=Mathf.Clamp(Mathf.FloorToInt((mouse.y-y)/row),0,n-1);
+            if(signKey==KeyCode.None&&story.Id!="opinion"&&new R(x,y,w,n*row).Contains(mouse))cursorIndex=Mathf.Clamp(Mathf.FloorToInt((mouse.y-y)/row),0,n-1);
         }
         for(int i=0;i<n;i++){
             var b=new R(x,y+i*row,w,row);
             bool active=cursorIndex==i;
-            if(Click(b)){Advance(i);return;}
+            bool signature=story.Options[i].act=="sign";
+            if(signature)signArea=b;
+            if(Click(b)){SelectOption(i,KeyCode.Mouse0);return;}
             string label=story.Options[i].label;
+            if(signature)label+="　　长按 A 或按住此处 0.8 秒";
+            if(signature&&signKey!=KeyCode.None&&Event.current.type==EventType.Repaint){
+                var progress=Mathf.Clamp01((Time.unscaledTime-signTime)/SignDuration);
+                GUI.DrawTexture(new R(x+66,b.yMax-5,(w-66)*progress,3),Texture2D.whiteTexture);
+            }
             if(n==1&&label=="继续"&&string.IsNullOrEmpty(story.Options[i].to))label="返回";
             if(!ending&&n>1)Write((i+1).ToString("00"),x,b.center.y,50,20,active);
             var line=ending?b:new R(x+(n>1?66:0),b.y,w-(n>1?66:0),row);
@@ -299,8 +396,10 @@ public sealed partial class GalleryReader
             if(k!=null)Copy(story.Docs[k].body,new R(x,y+n*row+16,w,138),21);
         }
         if(!ending){
-            Write("上下键　选择　　　 A　确认　　　 B　返回",x,FooterY,w,20,false,A.MiddleCenter);
-            if(Click(new R(90,FooterY-28,176,56)))FinishPanel();
+            string help=story.Id=="opinion"&&cursorIndex<0?"上下键选择或点击选项　　 A　确认　　 B　返回":
+                story.Id=="sign"?"上下键　选择　　 长按签署　　 B　修改意见":"上下键　选择　　　 A　确认　　　 B　返回";
+            Write(help,x,FooterY,w,20,false,A.MiddleCenter);
+            if(Click(new R(x+w*.5f+77,FooterY-28,190,56)))BackPanel();
         }
     }
     void PaintJournal(){
@@ -328,7 +427,7 @@ public sealed partial class GalleryReader
             string info="";
             if(story.Docs.TryGetValue(key,out var d)){
                 int i=story.S.collectedEvidence.IndexOf(key);
-                info=story.IsLoft(key)?d.where:d.where+"　　"+(story.S.foundIn[i]==0?"序章":"第 "+story.S.foundIn[i]+" 章")+(story.Submitted(key)?"　　已出示":"");
+                info=story.IsLoft(key)?d.where:d.where+"　"+(story.S.foundIn[i]==0?"序章":"第 "+story.S.foundIn[i]+" 章")+"收录　"+story.ExhibitStatus(key);
             }
             if(info!="")Write(info,-102,-87,665,21);
             Copy(RowText(key),new R(-102,info==""?-108:-65,665,info==""?383:345),24);

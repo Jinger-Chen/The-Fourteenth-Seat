@@ -46,7 +46,7 @@ class Routes {
   v.Inspect("E07");Next();v.Open(v.Council);Pick("file");
   if(slip==1)Go("movelist","file","manual","file","drawing","file","rebuke","objection","clarify","file");
   Pick("opinion");
-  var choice=opinion==0?"punish":opinion==2?"abstain":v.Has("E10")?"defend":"uncertain";
+  var choice=opinion==0?"punish":opinion==2?"abstain":slip==1?"defend":"uncertain";
   Go(choice,"sign","opinion",choice,"sign");
   Check(v.S.signedCaseRecord==""&&v.S.verdict==-1,"draft committed");
   Next();Check(v.Id=="result"+opinion,"verdict");Next();Next();
@@ -78,7 +78,7 @@ class Routes {
   if(ending==2){Go("leave","again","returnBadge","");Check(!v.S.hasEnvoyBadge,"return badge");v.Open("exit");}
   Pick("ending"+ending);Pick("question");
   Check(v.S.endingType==VisitorStory.Endings[ending]&&snapshot==v.S.signedCaseRecord,"ending");
-  Next();Check(v.Stage=="challenge"&&v.S.signedCaseRecord==snapshot&&!v.Has("N02"),"replay");
+  Next();Check(v.Stage=="challenge"&&v.Id=="final"&&v.S.signedCaseRecord==snapshot&&!v.Has("N02"),"direct replay");
  }
  static void Minimum(){
   v=new VisitorStory(data);v.Open(v.Host(true));Go("topics","");v.Open(v.Host(true));Go("report","");
@@ -88,7 +88,7 @@ class Routes {
   Check(!v.Has("E04")&&!v.Has("E01"),"unnecessary evidence");
   v.Open(v.Host(false));Next();v.Open(v.Council);Go("risk","questions","permission","");
   v.Inspect("E07");Next();v.Open(v.Council);Go("file","opinion","punish","sign");Next();Next();Next();
-  Reload();v.Open(v.Host(true));Go("@N01","");v.Open(v.Council);
+  Reload();v.Open(v.Host(true));Check(v.Options[0].label.Contains("了解居留条件"),"unsolicited invitation");Go("@N01","");v.Open(v.Council);
   Go("membership","recall","archive","@branch","ask0","answer00","challenge","final","stay","permit","");
   v.Open("lastShift");Go("ending0","question");
   Check(v.S.readBooks.Count==0&&v.S.signedExhibits.SequenceEqual(new[]{"E07"}),"minimum case");
@@ -134,6 +134,91 @@ class Routes {
   Check(rules.Tick(.05f,true,true,false,false,false)==CorridorRules.Motion.Clean,"return to work");
   Console.WriteLine("PASS corridor gesture, yield, clerk, station, permission, suspension, bypass and reload.");
  }
+ static void Review(){
+  for(int mask=0;mask<4;mask++){
+   v=new VisitorStory(data);v.Open(v.Host(true));v.Close();
+   Check(v.Stage=="welcome","cancel greeting");
+   v.Open(v.Host(true));Go("topics","");v.Open(v.Host(true));Go("report","");
+   if((mask&1)!=0){v.Inspect("E02");Next();}
+   if((mask&2)!=0){v.Inspect("E03");Next();}
+   v.Open(v.Council);Go("accept","check");
+   Check(v.Options.Count==(mask==3?2:1),"early options");
+   var target=v.Options[0];
+   if(mask==1)Check(target.label.Contains("重量清单"),"missing weight");
+   if(mask==2)Check(target.label.Contains("维修登记册"),"missing repairs");
+   Next();Check(v.Stage=="invest1"&&v.Id==(mask==3?"fault":""),"early hand-in");
+   if(mask==0){v.Inspect("E04");Next();v.Open(v.Council);Go("@fault","gearLead","@fault","");
+    Check(!v.Submitted("E04"),"gear is a lead, not a verdict");}
+  }
+  Start();v.Inspect("E07");Next();
+  v.Open("paper");Go("point","empty","offer","@E06","");Check(v.WestLead=="y09","drawing lead");
+  v.Open("cleaner");Go("show","");Check(v.WestLead=="E09","board lead");
+  v.Inspect("E09");Next();Check(v.WestLead=="clerk","window lead");
+  v.Open("clerk");Go("transfer","gesture","reason","order","original","");Check(v.WestLead=="E10","slip lead");
+  v.Inspect("E10");Next();Reload();Check(v.WestLead==""&&v.S.hint=="","clear stale hints");
+  v.Open(v.GateNode);Go("badgeAccess","");
+  v.Open(v.Council);Go("file","rebuke","objection","clarify","file","file","opinion");
+  Check(!v.Options.Any(o=>o.to=="defend"),"withdrawal must affect argument");
+  Go("uncertain","sign");Check(v.Body.Contains("未附入")&&!v.Body.Contains("处理结果"),"review draft");
+  Go("file","opinion","uncertain","sign","@verdict");v.Close();Reload();
+  Check(v.ExhibitStatus("E10")=="原案未附","unsigned receipt");
+  v.Open(v.Host(true));Check(v.Options[0].label.Contains("通知"),"reside selected");Go("@N01","");
+  v.Open(v.Council);Go("membership","recall","archive","@branch","ask1");
+  Check(!v.Options.Any(o=>o.to=="priorReceipt"),"no unfiled quotation");
+  Go("answer10","challenge","contrast","ability","proof","silence","doubt","continue","final","proposal","defer","");
+  Check(!v.CanPass&&v.GateNode=="hold","pending review must not restore access");
+  v.Open(v.Council);Go("ending1","question");Pick("");Reload();
+  Check(v.Stage=="challenge"&&v.ExhibitStatus("E10")=="原案未附 · 第三案已对照"&&!v.Has("N02"),"resume investigation");
+  Check(data.nodes.Where(x=>x.id.StartsWith("answer")).Select(x=>x.text).Distinct().Count()==9,"distinct responses");
+  using var b=JsonDocument.Parse(File.ReadAllText("Assets/StreamingAssets/ReadingRoom/books.json"));
+  var pages=b.RootElement.GetProperty("books").EnumerateArray().Single(x=>x.GetProperty("id").GetString()=="BOOK_04").GetProperty("zh").GetProperty("pages");
+  Check(string.Join("\n",pages.EnumerateArray().Select(x=>x.GetProperty("text").GetString().Replace("\n\n","\n")))==v.Docs["E08"].body,"verbatim labor rules");
+  Console.WriteLine("PASS early evidence, optional leads, withdrawn receipt, direct replay, pending gate, book and record.");
+ }
+ // Each optional document has three states: unseen, read only, or attached.
+ static void EvidenceMatrix(){
+  Start();v.Inspect("E07");Next();
+  var saved=JsonSerializer.Serialize(v.S,opt);
+  var ids=new[]{"E06","E08","E09","E10"};
+  var pick=new[]{"drawing","manual","movelist","rebuke"};
+  int runs=0;
+  for(int config=0;config<81;config++)
+  for(int opinion=0;opinion<3;opinion++)
+  for(int reply=0;reply<3;reply++)
+  for(int end=0;end<3;end++){
+   v=new VisitorStory(data,JsonSerializer.Deserialize<VisitorSave>(saved,opt));
+   int n=config;var filed=new List<string>{"E07"};
+   for(int h=0;h<4;h++,n/=3){
+    if(n%3==0)continue;
+    if(h==1)v.Book("BOOK_04");
+    else if(h==0){v.Open("paper");Go("point","empty","offer","@E06","");}
+    else {v.Inspect(ids[h]);Next();}
+    if(n%3==2)filed.Add(ids[h]);
+   }
+   v.Open(v.Council);Pick("file");
+   for(int h=0;h<4;h++)if(filed.Contains(ids[h])){
+    Pick(pick[h]);if(h==3)Go("objection","clarify");Pick("file");
+   }
+   bool attached=filed.Contains("E10");
+   Pick("opinion");
+   Check(v.Options.Any(x=>x.to=="defend")==attached,"argument must match receipt");
+   Go(opinion==0?"punish":opinion==2?"abstain":attached?"defend":"uncertain","sign");
+   Check(v.S.verdict==-1,"unsigned");
+   Pick("@verdict");Check(v.S.verdict==opinion&&v.S.signedExhibits.SequenceEqual(filed),"signed exhibits");
+   string snap=v.S.signedCaseRecord;Reload();
+   v.Open(v.Host(true));Go("@N01","");v.Open(v.Council);Go("membership","recall","archive");
+   Check(v.Body==snap,"archive");Go("@branch","ask"+opinion);
+   Check(v.Options.Any(x=>x.to=="priorReceipt")==(opinion==1&&attached),"receipt citation");
+   Go("answer"+opinion+reply,"challenge","final");Check(v.Options.Count==4,"final menu");
+   if(end==0){Go("stay","permit","");v.Open("lastShift");}
+   if(end==1){Go("proposal","defer","");v.Open(v.Council);}
+   if(end==2){Go("leave","again","returnBadge","");v.Open("exit");}
+   Go("ending"+end,"question");Check(VisitorStory.Endings[end]==v.S.endingType,"end");
+   Pick("final");Check(v.Id=="final"&&v.S.signedCaseRecord==snap&&!v.Has("N02"),"direct replay");
+   runs++;
+  }
+  Console.WriteLine("PASS "+runs+" combinations of 81 evidence histories, 3 opinions, 3 replies and 3 endings.");
+ }
  static void Main(){
   data=JsonSerializer.Deserialize<StoryData>(File.ReadAllText("Assets/StreamingAssets/Story/visitor.json"),opt);
   v=new VisitorStory(data);
@@ -147,9 +232,10 @@ class Routes {
   Console.WriteLine("PASS loft notes in reverse order, revisit, old save, reload, no evidence.");
   int count=0;
   for(int i=0;i<3;i++)for(int e=0;e<3;e++)for(int k=0;k<4;k++)for(int r=0;r<3;r++){Run(i,e,k,r);count++;}
-  Minimum();Attachments();Corridor();
+  Minimum();Attachments();Corridor();Review();
   Console.WriteLine("PASS minimum path without books or optional records, withdrawal, hearing-specific response.");
   Console.WriteLine("PASS "+count+" routes / "+checks+" assertions. 3 opinions x 3 endings x 4 receipt histories x 3 replies.");
+  EvidenceMatrix();
   Console.WriteLine("PASS wrong order, retry, reload, no paper, signature preview, late receipt, optional book, replay.");
  }
 }

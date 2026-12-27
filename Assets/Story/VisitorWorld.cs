@@ -21,7 +21,7 @@ public sealed partial class GalleryReader
     readonly List<Transform> posts=new List<Transform>();
     readonly Dictionary<string,GameObject> displays=new Dictionary<string,GameObject>();
     readonly Dictionary<string,Material> finishes=new Dictionary<string,Material>();
-    Transform attendant,worker,visitor,slipInHand,stamp,folder;
+    Transform attendant,worker,visitor,slipInHand,stamp,folder,seatPlate,southDoor;
     Vector3 workerBase;
     Mesh poseMesh;
     Vector3[] restPose,pose;
@@ -50,8 +50,8 @@ public sealed partial class GalleryReader
         if(p.key=="notice")return story.IsLabor?"查看离岗公示":"查阅初步报告";
         if(p.key=="desk"){
             if(story.Stage=="proposal")return "查阅制度复核提案";
-            if(story.Council=="table")return "查看记录席";
-            if(story.Stage=="invest2"||story.Stage=="hearing2")return "进入记录席";
+            if(story.Council=="table")return story.S.currentChapter>=2?"查看第十四席":"查看记录席";
+            if(story.Stage=="invest2"||story.Stage=="hearing2")return "进入第十四席";
             return "在审议席前站定";
         }
         if(p.key=="exit"&&story.Stage=="leave")return "走向出口";
@@ -191,12 +191,40 @@ public sealed partial class GalleryReader
         var hit=row.TransformPoint(new Vector3(middle,.14f,0));
         p.x=hit.x;p.y=hit.y;p.z=hit.z;
     }
+    // Both plates face the approach. They add no collision or interaction target.
+    Transform BrassPlate(string title,Vector3 center,float yaw,float width){
+        var root=Group(title,center,yaw);
+        Part(root,"包边",Vector3.zero,new Vector3(width,width*.39f,.035f),"EAC17C");
+        Part(root,"底釉",new Vector3(0,0,.019f),new Vector3(width*.954f,width*.346f,.007f),"182832");
+        for(int i=-1;i<=1;i+=2){
+            var pin=Part(root,"铜钉",new Vector3(i*width*.396f,0,.024f),new Vector3(width*.032f,width*.032f,.005f),"F4CD85");
+            pin.localRotation=Quaternion.Euler(0,0,45);
+        }
+        PrintOn(root,title,new Vector3(0,0,.027f),width*.64f,width*.189f).color=new Color(1f,.88f,.65f);
+        return root;
+    }
+    void BuildSouthDoor(Vector3 center){
+        southDoor=Group("书库南门",center+Vector3.back*.036f);
+        Part(southDoor,"门楣",new Vector3(0,1.055f,0),new Vector3(1.59f,.11f,.117f),"B08B56");
+        Part(southDoor,"透光",Vector3.zero,new Vector3(.045f,2f,.011f),"FFEBB7");
+        for(int i=-1;i<=1;i+=2){
+            float x=i*.353f;
+            Part(southDoor,"门扇",new Vector3(x,0,0),new Vector3(.687f,2f,.065f),"402C29");
+            Part(southDoor,"饰线",new Vector3(x,.035f,.036f),new Vector3(.545f,1.723f,.012f),"AE8650");
+            Part(southDoor,"嵌板",new Vector3(x,.035f,.043f),new Vector3(.52f,1.694f,.009f),"302328");
+            Part(southDoor,"门框",new Vector3(i*.737f,0,.015f),new Vector3(.081f,2f,.097f),"775037");
+            Part(southDoor,"铜把手",new Vector3(i*.128f,-.295f,.069f),new Vector3(.028f,.192f,.032f),"D5AA66");
+        }
+    }
     void BuildStops(){
         var list=JsonUtility.FromJson<StopList>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"Story","places.json")));
         stops=Room==Hall?list.hall:Room==Arcade?list.arcade:list.chamber;
         foreach(var g in list.writing)letterforms[g.id]=g.segments;
         if(Room==Hall){
             foreach(var p in stops)if(story.IsLoft(p.key))LoftCopy(p);
+            var exit=At("exit");
+            BuildSouthDoor(exit.pos);
+            BrassPlate("南 门",exit.pos+Vector3.forward*.046f,0,.56f);
             attendant=Horse(Role.Host,"主人马",new Vector3(.96f,.003f,5.43f),204);
         }else if(Room==Arcade){
             var horse=GameObject.Find("橄榄西装马 · 静置角色");
@@ -226,6 +254,8 @@ public sealed partial class GalleryReader
             visitor=Actor(yahooSource,"Y-07",new Vector3(0,0,-4.94f),90);Rig(visitor);
             slipInHand=Part(visitor,"折过的纸",new Vector3(-.36f,1.42f,.05f),new Vector3(.18f,.145f,.014f),"FFFFFF");
             slipInHand.localRotation=Quaternion.Euler(8,68,7);
+            seatPlate=BrassPlate("XIV",new Vector3(.66f,1.006f,-3.71f),177,.40f);
+            Part(seatPlate,"底座",new Vector3(0,-.086f,0),new Vector3(.44f,.024f,.109f),"966732");
             folder=Part(null,"署名档案",new Vector3(.16f,.914f,-3.74f),new Vector3(.36f,.017f,.245f),"FFFFFF");
             Part(folder,"签署线",new Vector3(.1f,.54f,-.29f),new Vector3(.54f,.09f,.02f),"554438");
             stamp=Part(null,"使者徽章",new Vector3(-.22f,.922f,-3.78f),new Vector3(.115f,.018f,.115f),"CAA059",PrimitiveType.Cylinder);
@@ -240,8 +270,10 @@ public sealed partial class GalleryReader
     void SyncStops(){
         foreach(var pair in displays)pair.Value.SetActive(CanUse(pair.Key));
         if(Room==Arcade)SyncCorridor();
+        if(southDoor)southDoor.gameObject.SetActive(story.Stage=="leave"||story.S.endingType==VisitorStory.Endings[2]);
         if(visitor){
             visitor.gameObject.SetActive(story.Stage=="hearing2"||story.Stage=="invest2"||story.Stage=="notice");
+            seatPlate.gameObject.SetActive(story.S.currentChapter>=2);
             folder.gameObject.SetActive(story.S.currentChapter>=2);
             stamp.gameObject.SetActive(story.Stage=="leave"||story.Stage=="invite");
         }

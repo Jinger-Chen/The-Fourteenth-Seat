@@ -149,15 +149,18 @@ public sealed class LibraryWalker : MonoBehaviour
         else if (Input.GetMouseButtonDown(0) && Cursor.lockState != CursorLockMode.Locked)
             CapturePointer();
 
-        if (Input.GetKeyDown(KeyCode.P) && ShowOffice(nextOffice))
-            nextOffice = (nextOffice + 1) % grid.waypoints.pod.Length;
-        if (Input.GetKeyDown(KeyCode.T) && ShowTable(nextTable))
-            nextTable = (nextTable + 1) % grid.waypoints.table.Length;
-        if (Input.GetKeyDown(KeyCode.F6)) GallerySeats.Next(this);
-        if (Input.GetKeyDown(KeyCode.G))
-            ShowCurtain();
-        if (Input.GetKeyDown(KeyCode.R))
-            ResetToEntrance();
+        if (!GalleryReader.Campaign)
+        {
+            if (Input.GetKeyDown(KeyCode.P) && ShowOffice(nextOffice))
+                nextOffice = (nextOffice + 1) % grid.waypoints.pod.Length;
+            if (Input.GetKeyDown(KeyCode.T) && ShowTable(nextTable))
+                nextTable = (nextTable + 1) % grid.waypoints.table.Length;
+            if (Input.GetKeyDown(KeyCode.F6)) GallerySeats.Next(this);
+            if (Input.GetKeyDown(KeyCode.G))
+                ShowCurtain();
+            if (Input.GetKeyDown(KeyCode.R))
+                ResetToEntrance();
+        }
         if (Input.GetKeyDown(KeyCode.H))
             showHud = !showHud;
         bool atLift = DoorInReach is { IsPanelDoor: true };

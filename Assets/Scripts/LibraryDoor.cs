@@ -68,6 +68,16 @@ public sealed class LibraryDoor : MonoBehaviour
         return CanEnter(walker) && BeginTravel();
     }
 
+    // Keep the regular door animation and arrival transform, bypass only the cabin.
+    internal bool TryDirect(LibraryWalker walker)
+    {
+        if (!IsPanelDoor || !CanEnter(walker) || !Application.CanStreamedLevelBeLoaded(targetScene))
+            return false;
+        IsTransitioning = true;
+        StartCoroutine(OpenAndTravel());
+        return true;
+    }
+
     public bool StopsStep(Vector2 from, Vector2 toward)
     {
         Vector3 previous = transform.InverseTransformPoint(new Vector3(from.x, 0, from.y));

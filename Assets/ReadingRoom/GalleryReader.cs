@@ -43,7 +43,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
  ReadingLog log=>ReadingLog.State;
  internal BookPortrait portrait;
  void OnDestroy(){ReleaseStory();portrait?.Dispose();ReleaseProof();}
- void OnApplicationFocus(bool focused){if(!focused)portrait?.Cancel();}
+ void OnApplicationFocus(bool focused){if(!focused){portrait?.Cancel();CancelSigning();}}
  public void Setup(LibraryWalker source,Font f){
   walker=source;entry=GetComponent<GalleryEntry>();
   if(f&&f!=GalleryType.Chinese)Debug.LogWarning("Scene font superseded by the current gallery typeface.");
@@ -310,6 +310,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
  }
  public void Back(){
   if(Enlarged){enlarged=false;return;}
+  if(campaign&&RestoreJournal())return;
   if((mode==Mode.Page||mode==Mode.Print) && fromIndex){Notebook();return;}
   if(mode==Mode.Index && returnToBook){Notebook();return;}
   Close();
@@ -336,7 +337,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
   if(!Open)return false;
   if(key==KeyCode.B)key=KeyCode.Escape;
   if(mode==Mode.Receipt&&key!=KeyCode.L&&key!=KeyCode.Escape)return false;
-  if(key==KeyCode.Tab){Notebook();return true;}
+  if(key==KeyCode.Tab){if(campaign)BookJournal();else Notebook();return true;}
   if(key==KeyCode.Escape){Back();return true;}
   if(key==KeyCode.L){SwitchLanguage();return true;}
   if(Inspecting){if(key!=KeyCode.Space)return false;enlarged=!enlarged;return true;}
@@ -359,7 +360,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
   if(!enabled||LibraryDoor.IsTransitioning||(entry && entry.NoticeOpen))return false;
   if(StoryInput())return true;
   if(campaign&&Open&&Key(KeyCode.Tab)&&mode!=Mode.Index){
-   portrait?.Cancel();OpenJournal();SetSection(4);return true;
+   BookJournal();return true;
   }
   if(Key(KeyCode.Tab)&&(!Open||mode==Mode.Index)){Notebook();return true;}
   if(!Open){

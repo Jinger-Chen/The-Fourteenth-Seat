@@ -18,7 +18,21 @@ using System.IO;
  public bool CanCiteDeliberation(int hearing)=>hearing==3 && Has("deliberation_code");
  public static bool Test=>Array.IndexOf(Environment.GetCommandLineArgs(),"-books-qa")>=0 || Array.IndexOf(Environment.GetCommandLineArgs(),"-furniture-qa")>=0;
  static string testDir;
- static string FileName=>Path.Combine(testDir??Application.persistentDataPath,"gallery-reading-v1.json");
+ // Reused Mac players may still report the previous Unity product name.
+ // Keep the story and reading notes together without writing to the old edition.
+ internal static string SaveDirectory {
+  get{
+   string root=Application.persistentDataPath;
+#if UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
+   if(Path.GetFileName(root)=="Gallery Books")
+    return Path.Combine(Path.GetDirectoryName(root),"The Fourteenth Seat");
+#endif
+   return root;
+  }
+ }
+ internal static string PreviousFile(string filename,string edition="Gallery Books")=>
+  Path.Combine(Path.GetDirectoryName(SaveDirectory),edition,filename);
+ static string FileName=>Path.Combine(testDir??SaveDirectory,"gallery-reading-v1.json");
  internal static void TestStore(string location){
   if(!Test)throw new InvalidOperationException();
   testDir=location;live=null;
@@ -30,11 +44,12 @@ using System.IO;
     string path=FileName;
     if(!Test && !File.Exists(path)){
      // Offer the original reading progress when launching this edition for the first time.
-     var legacy=Path.Combine(Application.persistentDataPath,"..","慧骃国 - 画廊藏书","gallery-reading-v1.json");
+     var legacy=PreviousFile("gallery-reading-v1.json");
+     if(!File.Exists(legacy))legacy=PreviousFile("gallery-reading-v1.json","慧骃国 - 画廊藏书");
      if(File.Exists(legacy))path=legacy;
     }
     if((!Test||testDir!=null) && File.Exists(path)){
-     try{live=JsonUtility.FromJson<ReadingLog>(File.ReadAllText(path));}
+     try{live=JsonUtility.FromJson<ReadingLog>(File.ReadAllText(path));if(live!=null&&path!=FileName)live.Save();}
      catch(Exception ex){Debug.LogWarning("Reading notes: "+ex.Message);}
     }
     if(live==null)live=new ReadingLog();
