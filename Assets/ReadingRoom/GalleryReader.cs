@@ -4,13 +4,13 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public sealed partial class GalleryReader:MonoBehaviour {
- enum Mode{Walk,Page,Index,Print,Receipt,Story}
+ enum Mode{Walk,Page,Index,Print,Receipt,Story,News}
  Mode mode;
  public bool Open=>mode!=Mode.Walk;
  public static bool Modal {get; private set;}
  public static bool Tour=>ArtTour||Array.IndexOf(Environment.GetCommandLineArgs(),"-reading-tour")>=0;
  public int Page=>page;
- public string FocusId=>atReceipt?"Receipt":artwork?works[artwork.index].id:focus==null?"":focus.bookId;
+ public string FocusId=>InNews?ReportId:BrowsingScreen?focus.newsId:atReceipt?"Receipt":artwork?works[artwork.index].id:focus==null?"":focus.bookId;
  internal LibraryWalker walker;
  GalleryEntry entry;
  ReadingFocus lens;
@@ -55,7 +55,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
   Modal=false;
  }
  // Keep one pair of plates per title per scene. The same files are read in
- // the editor and the Mac player, including volumes read from a terminal.
+ // the editor and the Mac player. Terminals use a separate photo wire.
  readonly Dictionary<string,Material> bindings=new Dictionary<string,Material>();
  readonly Dictionary<string,Texture2D> prints=new Dictionary<string,Texture2D>();
  Texture2D BindingPlate(string key){
@@ -128,11 +128,9 @@ public sealed partial class GalleryReader:MonoBehaviour {
   shelf=FindObjectsByType<ShelfVolume>();
   SetOutBooks();
   if(Room==Hall){ConnectTableScreen();UpdateHallNameplates();FitHallPedals();}
-  if(Room==Arcade){FitGalleryPedals();SilverTables();}
-  foreach(var s in shelf)if(s.kind==ShelfVolume.Kind.Screen){
-   s.screenPrint=BindingPlate;
-   s.SelectRecord(s.bookId);
-  }
+  if(Room==Arcade)FitGalleryPedals();
+  if(Room==Hall)OfficeSilver();
+  ConnectNews();
   LocatePaintings();
   receipt=FindAnyObjectByType<ReturnSlip>();
   if(receipt){
@@ -145,6 +143,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
   var notice=GameObject.Find("公示单");
   if(notice)notice.GetComponent<MeshRenderer>().sharedMaterial=BookCloth();
   EnterStory();
+  if(!starting)FitSilver();
   Debug.Log("ReadingRoom "+gameObject.scene.name+" shelves "+shelf.Length+" data "+books.Length+" first "+books[0].id);
  }
  // The two table computers share browsing behaviour, but only the silver
@@ -154,9 +153,9 @@ public sealed partial class GalleryReader:MonoBehaviour {
   var office=GameObject.Find("办公舱 · 白金箔球形电脑 · 01");
   if(!example||!office){Debug.LogWarning("Missing office display template");return;}
   var original=office.transform;
-  Attach("银色球形电视 · 马蹄桌 · 01",3,original.InverseTransformPoint(example.Rest),"BOOK_04");
-  Attach("黑漆球形电视 · 马蹄桌 · 02",4,new Vector3(0,.6144f,-.4579f),"BOOK_06");
-  void Attach(string name,int order,Vector3 center,string book){
+  Attach("银色球形电视 · 马蹄桌 · 01",3,original.InverseTransformPoint(example.Rest));
+  Attach("黑漆球形电视 · 马蹄桌 · 02",4,new Vector3(0,.6144f,-.4579f));
+  void Attach(string name,int order,Vector3 center){
    var body=GameObject.Find(name);
    if(!body||body.GetComponentInChildren<ShelfVolume>())return;
    var target=body.transform;
@@ -181,7 +180,6 @@ public sealed partial class GalleryReader:MonoBehaviour {
    }
    screen.order=order;
    screen.visit=Vector3.ProjectOnPlane(screen.Rest,Vector3.up)+screen.Outward*1.05f;
-   screen.bookId=book;
    Array.Resize(ref shelf,shelf.Length+1);
    shelf[shelf.Length-1]=screen;
   }
@@ -196,7 +194,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
  }
  void FrameScreen(){
   if(LibraryDoor.IsTransitioning){RestoreLens();return;}
-  var monitor=BrowsingScreen?focus:(mode==Mode.Page&&!fromIndex?sourceBook:null);
+  var monitor=BrowsingScreen?focus:(InNews?sourceBook:null);
   float natural=walkFov>0?walkFov:eye.fieldOfView;
   float target=natural;
   if(monitor&&monitor.kind==ShelfVolume.Kind.Screen){
@@ -222,7 +220,6 @@ public sealed partial class GalleryReader:MonoBehaviour {
  void LateUpdate(){
   if(asking)PollQuestion();
   if(campaign&&!starting&&story!=null)StepScene();
-  if(silver.Count!=0)ReflectSilver();
   UpdateFocus();if(examining!=null)FrameObject();else FrameScreen();
   lens.SplitView=atPress||examining!=null;
   lens.enabled=(Open&&!KeepView) || (entry && entry.NoticeOpen);
@@ -297,10 +294,10 @@ public sealed partial class GalleryReader:MonoBehaviour {
  }
  public bool Browse(int direction){
   if(Open||!focus||focus.kind!=ShelfVolume.Kind.Screen)return false;
-  int idx=Array.FindIndex(books,b=>b.id==focus.bookId);
-  return focus.SelectRecord(books[(idx+direction+books.Length)%books.Length].id);
+  return BrowseNews(focus,direction);
  }
  public bool Read(){
+  if(BrowsingScreen)return OpenNews();
   if(!Open&&atReceipt&&receipt&&receipt.Facing(transform,true)){
    Uncapture();inspected=null;fromIndex=returnToBook=false;
    mode=Mode.Receipt;openedOn=Time.frameCount;return true;
@@ -333,6 +330,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
   selection=n<0?Mathf.Max(0,NoteCount-1):n;
  }
  public void Back(){
+  if(InNews&&photoZoom){photoZoom=false;return;}
   if(Enlarged){enlarged=false;return;}
   if(campaign&&RestoreJournal())return;
   if((mode==Mode.Page||mode==Mode.Print) && fromIndex){Notebook();return;}
@@ -354,6 +352,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
   if(slot==3)return KeyCode.L;
   if(Inspecting&&slot<3)return slot==0?KeyCode.Space:slot==2?KeyCode.Tab:KeyCode.None;
   if(slot==4)return KeyCode.B;
+  if(InNews)return slot==0?KeyCode.LeftArrow:slot==1?KeyCode.RightArrow:KeyCode.Space;
   if(mode==Mode.Page)return slot==0?KeyCode.LeftArrow:slot==1?KeyCode.RightArrow:KeyCode.Tab;
   return slot==0?KeyCode.UpArrow:slot==1?KeyCode.DownArrow:KeyCode.Y;
  }
@@ -364,6 +363,11 @@ public sealed partial class GalleryReader:MonoBehaviour {
   if(key==KeyCode.Tab){if(campaign)BookJournal();else Notebook();return true;}
   if(key==KeyCode.Escape){Back();return true;}
   if(key==KeyCode.L){SwitchLanguage();return true;}
+  if(InNews){
+   if(key==KeyCode.Space){photoZoom=!photoZoom;return true;}
+   if(key==KeyCode.LeftArrow||key==KeyCode.RightArrow)return BrowseNews(sourceBook,key==KeyCode.LeftArrow?-1:1);
+   return false;
+  }
   if(Inspecting){if(key!=KeyCode.Space)return false;enlarged=!enlarged;return true;}
   if(mode==Mode.Page){
    if(key==KeyCode.C)portrait.ToggleCover();
@@ -409,6 +413,13 @@ public sealed partial class GalleryReader:MonoBehaviour {
   for(int slot=0;slot<5;slot++){
    var binding=BindingAt(slot);
    if(binding!=KeyCode.None&&Key(binding)){Dispatch(binding);return true;}
+  }
+  if(InNews){
+   float wheel=Input.mouseScrollDelta.y;
+   if(Mathf.Abs(wheel)>.1f&&Time.unscaledTime>nextRecord){
+    nextRecord=Time.unscaledTime+.22f;BrowseNews(sourceBook,wheel<0?1:-1);
+   }
+   return true;
   }
   if(Inspecting||mode==Mode.Receipt)return true;
   if(mode==Mode.Page){

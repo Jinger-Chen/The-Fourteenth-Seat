@@ -74,7 +74,7 @@ public static partial class ReadingRoomEditor {
  static void Place(Transform root,VolumeInfo b,string name,Vector3 at,Quaternion facing,Mesh geometry,Material mat,
                    ShelfVolume.Kind kind,int order,Vector3 visitor){
   var go=new GameObject(name);go.transform.SetParent(root,false);go.transform.SetPositionAndRotation(at,facing);
-  var r=go.AddComponent<ShelfVolume>();r.bookId=b.id;r.kind=kind;r.order=order;r.visit=visitor;
+  var r=go.AddComponent<ShelfVolume>();r.bookId=b?.id;r.kind=kind;r.order=order;r.visit=visitor;
   go.AddComponent<MeshFilter>().sharedMesh=Store(geometry,name+".asset");
   var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterial=Store(mat,name+".mat");
   renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -113,10 +113,9 @@ public static partial class ReadingRoomEditor {
    }
    var mesh=new Mesh{name="Curved glass print"};mesh.SetVertices(p);mesh.SetUVs(0,uv);
    mesh.SetTriangles(raw.Select(x=>lookup[x]).ToArray(),0);mesh.RecalculateNormals();mesh.RecalculateBounds();
-   var b=all[new[]{8,2,0}[i]];
    var mat=new Material(Shader.Find("Rotunda/Library monitor"));
-   mat.mainTexture=AssetDatabase.LoadAssetAtPath<Texture2D>(dir+"Resources/Exhibits/"+b.id+"_crt.png");
-   Place(parent,b,"Office_"+(i+1),center,rotation,mesh,mat,ShelfVolume.Kind.Screen,i,visitors[i]);
+   // GalleryReader binds the live news photo at scene start.
+   Place(parent,null,"Office_"+(i+1),center,rotation,mesh,mat,ShelfVolume.Kind.Screen,i,visitors[i]);
   }
   EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();
  }

@@ -36,6 +36,26 @@ public sealed partial class GalleryReader {
   GUI.Label(rect,c,f);
   GUI.matrix=m;
  }
+ // Animate only on repaint. A hidden panel must not keep its highlight when it returns.
+ struct StrokeState {public int frame;public float amount;}
+ readonly Dictionary<int,StrokeState> strokes=new Dictionary<int,StrokeState>();
+ void Underline(int key,R hit,float left,float width,float y,bool selected=false,bool enabled=true){
+  if(Event.current.type!=EventType.Repaint)return;
+  strokes.TryGetValue(key,out var state);
+  if(Time.frameCount-state.frame>1)state.amount=0;
+  bool hot=enabled&&Cursor.lockState!=CursorLockMode.Locked&&hit.Contains(mouse)&&Application.isFocused;
+  float goal=!enabled?0:hot?1:selected?.56f:0;
+  if(state.frame!=Time.frameCount)state.amount=Mathf.MoveTowards(state.amount,goal,
+   Mathf.Min(Time.unscaledDeltaTime,.05f)*(goal>state.amount?6.5f:9));
+  state.frame=Time.frameCount;strokes[key]=state;
+  if(state.amount<=0)return;
+  float ease=Mathf.SmoothStep(0,1,state.amount);
+  var tint=GUI.color;
+  GUI.color=new Color(tint.r,tint.g,tint.b,tint.a*(.22f+.78f*ease));
+  float height=hot&&Input.GetMouseButton(0)?3.4f:2;
+  GUI.DrawTexture(new R(left,y,width*ease,Mathf.Max(height,1/DesignScale)),Texture2D.whiteTexture);
+  GUI.color=tint;
+ }
  bool Click(R r){
   if(openedOn==Time.frameCount||Event.current.type!=EventType.MouseDown||Event.current.button!=0||!r.Contains(mouse))return false;
   Event.current.Use();return true;
@@ -118,7 +138,7 @@ public sealed partial class GalleryReader {
   mouse=(ev.mousePosition-center)/scale;
   GUI.depth=-60;GUI.color=Color.white;
   GUI.matrix=Matrix4x4.TRS(center,Quaternion.identity,new Vector3(scale,scale,1));
-  if(!Open)Cue();else if(mode==Mode.Receipt)ReceiptView();else if(Inspecting)PictureView();else if(mode==Mode.Page)Spread();else Journal();
+  if(!Open)Cue();else if(InNews)PaintNews();else if(mode==Mode.Receipt)ReceiptView();else if(Inspecting)PictureView();else if(mode==Mode.Page)Spread();else Journal();
   GUI.matrix=matrix;GUI.depth=depth;GUI.color=color;
  }
  // Each command has a fixed slot. Text width changes with locale, the target does not.
@@ -139,6 +159,7 @@ public sealed partial class GalleryReader {
   Write(glyph,left,FooterY,cap+2,24,true);
   Write(title,left+cap+13,FooterY,label+4,24,available&&box.Contains(mouse));
   GUI.color=color;
+  Underline(10+column,box,left,cap+13+label,FooterY+22,false,available);
   return available&&Click(box)&&Dispatch(key);
  }
  bool SharedKeys(bool returning){
@@ -159,11 +180,14 @@ public sealed partial class GalleryReader {
   DrawCue(sign,y,k);
   GUI.color=tint;GUI.matrix=normal;
   DrawCue(sign,y,k);
+  Underline(20,new R(-158,y-34,322,68),-99,198,y+23);
+  if(BrowsingScreen)for(int side=-1;side<=1;side+=2)
+   Underline(22+side,new R(side*225-52,y-34,104,68),side*225-22,44,y+23);
  }
  void DrawCue(Texture sign,float y,float k){
   if(BrowsingScreen){
    Write("[←]",-270,y,90,24,true,A.MiddleCenter);
-   Write(Local("[Y]   阅读","[Y]   Read"),-117,y,234,Mathf.RoundToInt(24*k),true,A.MiddleCenter);
+   Write(Local("[Y]   查看画报","[Y]   Photo news"),-117,y,234,Mathf.RoundToInt(24*k),true,A.MiddleCenter);
    Write("[→]",180,y,90,24,true,A.MiddleCenter);
    return;
   }
@@ -197,6 +221,7 @@ public sealed partial class GalleryReader {
   string bindingHint=portrait.Cover?Local("[C]　展开书页","[C]   Open book"):Local("[C]　查看封面","[C]   View cover");
   if(log.Has(current.evidence))bindingHint+=Local("　　 已存入调查笔记","      Evidence saved");
   Write(bindingHint,-638,269,586,20,false,A.MiddleCenter);
+  Underline(25,new R(-548,244,406,50),-426,162,291);
   if(Click(new R(-548,244,406,50))){Dispatch(KeyCode.C);return;}
   if(Command(0,Local("上一页","Previous"),page>0))return;
   if(Command(1,Local("下一页","Next"),page<1))return;
@@ -223,6 +248,7 @@ public sealed partial class GalleryReader {
    var hit=new R(-568,y-24,521,48);
    if(Click(hit)){if(selection==j){Revisit();return;}selection=j;}
    bool active=j==selection;
+   Underline(30+j-start,hit,-452,182,y+20,active);
    if(Event.current.type==EventType.Repaint)
     GUI.DrawTextureWithTexCoords(new R(-556,y-13,77,26),GetSigns(id),picture?new R(0,0,1,1):new R(.316f,0,.684f,1));
    Write(picture?PrintTitle(NotePicture(j)):Title(catalog[id]),active?-441:-456,y,406,26,active||hit.Contains(mouse));

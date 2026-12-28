@@ -120,6 +120,7 @@ public sealed partial class GalleryReader {
                 CheckAt("passSign",15.15f,33.69f);
                 if(story.Body!="凭证通行"||story.CanPass)throw new Exception("sign before permission");
                 NextProbe("");CheckAt("gate",16.2f,34.3f);NextProbe("badgeAccess");NextProbe("");
+                yield return new WaitForSecondsRealtime(.75f);
                 if(!story.CanPass||bar.gameObject.activeSelf)throw new Exception("bar did not lift");
                 walker.TryPlace(new Vector3(15.48f,1.62f,33.42f),Quaternion.identity);walker.FacePoint(At("passSign").pos);UpdateFocus();
                 if(point?.key!="passSign")throw new Exception("sign focus");
@@ -170,6 +171,7 @@ public sealed partial class GalleryReader {
             case 9:
                 CheckAt("passSign",15.15f,30.86f);if(story.Body!="通行暂停")throw new Exception("suspension");
                 NextProbe("");CheckAt("gate",16.2f,34.3f);if(story.Id!="hold")throw new Exception("gate");
+                yield return new WaitForSecondsRealtime(.75f);
                 if(!bar.gameObject.activeSelf||!StoryBlocks(new Vector2(16.2f,32.2f),new Vector2(16.2f,32),0)||
                     StoryBlocks(new Vector2(32.4f,32.2f),new Vector2(32.4f,32),0))throw new Exception("temporary permission");
                 yield return Shot("08-hold");FinishPanel();
@@ -180,18 +182,15 @@ public sealed partial class GalleryReader {
                 yield return Shot("09-end");Record("PASS "+story.S.endingType);
                 NextProbe("final");AssertReplay();Follow("stay","permit","");Jump(Arcade);break;
             case 11:
+                yield return new WaitForSecondsRealtime(.75f);
                 if(!story.CanPass||bar.gameObject.activeSelf)throw new Exception("resident permission");
                 CheckAt("y09",-.49f,20.83f);yield return new WaitForSecondsRealtime(.61f);yield return Shot("10-lastShift");Follow("ending0","question");
                 Record("PASS "+story.S.endingType);step++;NextProbe("final");break;
             case 12:
-                AssertReplay();Follow("leave","again","returnBadge","");Jump(Arcade);break;
-            case 13:
-                Ride(Hall);break;
-            case 14:
-                Traverse("curtain to door",0,-4.96f);walker.FacePoint(At("exit").pos);yield return Shot("11-approach");
-                Traverse("door to exit",0,-6.76f);walker.FacePoint(At("exit").pos);yield return Shot("11-south");CheckAt("exit",0,-6.76f);Follow("ending2","question");Record("PASS "+story.S.endingType);
-                step++;NextProbe("final");break;
-            case 15:
+                AssertReplay();Follow("leave","again","returnBadge","ending2");
+                if(Room!=Chamber||story.Stage!="end"||story.S.hasEnvoyBadge)throw new Exception("badge ending");
+                yield return Shot("11-farewell");Follow("question");Record("PASS "+story.S.endingType);
+                NextProbe("final");
                 AssertReplay();yield return Shot("12-replay");
                 Record("PASS replayed three endings from one hearing");Application.Quit();break;
         }

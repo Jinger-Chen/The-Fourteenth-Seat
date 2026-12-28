@@ -8,7 +8,7 @@ public sealed partial class GalleryReader
     Transform pressRoot, sealKey;
     // Ordered from the lid down, identical to the radial layout in SeatInstruments.py.
     static readonly string[] drumNames={"Opinion","Filing","Evidence"};
-    static readonly string[] ringNames={"审议意见","是否入卷","查阅材料"};
+    static readonly string[] ringNames={"审议意见","是否附上","当前材料"};
     static readonly string[] exhibitIds={"E07","E06","E08","E09","E10"};
     readonly Transform[] drums=new Transform[3];
     readonly float[] angles=new float[3],targets=new float[3];
@@ -70,14 +70,15 @@ public sealed partial class GalleryReader
         else if(story.Id!="opinion")ringVote=story.DraftIndex;
         AlignDrums();
         // Lens shift keeps the index column vertical in the left half of the screen.
-        transform.SetPositionAndRotation(pressRoot.position+new Vector3(0,.735f,-1.6f),
-            Quaternion.LookRotation(new Vector3(0,-.618f,1.6f)));
+        transform.SetPositionAndRotation(pressRoot.position+new Vector3(0,1.205f,-1.65f),
+            Quaternion.LookRotation(new Vector3(0,-1.07f,1.65f)));
         FitPressView();
     }
     void FitPressView(){
-        eye.fieldOfView=2*Mathf.Rad2Deg*Mathf.Atan(.349f/1.715f*Screen.height/(900*DesignScale));
+        eye.fieldOfView=2*Mathf.Rad2Deg*Mathf.Atan(.352f/1.967f*Screen.height/(900*DesignScale));
         eye.ResetProjectionMatrix();
         var m=eye.projectionMatrix;
+        m.m12=-72*DesignScale/Screen.height;
         m.m02=560*DesignScale/Screen.width;
         eye.projectionMatrix=m;
     }
@@ -118,13 +119,13 @@ public sealed partial class GalleryReader
         return d.sqrMagnitude<=.17f*.17f;
     }
     bool StillPressing(Vector2 p)=>atPress&&sealFromModel?OnSeal(p):signArea.Contains(p);
-    Vector2 DrumPoint(int i)=>PressPoint(drums[i].localPosition-Vector3.forward*(.188f+.015f*i));
+    Vector2 DrumPoint(int i)=>PressPoint(drums[i].localPosition-Vector3.forward*(.210f+.015f*i));
     int HitDrum(Vector2 p){
         // Follow the projected front arc, including the overhanging silver lip.
         int hit=-1;float best=58;
         for(int i=0;i<3;i++){
             var c=drums[i].localPosition;
-            float radius=.188f+.015f*i;
+            float radius=.210f+.015f*i;
             float u=(p.x-DrumPoint(i).x)/Mathf.Abs(PressPoint(c+Vector3.right*radius).x-DrumPoint(i).x);
             if(Mathf.Abs(u)>1.14f)continue;
             var edge=c-Vector3.forward*(radius*Mathf.Sqrt(Mathf.Max(0,1-u*u)));
@@ -143,7 +144,7 @@ public sealed partial class GalleryReader
             ringVote=(ringVote<0?(direction>0?0:2):(ringVote+direction+3)%3);
         }else if(layer==1){
             if(!story.ToggleSupplement(Exhibit)){
-                HintPress(exhibit==0?"离岗记录必须保留，请转动下层选择补充材料。":"这份材料还未收录，暂时无法入卷。");
+                HintPress(exhibit==0?"离岗记录必须保留，请转动下层选择补充材料。":"还没找到这份材料，暂时不能附上。");
                 return;
             }
         }else{
@@ -204,9 +205,9 @@ public sealed partial class GalleryReader
     static R DialRow(int i)=>new R(panelX,-254+i*68,panelW,64);
     void PaintRings(){
         const float x=panelX,w=panelW;
-        Write("离岗事件　审议意见",x,-320,w,35,true);
-        string document=story.Has(Exhibit)?story.Docs[Exhibit].title:"未收录　"+(exhibit+1)+" / "+exhibitIds.Length;
-        string inclusion=exhibit==0?"已入卷 · 必需":!story.Has(Exhibit)?"尚未取得":Included?"已入卷":"未入卷";
+        Write("离岗事件　审议意见",x,-318,w,39,true);
+        string document=story.Has(Exhibit)?story.Docs[Exhibit].title:"还没找到　"+(exhibit+1)+" / "+exhibitIds.Length;
+        string inclusion=exhibit==0?"必须附上":!story.Has(Exhibit)?"尚未取得":Included?"附上这份材料":"不附上";
         for(int i=0;i<3;i++){
             var row=DialRow(i);float cy=row.center.y;
             bool active=i==activeRing;
@@ -216,6 +217,7 @@ public sealed partial class GalleryReader
             Write("→",x+w-36,cy,36,23,true,A.MiddleCenter);
             string val=i==2?document:i==1?inclusion:ringVote<0?"请选择":story.Data.opinions[ringVote];
             Write(val,x+159,cy,w-197,24,active,A.MiddleCenter);
+            Underline(130+i,row,x+159,w-197,cy+24,active||HitDrum(mouse)==i);
             if(Click(row)){
                 if(mouse.x<x+159&&mouse.x>=x+112)TurnRing(i,-1);
                 else if(mouse.x>x+w-42)TurnRing(i,1);
@@ -225,15 +227,19 @@ public sealed partial class GalleryReader
         }
         string note=ringVote<0?story.Body:story.Nodes[story.Options[ringVote].to].text;
         if(Time.unscaledTime<tipUntil)note=pressTip;
-        Copy(note,new R(x,-36,w,102),23);
-        Copy("卷内材料　"+story.ListNames(story.S.hearingExhibits).Replace("、","\n　　　　　"),new R(x,76,w,126),19);
-        string warn=story.Has("E10")&&!story.S.hearingExhibits.Contains("E10")?"探视回执尚未入卷。":
+        Paragraph(note,x,-22,w,102,22);
+        Copy("一同提交　"+story.ListNames(story.S.hearingExhibits).Replace("、","\n　　　　　"),new R(x,76,w,126),19);
+        string warn=story.Has("E10")&&!story.S.hearingExhibits.Contains("E10")?"尚未附上探视回执。":
             story.S.hearingExhibits.Count==1?"目前只附了离岗记录。":"";
         Write(warn+"签署后不可撤回。",x,213,w,20);
-        Write("A　核对签署　　　 B　返回材料清单",x,279,w,22,true);
+        Write("A　核对签署",x,279,184,22,true);
+        Write("B　返回材料清单",x+209,279,w-209,22,true);
+        Underline(137,new R(x,254,185,50),x,136,302);
+        Underline(138,new R(x+185,254,w-185,50),x+208,190,302);
         if(Click(new R(x,254,185,50))){ReviewRings(false);return;}
         if(Click(new R(x+185,254,w-185,50))){BackPanel();return;}
         Write("上下选层　　左右旋转　　或拖动转环",x,FooterY,w,20,false,A.MiddleCenter);
+        Underline(139,R.zero,-411,262,FooterY+21,OnSeal(mouse),ringVote>=0);
         Write(ringVote<0?"转动上层选择意见":"按住顶部蹄印 0.8 秒签署",-625,FooterY,690,22,false,A.MiddleCenter);
     }
     void PaintPress(){
@@ -241,6 +247,12 @@ public sealed partial class GalleryReader
         float top=-Screen.height*.5f/DesignScale,right=Screen.width*.5f/DesignScale;
         const float edge=143,x=panelX,w=panelW;
         lens.DrawGlass(new R(edge,top,right-edge,-2*top),.5f+edge/(2*right));
+        if(Event.current.type==EventType.Repaint){
+            var original=GUI.color;
+            GUI.color=new Color(.043f,.063f,.09f,.54f);
+            GUI.DrawTexture(new R(edge,top,right-edge,-2*top),Texture2D.whiteTexture);
+            GUI.color=original;
+        }
         var ev=Event.current;
         if(ev.type==EventType.MouseDown&&ev.button==0&&openedOn!=Time.frameCount){
             if((choosing||signing)&&OnSeal(mouse)){
@@ -271,9 +283,10 @@ public sealed partial class GalleryReader
             if(active)ChoiceMark(x,row.center.y);
             if(count>1)Write((i+1).ToString("00"),x,row.center.y,50,20,active);
             string label=story.Options[i].label;
-            if(!signing&&!sealedCase&&label=="继续")label="核对附件与签名";
+            if(!signing&&!sealedCase&&label=="继续")label="核对材料并签署";
             float indent=(count>1?66:0)+(active?9:0);
             Copy(label,new R(x+indent,row.y,w-indent,step),25);
+            Underline(140+i,row,x+indent,Mathf.Min(w-indent,label.Length*25),row.yMax-4,active);
         }
         if(signing&&signKey!=KeyCode.None&&ev.type==EventType.Repaint)
             GUI.DrawTexture(new R(x,FooterY-30,w*SealProgress,2),Texture2D.whiteTexture);

@@ -47,14 +47,11 @@ public sealed class ShelfVolume : MonoBehaviour {
   float eased=Mathf.SmoothStep(0,1,strength);
   label.SetFloat("_Focus",eased);binding.SetPropertyBlock(label);
  }
- internal Func<string,Texture2D> screenPrint;
- public bool SelectRecord(string id){
-  if(kind!=Kind.Screen)return false;
-  var plate=screenPrint?.Invoke(id+"_screen");
-  if(!plate)plate=Resources.Load<Texture2D>("Exhibits/"+id+"_crt");
-  if(!plate)return false;
-  bookId=id;label.SetTexture("_MainTex",plate);binding.SetPropertyBlock(label);
-  return true;
+ public string newsId {get;private set;}
+ internal void DisplayPhoto(string id,Texture2D photo){
+  if(kind!=Kind.Screen)throw new InvalidOperationException("Photo requires a terminal");
+  bookId=null;newsId=id;
+  label.SetTexture("_MainTex",photo);binding.SetPropertyBlock(label);
  }
  MaterialPropertyBlock label;
  Renderer binding;

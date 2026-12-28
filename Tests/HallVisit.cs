@@ -116,12 +116,9 @@ public sealed partial class GalleryReader {
                 Advance(0);Verify(!StoryOpen&&story.Stage==before&&transform.position==from&&Mathf.Approximately(eye.fieldOfView,angle),"return "+p.key);n++;
             }
             Verify(n==21,"read all 21 props");
-            Verify(!southDoor.gameObject.activeSelf&&!CanUse("exit"),"exit off before leave");
-            story.S.currentQuest="leave";SyncStops();
-            Verify(southDoor.gameObject.activeSelf&&CanUse("exit"),"exit with sign on leave");
-            View(new Vector3(0,.8f,-4.46f),At("exit").pos);
-            yield return Shot("Exit");
-            story.S.currentQuest=before;SyncStops();yield return Shot("NoExit");
+            Verify(At("exit")==null&&!GameObject.Find("书库南门"),"shelves without exit or interaction");
+            View(new Vector3(0,.8f,-4.46f),new Vector3(0,1,-7.33f));
+            yield return Shot("Shelves");
             ReadDocument("L02");yield return Shot("Slip");FinishPanel();
             SceneManager.LoadScene(Arcade);yield break;
         }

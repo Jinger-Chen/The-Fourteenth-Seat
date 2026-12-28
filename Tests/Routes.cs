@@ -75,8 +75,15 @@ class Routes {
   Pick("final");
   if(ending==0){Go("stay","permit","");Check(v.S.hasResidentBadge&&!v.S.hasEnvoyBadge,"resident");v.Open("lastShift");}
   if(ending==1){Go("proposal","defer","");v.Open(v.Council);Check(v.Has("N02"),"proposal");}
-  if(ending==2){Go("leave","again","returnBadge","");Check(!v.S.hasEnvoyBadge,"return badge");v.Open("exit");}
-  Pick("ending"+ending);Pick("question");
+  if(ending==2){Go("leave","again","returnBadge");Check(v.S.hasEnvoyBadge,"keep badge until confirmed");}
+  Pick("ending"+ending);
+  if(ending==2){
+   Check(v.Stage=="end"&&v.BadgeReturned&&!v.S.hasEnvoyBadge,"badge ends hearing");
+   v.S.currentQuest="leave";v.S.lastRoom="穹顶书库";Reload();
+   Check(v.Stage=="end"&&v.S.lastRoom=="议事厅"&&v.BadgeReturned,"resume old departure save");
+   v.Open("ending2");
+  }
+  Pick("question");
   Check(v.S.endingType==VisitorStory.Endings[ending]&&snapshot==v.S.signedCaseRecord,"ending");
   Next();Check(v.Stage=="challenge"&&v.Id=="final"&&v.S.signedCaseRecord==snapshot&&!v.Has("N02"),"direct replay");
  }
@@ -159,7 +166,7 @@ class Routes {
   v.Open(v.GateNode);Go("badgeAccess","");
   v.Open(v.Council);Go("file","rebuke","objection","clarify","file","file","opinion");
   Check(!v.Options.Any(o=>o.to=="defend"),"withdrawal must affect argument");
-  Go("uncertain","sign");Check(v.Body.Contains("未附入")&&!v.Body.Contains("处理结果"),"review draft");
+  Go("uncertain","sign");Check(v.Body.Contains("没有附上")&&!v.Body.Contains("处理结果"),"review draft");
   Go("file","opinion","uncertain","sign","@verdict");v.Close();Reload();
   Check(v.ExhibitStatus("E10")=="原案未附","unsigned receipt");
   v.Open(v.Host(true));Check(v.Options[0].label.Contains("通知"),"reside selected");Go("@N01","");
@@ -227,7 +234,7 @@ class Routes {
    Go("answer"+opinion+reply,"challenge","final");Check(v.Options.Count==4,"final menu");
    if(end==0){Go("stay","permit","");v.Open("lastShift");}
    if(end==1){Go("proposal","defer","");v.Open(v.Council);}
-   if(end==2){Go("leave","again","returnBadge","");v.Open("exit");}
+   if(end==2){Go("leave","again","returnBadge");}
    Go("ending"+end,"question");Check(VisitorStory.Endings[end]==v.S.endingType,"end");
    Pick("final");Check(v.Id=="final"&&v.S.signedCaseRecord==snap&&!v.Has("N02"),"direct replay");
    runs++;

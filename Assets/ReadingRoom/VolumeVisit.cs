@@ -194,18 +194,18 @@ public sealed partial class VolumeVisit:MonoBehaviour {
   reader=FindAnyObjectByType<GalleryReader>();
   Check(reader && reader.BrowsingScreen && reader.Interaction.order==0,"tour to office");
   reader.Notebook();yield return Snap("library-log");reader.Back();
-  Check(FindObjectsByType<ShelfVolume>().Length==4,"three pods and one table");
-  for(int office=0;office<4;office++){
+  Check(FindObjectsByType<ShelfVolume>().Length==5,"three pods and two tables");
+  for(int office=0;office<5;office++){
    Check(reader.Visit(office),"pod position "+office);
    var screen=reader.Interaction;
    Check(screen.kind==ShelfVolume.Kind.Screen,"office type");
    string original=reader.FocusId;
    yield return Snap("terminal-"+office);
    var unique=new System.Collections.Generic.HashSet<string>();
-   for(int i=0;i<9;i++){
-    unique.Add(screen.bookId);Check(reader.Browse(1),"scroll");
+   for(int i=0;i<5;i++){
+    unique.Add(screen.newsId);Check(reader.Browse(1),"scroll");
    }
-   Check(unique.Count==9 && original==screen.bookId,"catalog wrap");
+   Check(unique.Count==5 && original==screen.newsId,"catalog wrap");
    Vector2 offset=new Vector2(225*GalleryReader.DesignScale,0);
    Check(reader.ReadAt(GalleryReader.PromptArea.center+offset,false)&&reader.FocusId!=original&&!reader.Open,"next title");
    Check(reader.ReadAt(GalleryReader.PromptArea.center-offset,false)&&reader.FocusId==original&&!reader.Open,"previous title");
@@ -213,12 +213,12 @@ public sealed partial class VolumeVisit:MonoBehaviour {
    Check(reader.ReadAt(arrow,false)&&!reader.Open&&reader.FocusId!=original,"screen arrow");
    if(office==0)yield return Snap("terminal-next");
    Check(reader.Browse(-1)&&reader.FocusId==original,"backward");
-   Check(reader.ReadAt(new Vector2(Screen.width/2f,Screen.height/2f),false)&&reader.current.id==original,"glass pick");
+   Check(reader.ReadAt(new Vector2(Screen.width/2f,Screen.height/2f),false)&&reader.ReportId==original,"glass pick");
    if(office==0)yield return Snap("terminal-reading");
    reader.Turn(1);reader.Back();reader.UpdateFocus();
    Check(state.readBooks.Count==9&&state.evidence.Count==2,"no duplicate");
   }
-  Debug.Log("DESKS PASS 2 paper, 4 screens, 9 records per screen");
+  Debug.Log("DESKS PASS 2 paper, 5 screens, 5 photos per screen");
   yield return SwitchRoom(true);
   reader=FindAnyObjectByType<GalleryReader>();
   Check(reader && reader.Interaction && reader.Interaction.kind==ShelfVolume.Kind.Desk && reader.FocusId=="BOOK_02","tour to writing table");

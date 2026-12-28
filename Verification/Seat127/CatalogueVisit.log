@@ -1,0 +1,33 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+focus Office_3 NEWS_03 at (1.84, 0.80, -5.28) d=1.048582 lens 56 to 26.37029
+image NEWS_03
+image NEWS_03EN
+PASS Office_3 five photo reports, wrap, pointer, reverse, read, back and lens reset
+focus Office_2 NEWS_02 at (-5.44, 0.80, 1.04) d=1.02894 lens 56 to 26.83281
+image NEWS_02
+image NEWS_02EN
+PASS Office_2 five photo reports, wrap, pointer, reverse, read, back and lens reset
+focus Office_1 NEWS_01 at (3.60, 0.80, 4.16) d=1.018319 lens 56 to 27.10157
+image office
+image NEWS_01
+image NEWS_01EN
+PASS Office_1 five photo reports, wrap, pointer, reverse, read, back and lens reset
+focus Table_Reader NEWS_04 at (-1.81, 0.80, 4.62) d=1.152649 lens 56 to 32.83227
+image silver
+image NEWS_04-record
+image NEWS_05-record
+image NEWS_01-record
+image NEWS_02-record
+image NEWS_03-record
+image table-next
+image NEWS_04
+image NEWS_04EN
+PASS Table_Reader five photo reports, wrap, pointer, reverse, read, back and lens reset
+focus Black_Table_Reader NEWS_05 at (-3.01, 0.80, -3.72) d=1.126095 lens 56 to 24.36271
+image black
+image NEWS_05
+image NEWS_05EN
+image black-reading
+PASS Black_Table_Reader five photo reports, wrap, pointer, reverse, read, back and lens reset
+PASS all five terminals

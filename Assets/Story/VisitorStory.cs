@@ -50,6 +50,7 @@ public sealed class VisitorStory
     public VisitorSave S {get;private set;}
     // Display legacy wording in current terminology without modifying the signed original.
     public string SignedText=>(S.signedCaseRecord??"").Replace("无人受伤","未造成伤亡").Replace("劳动人员调配登记","耶胡调配登记");
+    public bool BadgeReturned=>S.endingType==Endings[2];
     public string Stage=>S.currentQuest;
     public StoryQuest Quest=>Quests[Stage];
     public string Id {get;private set;}="";
@@ -66,6 +67,14 @@ public sealed class VisitorStory
         Data=data; Docs=data.docs.ToDictionary(d=>d.id); Nodes=data.nodes.ToDictionary(n=>n.id);
         Quests=data.quests.ToDictionary(q=>q.id); S=save??new VisitorSave();
         S.loftRead??=new List<string>();
+        // Earlier saves could be between returning the badge and reaching the
+        // old exit. Resume at the same closing beat as a new playthrough.
+        if(Stage=="leave"){
+            S.endingType=S.finalDecision=Endings[2];
+            S.hasEnvoyBadge=S.hasResidentBadge=false;
+            Go("end");
+        }
+        if(Stage=="end"&&BadgeReturned)S.lastRoom="议事厅";
         if(S.version!=1||!Quests.ContainsKey(Stage)||S.foundIn.Count!=S.collectedEvidence.Count||
            S.collectedEvidence.Any(k=>!Docs.ContainsKey(k))||S.verdict>2||S.verdict< -1||
            (S.currentChapter==3&&(S.verdict<0||string.IsNullOrEmpty(S.signedCaseRecord))))
@@ -121,7 +130,7 @@ public sealed class VisitorStory
                     case "E09":return next+"，也可去看 Y-09 指过的登记册。";
                     case "y09":return next+"，也可把画给西廊的清洁工 Y-09 看。";
                 }
-                if(Has("E10"))return Stage=="invest2"?"回执已收录。回到记录席，决定是否把它附入案卷。":
+                if(Has("E10"))return Stage=="invest2"?"已找到探视回执。回到记录席，决定是否把它和你的意见一起提交。":
                     "可在圆桌前对照港口复核报告与探视回执，或陈述最后的选择。";
                 if(Stage=="invest2")return "已读公示。可以回厅陈述意见，或再去西廊找找线索。";
             }
@@ -130,7 +139,7 @@ public sealed class VisitorStory
     }
     public string ExhibitStatus(string key){
         if(key=="E06"||key=="E07"||key=="E08"||key=="E09"||key=="E10"){
-            if(S.verdict<0)return S.hearingExhibits.Contains(key)?"已列入草稿":"尚未入卷";
+            if(S.verdict<0)return S.hearingExhibits.Contains(key)?"草稿已附上":"草稿未附上";
             string filed=S.signedExhibits.Contains(key)?"原案已附":"原案未附";
             return key=="E10"&&S.comparedReceipt ? filed+" · 第三案已对照" : filed;
         }
@@ -200,9 +209,9 @@ public sealed class VisitorStory
         return "Y-07 未经许可离岗。运输通道发生险情，未造成伤亡。\n\n提交材料　"+ListNames(S.hearingExhibits)+
             "\n记录意见　"+Data.opinions[draft]+
             (sign?"\n处理结果　"+Data.outcomes[draft]:
-                (Has("E10")&&!S.hearingExhibits.Contains("E10")?"\n已读的探视回执未附入本案。":
+                (Has("E10")&&!S.hearingExhibits.Contains("E10")?"\n你读过探视回执，但没有附上它。":
                 S.hearingExhibits.Count==1?"\n本案只附了离岗公示。您仍可离席调查。":"")+
-                "\n签署后，意见和附件将一并封存，不能撤回。")+
+                "\n签署后，意见和所附材料都不能再改。")+
             "\n\n记录员　"+(sign?"Lemuel Gulliver":"Lemuel Gulliver　（待签署）");
     }
     bool Allowed(string when)
@@ -305,7 +314,7 @@ public sealed class VisitorStory
             case "end":
                 int e=int.Parse(a);S.finalDecision=Endings[e];S.endingType=S.finalDecision;
                 S.hasEnvoyBadge=e==1; S.hasResidentBadge=e==0;
-                Go(new[]{"stay","proposal","leave"}[e]);break;
+                Go(new[]{"stay","proposal","end"}[e]);break;
             case "finish":Go("end");break;
             case "resume":case "replay":
                 S.hasResidentBadge=false;S.hasEnvoyBadge=true;S.finalDecision=S.endingType="";

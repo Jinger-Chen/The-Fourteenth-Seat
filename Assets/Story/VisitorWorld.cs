@@ -22,7 +22,7 @@ public sealed partial class GalleryReader
     readonly List<Transform> posts=new List<Transform>();
     readonly Dictionary<string,GameObject> displays=new Dictionary<string,GameObject>();
     readonly Dictionary<string,Material> finishes=new Dictionary<string,Material>();
-    Transform attendant,worker,visitor,slipInHand,stamp,folder,seatPlate,southDoor;
+    Transform attendant,worker,visitor,slipInHand,stamp,folder,seatPlate;
     static readonly Vector3 TableCentre=new Vector3(0,.901f,0);
     Vector3 workerBase;
     Mesh poseMesh;
@@ -38,7 +38,6 @@ public sealed partial class GalleryReader
     }
     bool CanUse(string key){
         switch(key){
-            case "exit":return story.Stage=="leave";
             case "notice":return story.IsLabor||story.PortFiles;
             case "E02":case "E03":case "E04":return story.PortFiles;
             case "E09":case "E10":return story.IsLabor;
@@ -51,7 +50,6 @@ public sealed partial class GalleryReader
         switch(p.key){
             case "host":case "gate":case "y07":case "y09":case "clerk":return KeyCode.X;
             case "desk":return story.Stage=="proposal"||story.Council=="table"?KeyCode.Y:KeyCode.X;
-            case "exit":return story.Stage=="leave"?KeyCode.X:KeyCode.Y;
             default:return KeyCode.Y;
         }
     }
@@ -63,7 +61,6 @@ public sealed partial class GalleryReader
             if(story.Stage=="invest2"||story.Stage=="hearing2")return "进入第十四席";
             return "在审议席前站定";
         }
-        if(p.key=="exit"&&story.Stage=="leave")return "走向出口";
         if(p.key=="host"&&story.Stage=="notice"&&Room==Hall)return "领取居留审议通知";
         return p.label;
     }
@@ -83,7 +80,7 @@ public sealed partial class GalleryReader
                 point=p;break;
             }
             Vector3 d=p.pos-transform.position;
-            // The supervisor stands behind the bar. Keep an approach from either side.
+            // The supervisor stands behind the beaded gate. Keep an approach from either side.
             if(p.key=="gate" && gateManager){
                 var chest=gateManager.position+Vector3.up*p.y-transform.position;
                 if(chest.sqrMagnitude<=p.reach*p.reach &&
@@ -104,9 +101,9 @@ public sealed partial class GalleryReader
     }
     internal bool StoryBlocks(Vector2 from,Vector2 to,float floor){
         if(!campaign||starting||floor>.25f||story==null)return false;
-        if(Room==Arcade&&!story.CanPass&&AcrossGate(from,to)){
-            if(Time.unscaledTime>gateCooldown){
-                noticeLine="请查看挡杆旁的通行牌。";
+        if(Room==Arcade&&(!story.CanPass||gateLift<.985f)&&AcrossGate(from,to)){
+            if(!story.CanPass&&Time.unscaledTime>gateCooldown){
+                noticeLine="请查看银色立柱上的通行标记。";
                 noticeUntil=Time.unscaledTime+2.6f;gateCooldown=noticeUntil;
             }
             return true;
@@ -206,28 +203,6 @@ public sealed partial class GalleryReader
         var hit=row.TransformPoint(new Vector3(middle,.14f,0));
         p.x=hit.x;p.y=hit.y;p.z=hit.z;
     }
-    // One silver inset on the exit, attached to its door leaf group.
-    Transform SilverPlate(string title,Vector3 center,float yaw,float width){
-        var root=Group(title,center,yaw);
-        var face=Part(root,"银面",Vector3.zero,new Vector3(width,width*.34f,.02f),"BCC6D0");
-        var m=new Material(face.GetComponent<MeshRenderer>().sharedMaterial){mainTexture=SilverWindows()};
-        owned.Add(m);m.SetFloat("_Metal",.54f);face.GetComponent<MeshRenderer>().sharedMaterial=m;
-        PrintOn(root,title,new Vector3(0,0,.011f),width*.64f,width*.186f).color=new Color(.07f,.095f,.14f);
-        return root;
-    }
-    void BuildSouthDoor(Vector3 center){
-        southDoor=Group("书库南门",center+Vector3.back*.036f);
-        Part(southDoor,"门楣",new Vector3(0,1.055f,0),new Vector3(1.59f,.11f,.117f),"B08B56");
-        Part(southDoor,"透光",Vector3.zero,new Vector3(.045f,2f,.011f),"FFEBB7");
-        for(int i=-1;i<=1;i+=2){
-            float x=i*.353f;
-            Part(southDoor,"门扇",new Vector3(x,0,0),new Vector3(.687f,2f,.065f),"402C29");
-            Part(southDoor,"饰线",new Vector3(x,.035f,.036f),new Vector3(.545f,1.723f,.012f),"AE8650");
-            Part(southDoor,"嵌板",new Vector3(x,.035f,.043f),new Vector3(.52f,1.694f,.009f),"302328");
-            Part(southDoor,"门框",new Vector3(i*.737f,0,.015f),new Vector3(.081f,2f,.097f),"775037");
-            Part(southDoor,"铜把手",new Vector3(i*.128f,-.295f,.069f),new Vector3(.028f,.192f,.032f),"D5AA66");
-        }
-    }
     void BuildStops(){
         var list=JsonUtility.FromJson<StopList>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"Story","places.json")));
         stops=Room==Hall?list.hall:Room==Arcade?list.arcade:list.chamber;
@@ -244,9 +219,6 @@ public sealed partial class GalleryReader
                 var centre=p.bounds.center;
                 p.x=centre.x;p.y=centre.y;p.z=centre.z;
             }
-            var exit=At("exit");
-            BuildSouthDoor(exit.pos);
-            SilverPlate("南 门",exit.pos+Vector3.forward*.046f,0,.56f).SetParent(southDoor,true);
             attendant=Horse(Role.Host,"主人马",new Vector3(.96f,.003f,5.43f),204);
         }else if(Room==Arcade){
             var horse=GameObject.Find("橄榄西装马 · 静置角色");
@@ -297,13 +269,12 @@ public sealed partial class GalleryReader
         SyncLight();
         foreach(var pair in displays)pair.Value.SetActive(CanUse(pair.Key));
         if(Room==Arcade)SyncCorridor();
-        if(southDoor)southDoor.gameObject.SetActive(story.Stage=="leave"||story.S.endingType==VisitorStory.Endings[2]);
         if(visitor){
             visitor.gameObject.SetActive(story.Stage=="hearing2"||story.Stage=="invest2"||story.Stage=="notice");
             pressRoot.gameObject.SetActive(story.S.currentChapter>=2);
             seatPlate.gameObject.SetActive(story.S.currentChapter>=2);
             folder.gameObject.SetActive(story.S.currentChapter>=2);
-            stamp.gameObject.SetActive(story.Stage=="leave"||story.Stage=="invite");
+            stamp.gameObject.SetActive(story.BadgeReturned||story.Stage=="invite");
         }
     }
     // The original scene mesh needs a private copy if a variant is missing.

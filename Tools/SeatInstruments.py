@@ -295,12 +295,10 @@ parts={}
 # Dimensions in metres. The little indices belong to the frame, not the drums.
 def press():
     parts.clear()
-    PALETTE.update({
-        'Argent':('F5F6FB',.93),'Edge':('FDFDFF',.91),'Skirt':('CDCFD5',.94),
-        'Reveal':('ACAEB6',.89),'Reed':('D7DCE3',.91),'Flute':('868991',.83),'Recess':('868991',.83),
-        'Ivory gold':('F3E4CB',.64),'Gold bevel':('CDB491',.82),'Etch':('87755C',.52),
-        'Opal':('D0E5D5',.32),'Opal rim':('A8B8A8',.65),'Hoof hollow':('C8C9CF',.78)
-    })
+    # Same neutral silver as the office shell. Shadow only inside the cuts.
+    for label,tone in {'Argent':'E7','Recess':'6F','Flute':'94','Etch':'31','Hoof hollow':'56'}.items():
+        PALETTE[label]=(tone*3,.42)
+    signs=json.loads(Path('HouySigns.json').read_text())
     # Half-sector offset leaves a single uninterrupted facet at the front.
     def circle(r,h,n=24):
         return [orbit((0,h,0),r,(i-.5)*2*pi/n) for i in range(n)]
@@ -317,62 +315,41 @@ def press():
         # shadow from the flutes. The upper rim leaves room for the seal to move.
         profile=[(.168,h),(r-.022,h),(r-.003,h+.006),(r,h+.010),
                  (r,h+.017),(r-.012,h+.031),(r-.027,h+.038)]
-        mats=['Reveal','Skirt','Edge','Skirt','Argent','Edge']
+        mats=['Recess','Argent','Argent','Argent','Argent','Argent']
         if i==3:
             profile.extend([(.185,h+.041),(.177,h+.042),(.175,h+.041),(.175,h)])
-            mats+=['Argent','Edge','Skirt','Reveal']
+            mats+=['Argent','Argent','Argent','Recess']
         else:
             profile.extend([(r-.040,h+.038),(.168,h+.038),(.168,h)])
-            mats+=['Argent','Reveal','Recess']
+            mats+=['Argent','Recess','Recess']
         shell(profile,mats)
         if i:
-            z=r*cos(pi/24)
-            # Tiny cut-metal triangular indices, with a silver highlight on the lip.
-            v=[(-.0047,h+.016,z+.00025),(0,h+.0104,z+.00025),(.0047,h+.016,z+.00025)]
-            for j in range(3):
-                face('Recess' if j!=1 else 'Edge',v[j],v[(j+1)%3],(0,h+.014,z+.00068))
+            box('Recess',(0,h+.0135,r*cos(pi/24)),(.003,.006,.001),.0001,.00025,steps=1)
 
-    # Cards around a radial drum; marks are genuine geometry, never decals.
+    # Cut the actual alphabet used in the gallery into each moving plaque.
+    # The three tracks are keyed to opinions, attachment and evidence in SeatPress.cs.
     def tile(a,kind):
         v=radial(a);tx=(cos(a),0,-sin(a))
-        p=orbit((0,cy,0),radius+.0045,a)
+        p=orbit((0,cy,0),radius+.009,a)
         def at(x,y,d):return local(p,tx,Y,v,(x,y,d))
-        def line(x,y,u,w):
-            tube('Etch',[at(x,y,.0045),at(u,w,.0045)],.00046,6)
-        box('Gold bevel',at(0,0,-.0009),(.032,.027,.0088),.00072,.0011,(tx,Y,v),2)
-        box('Ivory gold',at(0,0,.0032),(.0306,.0258,.0024),.00048,.00073,(tx,Y,v),2)
-        if kind in ('I','II','III'):
-            for j in range(len(kind)):
-                x=(j-(len(kind)-1)*.5)*.004
-                line(x,-.0065,x,.0065)
-        elif kind in ('In','Out'):
-            bezel('Gold bevel',at(0,0,.00465),.0076,.00082,v,24)
-            if kind=='In':
-                lathe('Opal',at(0,0,.00455),[(.007,0),(.0063,.0014),(.004,.00265),(0,.0031)],20,v)
-            else:
-                disc('Opal rim',at(0,0,.00455),.0069,.00045,24,v)
-                disc('Ivory gold',at(0,0,.00484),.0059,.0002,24,v)
-        else:
-            strokes={
-              'E07': [[(-8,-6),(0,6),(8,-6),(-8,-6)],[(0,6),(0,-6)]],
-              'E06': [[(-8,4),(8,4),(-3,-6),(-1,1),(8,4)], [(-8,4),(-1,1)]],
-              'E08': [[(-8,6),(0,4),(8,6),(8,-4),(0,-6),(-8,-4),(-8,6)],[(0,4),(0,-6)]],
-              'E09': [[(-6,-6),(-6,6),(6,6),(6,-6),(-6,-6)],[(-6,1),(6,1)],[(0,1),(0,-6)]],
-              'E10': [[(-8,-5),(-8,5),(8,5),(8,-5),(-8,-5)],[(-8,5),(0,-1),(8,5)]]
-            }
-            for stroke in strokes[kind]:
-                for a0,a1 in zip(stroke,stroke[1:]):line(*(x/1000 for x in a0+a1))
+        box('Recess',at(0,0,-.002),(.046,.039,.016),.001,.003,(tx,Y,v),2)
+        box('Argent',at(0,0,.007),(.043,.036,.004),.001,.0018,(tx,Y,v),2)
+        for stroke in signs[kind]:
+            path=[at((x-6)*.00185,(8-y)*.00182,.0091) for x,y in stroke]
+            for left,right in zip(path,path[1:]):
+                tube('Etch',[left,right],.00162,6)
+            for joint in path[1:-1]:disc('Etch',joint,.0016,.0016,8,v)
     for i,(name,marks) in enumerate((
-            ('Opinion',('I','II','III')),('Filing',('Out','In')),
-            ('Evidence',('E07','E06','E08','E09','E10')))):
+            ('Opinion',('strike','brace','mirror')),('Filing',('absence','hold')),
+            ('Evidence',('track','leaf','volume','threshold','countermark')))):
         cy=.2275-i*.081
-        radius=.181+i*.015
+        radius=.192+i*.015
         node(name,(0,cy,0))
         lathe('Flute',anchor,[(.170,-.0212),(radius,-.0212),(radius,.0212),(.170,.0212),(.170,-.0212)],60)
         for j in range(60):
             a=2*pi*j/60
-            if j%(60//len(marks))==0:continue
-            box('Reed',orbit(anchor,radius+.0018,a),(.0031,.041,.0065),
+            if min(j%(60//len(marks)),(-j)%(60//len(marks)))<=1:continue
+            box('Argent',orbit(anchor,radius+.0018,a),(.0055,.041,.0065),
                 .00032,.0004,((cos(a),0,-sin(a)),Y,radial(a)),1)
         for j,kind in enumerate(marks):tile(2*pi*j/len(marks),kind)
 
@@ -380,9 +357,8 @@ def press():
     # cm contact area shares the horse scale used by the other furniture.
     node('Seal',(0,.291,0))
     shell([(.170,.273),(.174,.275),(.174,.289),(.172,.291),(.151,.293)],
-          ['Skirt','Reveal','Edge','Argent'])
+          ['Argent','Recess','Argent','Argent'])
     n=96
-    def ellipse(r,h):return [(r*sin(2*pi*j/n),h,r*1.2*cos(2*pi*j/n)) for j in range(n)]
     outer=circle(.151,.293)
     # Interpolate around the 24-gon in four substeps to avoid T-shaped holes.
     perimeter=[]
@@ -390,19 +366,30 @@ def press():
         q=(j+2)//4
         f=((j+2)%4)*.25
         perimeter.append(add(mul(outer[q%24],1-f),mul(outer[(q+1)%24],f)))
-    a=ellipse(.1,.293);b=ellipse(.097,.2903)
-    c=ellipse(.091,.2903);d=ellipse(.088,.293)
-    band('Argent',perimeter,a)
-    band('Argent',d,[(0,.293,0)]*n)
-    # Open end towards the person operating the seal.
-    for k in range(n):
-        j=(k+1)%n
-        if 21<=k<75:
-            for l,u,m in ((a,b,'Hoof hollow'),(b,c,'Edge'),(c,d,'Hoof hollow')):
-                face(m,l[k],l[j],u[j],u[k])
-        else:face('Argent',a[k],a[j],d[j],d[k])
-    face('Hoof hollow',a[21],d[21],c[21],b[21])
-    face('Hoof hollow',a[75],b[75],c[75],d[75])
+    # Full U with straight heel faces, a deep bevel and six nail seats.
+    # Paired paths run from the right heel around the toe to the left heel.
+    def shoe(side):
+        return curved([(x,.293,z) for x,z in side]+[(-x,.293,z) for x,z in side[-2::-1]],8)
+    rim=shoe([(.078,.108),(.096,.057),(.101,.0),(.091,-.057),(.055,-.101),(0,-.119)])
+    core=shoe([(.04,.108),(.059,.050),(.063,.0),(.055,-.041),(.034,-.070),(0,-.080)])
+    band('Argent',perimeter[8:89],rim,False)
+    band('Argent',core,[(0,.293,0)]*len(core))
+    front=[(-.078+.038*j/4,.293,.108) for j in range(4)]
+    front+=[(-.04+.01*j,.293,.108) for j in range(8)]
+    front+=[(.04+.038*j/4,.293,.108) for j in range(5)]
+    band('Argent',perimeter[88:]+perimeter[:9],front,False)
+    def rail(t,h):
+        return [add(add(mul(a,1-t),mul(b,t)),(0,h-.293,0)) for a,b in zip(rim,core)]
+    layers=[rim,rail(.09,.286),rail(.17,.286),rail(.23,.290),
+            rail(.77,.290),rail(.83,.286),rail(.91,.286),core]
+    for mat,a,b in zip(['Recess','Hoof hollow','Flute','Flute','Recess','Hoof hollow','Recess'],layers,layers[1:]):
+        band(mat,a,b,False)
+        for k in (0,-1):
+            face('Recess',a[k],b[k],(b[k][0],.293,.108),(a[k][0],.293,.108))
+    mid=rail(.5,.2901)
+    for j in (6,14,22):
+        for k in (j,-1-j):
+            disc('Etch',mid[k],.0052,.0006,8,Y,.0002)
     write(STORY/'SeatPress.glb')
 
 if __name__=='__main__':

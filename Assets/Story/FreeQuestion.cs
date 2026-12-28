@@ -87,7 +87,10 @@ public sealed partial class GalleryReader
         }finally{GUI.skin.settings.cursorColor=caret;GUI.matrix=matrix;}
         Write(pendingAnswer==null?"回车　提问":"等待答复",x,FooterY,430,21,false,A.MiddleRight);
         Write("Esc　返回",24,FooterY,430,21);
-        if(Click(new R(-173,FooterY-32,169,64))&&!composing)SubmitQuestion();
+        bool ready=!composing&&pendingAnswer==null&&!string.IsNullOrWhiteSpace(questionInput);
+        Underline(165,new R(-173,FooterY-32,169,64),-129,104,FooterY+20,false,ready);
+        Underline(166,new R(4,FooterY-32,169,64),24,102,FooterY+20);
+        if(ready&&Click(new R(-173,FooterY-32,169,64)))SubmitQuestion();
         if(Click(new R(4,FooterY-32,169,64)))EndQuestion();
     }
 }

@@ -233,7 +233,6 @@ public sealed partial class GalleryReader
             case "station":Talk(story.StationNode);break;
             case "gate":Talk(story.GateNode);break;
             case "passSign":Talk(story.PassSign);break;
-            case "exit":Talk("exit");break;
             case "notice":ReadDocument(story.IsLabor?"E07":"E01");break;
             default:
                 if(story.Docs.ContainsKey(p.key))ReadDocument(p.key);

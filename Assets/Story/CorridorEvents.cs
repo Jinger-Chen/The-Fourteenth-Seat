@@ -45,7 +45,8 @@ public sealed partial class GalleryReader
         return filter;
     }
     float gateCooldown,gateTime=-1;
-    bool gateTriggered;
+    bool gateTriggered,gateReady;
+    float gateLift;
     bool AcrossGate(Vector2 from,Vector2 to)=>CorridorRules.Crossing(to.x,from.y,to.y);
     VisitPoint At(string k)=>Array.Find(stops,x=>x.key==k);
     // TextMesh faces local -Z. Restrict the legibility of labels to their own side.
@@ -84,28 +85,47 @@ public sealed partial class GalleryReader
         DressYahoo(returning,YahooForm.Yahoo15Idle);
         posts.Remove(returning);
         var gate=Group("东侧通道",new Vector3(at.x,0,at.z));
-        foreach(float x in new[]{-1.4f,1.4f}){
-            Part(gate,"限行柱",new Vector3(x,.53f,0),new Vector3(.07f,1.06f,.07f),"A78648");
-            Part(gate,"柱脚",new Vector3(x,.04f,0),new Vector3(.27f,.08f,.27f),"4C3734");
+        InstrumentModel.Load(gate,CastFile("PearlGate.glb"),owned);
+        bar=gate.Find("Portcullis");
+        gate.Find("Strands").SetParent(bar,false);
+        // Use the existing door's live pearl, glass and separator materials.
+        var strands=GameObject.Find($"旧银珠串 {PearlArch.Count/2+1:00}");
+        var beads=strands.GetComponent<MeshRenderer>().sharedMaterials;
+        beads[0]=OfficeSilver();
+        bar.Find("Strands").GetComponent<MeshRenderer>().sharedMaterials=beads;
+        foreach(var section in new[]{bar,gate.Find("Piers")})
+            section.GetComponent<MeshRenderer>().sharedMaterial=OfficeSilver();
+        foreach(float dx in new[]{-1.4f,1.4f}){
+            var basePoint=new Vector3(at.x+dx,0,at.z);
+            posts.Add(Group("通行栏柱脚",basePoint));
+            FloorShade(gate,new Vector3(dx,.001f,0),.58f,.46f);
         }
-        bar=Part(gate,"临时挡杆",new Vector3(0,.85f,0),new Vector3(2.77f,.049f,.039f),"825139");
-        var label=At("passSign");
-        var panel=Group("通行牌",new Vector3(label.x,0,label.z));
-        Part(panel,"许可牌",new Vector3(0,1.06f,0),new Vector3(.65f,.15f,.036f),"FFFFFF");
-        gateSign=Inscribe(panel,new Vector3(0,label.y,.021f),"threshold hold countermark track",.093f);
-        gateReverse=Inscribe(panel,new Vector3(0,label.y,-.021f),"threshold hold countermark track",.093f,true);
+        var label=At("passSign").pos-gate.position;
+        gateSign=Inscribe(gate,label+Vector3.forward*.15f,"threshold hold countermark track",.052f);
+        gateReverse=Inscribe(gate,label-Vector3.forward*.15f,"threshold hold countermark track",.052f,true);
     }
     void SyncCorridor(){
         if(!cart)return;
         var state=story.S.workStatus;
         workmate.gameObject.SetActive(state=="working"||state=="awaiting_review");
-        bar.gameObject.SetActive(!story.CanPass);
+        if(!gateReady){
+            gateLift=story.CanPass?1:0;gateReady=true;
+            bar.localPosition=Vector3.down*(gateLift*1.16f);
+            bar.gameObject.SetActive(!story.CanPass);
+        }
         string phrase=story.PassSign=="passOpen"?"threshold arch leaf track":
             story.PassSign=="passPaused"?"threshold strike absence track":"threshold hold countermark track";
         gateSign.sharedMesh=gateReverse.sharedMesh=Script(phrase);
     }
     void StepCorridor(string gesture){
         float dt=Mathf.Min(Time.unscaledDeltaTime,.08f);
+        // Retract the whole panel into the floor. The piers and inscription stay put.
+        float travel=Mathf.MoveTowards(gateLift,story.CanPass?1:0,dt/.58f);
+        if(travel!=gateLift){
+            gateLift=travel;
+            bar.localPosition=Vector3.down*(Mathf.SmoothStep(0,1,travel)*1.16f);
+            bar.gameObject.SetActive(travel<1);
+        }
         foreach(var t in tags){
             Vector3 delta=transform.position-t.transform.position;
             t.GetComponent<MeshRenderer>().enabled=delta.sqrMagnitude<12.25f&&Vector3.Dot(delta,t.transform.forward)<-.03f;

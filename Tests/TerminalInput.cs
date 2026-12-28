@@ -39,7 +39,7 @@ public sealed partial class GalleryReader {
         if(shelf.Length!=5)throw new Exception("Missing screen");
         foreach(var s in shelf){
             if(!Visit(s.order)||focus!=s)throw new Exception("focus "+s.name);
-            string initial=s.bookId;
+            string initial=s.newsId;
             Record("focus "+s.name+" "+initial+" at "+transform.position);
             if(s.order==3){
                 var r=s.GetComponent<MeshRenderer>();
@@ -49,30 +49,30 @@ public sealed partial class GalleryReader {
                 yield return Shot("table-catalogue");
             }
             var unique=new HashSet<string>();
-            for(int i=0;i<9;i++){
-                unique.Add(s.bookId);
+            for(int i=0;i<5;i++){
+                unique.Add(s.newsId);
                 if(!Browse(1))throw new Exception("browse");
             }
-            if(unique.Count!=9||initial!=s.bookId)throw new Exception("wrap");
+            if(unique.Count!=5||initial!=s.newsId)throw new Exception("wrap");
             var arrow=eye.WorldToScreenPoint(s.transform.TransformPoint(new Vector3(-.121f,0,0)));
-            if(!ReadAt(arrow,false)||Open||s.bookId==initial)throw new Exception("arrow");
-            if(!Browse(-1)||s.bookId!=initial)throw new Exception("reverse");
-            if(!ReadAt(new Vector2(Screen.width/2f,Screen.height/2f),false)||current.id!=initial)throw new Exception("open");
+            if(!ReadAt(arrow,false)||Open||s.newsId==initial)throw new Exception("arrow");
+            if(!Browse(-1)||s.newsId!=initial)throw new Exception("reverse");
+            if(!ReadAt(new Vector2(Screen.width/2f,Screen.height/2f),false)||ReportId!=initial)throw new Exception("open");
             Back();UpdateFocus();
-            Record("PASS "+s.name+" nine records, wrap, pointer, reverse, read and back");
+            Record("PASS "+s.name+" five photo reports, wrap, pointer, reverse, read and back");
         }
         if(!Visit(3))throw new Exception("table");
         Record("ready "+FocusId);
-        while(FocusId=="BOOK_04"&&!Open)yield return null;
+        while(FocusId=="NEWS_04"&&!Open)yield return null;
         Record("Right -> "+FocusId);
         yield return Shot("table-next");
         while(!Open)yield return null;
-        Record("Y -> "+current.id);
+        Record("Y -> "+ReportId);
         yield return Shot("table-reading");
         while(Open)yield return null;
         yield return null;
         Record("B -> "+FocusId);
-        if(!BrowsingScreen||FocusId!="BOOK_05")throw new Exception("return");
+        if(!BrowsingScreen||FocusId!="NEWS_05")throw new Exception("return");
         Record("PASS table keyboard");
         Application.Quit();
     }
