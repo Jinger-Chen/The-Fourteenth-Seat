@@ -1,0 +1,87 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+PASS gate uses pod silver
+PASS closed beaded gate
+PASS approach gate
+image Gate
+PASS reach inscription
+PASS integral sign focus
+PASS read permission
+image GateDetail
+PASS approach from other side
+PASS reverse side inscription reach
+PASS gate retracts with authorization
+image GateOpen
+PASS suspension restores gate
+PASS same canister on both shifts
+PASS chassis collision
+PASS reach station
+PASS Y for west vacuum
+PASS station text
+image Cart
+image Chassis
+PASS post-verdict station 0
+PASS post-verdict station 1
+PASS post-verdict station 2
+PASS absent during hearing
+PASS chamber approach
+PASS desk focus
+display 1440x900
+PASS no preselected verdict
+image Open
+PASS clear controls beside frosted choices
+PASS resting cap (-280.00, -213.26)
+PASS unselected lid cannot sign
+PASS separate drum 0 at (-280.00, 16.97)
+PASS mouse captured ring 0
+PASS settled drum 0
+PASS upper selects opinion only
+PASS separate drum 1 at (-280.00, 124.08)
+PASS mouse captured ring 1
+PASS settled drum 1
+PASS middle files drawing
+PASS separate drum 2 at (-280.00, 227.45)
+PASS mouse captured ring 2
+PASS settled drum 2
+PASS lower selects next exhibit
+PASS filing follows reverse rotation
+PASS withdraw only selected attachment
+PASS mandatory notice retained
+PASS defence without filed receipt
+PASS back preserves choice
+PASS third opinion
+PASS all available records filed
+image Full
+image FullSign
+PASS restore mandatory record alone
+image File
+PASS restored walk camera and lens
+image Press
+PASS select receipt
+PASS include receipt
+image Ready
+PASS active underline settles
+PASS press uses pod silver
+PASS receipt changes defence
+image Sign
+PASS release does not sign
+PASS press on physical hoof
+PASS cap drag boundary
+PASS dragging out cancels
+PASS direct press from dials
+PASS focus loss cancels
+image Holding
+PASS lid travel
+PASS seal commits filed defence
+image Sealed
+PASS sealed record immutable
+PASS release camera for witness
+image Detail
+image SealDetail
+PASS record survives reload
+PASS badge on desk, farewell inside hearing
+image Farewell
+PASS replay after farewell
+PASS deferred station has canister and worker after reload
+image Return
+INSTRUMENTS COMPLETE

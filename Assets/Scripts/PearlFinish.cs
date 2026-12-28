@@ -5,36 +5,36 @@ using UnityEngine;
 // V selects the body colour of the whole bead, independent of the camera.
 internal static class PearlFinish
 {
-    static readonly Color[] tints={
-        Color.white, new Color(.562f,.865f,.838f), new Color(1,.846f,.61f), new Color(.94f,.70f,.768f)
-    };
+    // The shell stays white at grazing angles. Only the brightness of the
+    // polished facets changes. Silver wire and hardware use the pod metal.
+    static readonly Color[] tints={Color.white,new Color(.052f,.405f,.221f)};
     internal static Texture2D MakeRamp(){
-        Color[] sheen={
-            new Color(.79f,.78f,.97f),new Color(.91f,.78f,.90f),
-            new Color(.73f,.93f,1),new Color(.83f,.98f,.98f),
-            new Color(.98f,.87f,.95f),new Color(.94f,.94f,1),
-            new Color(.78f,.96f,.98f),new Color(1,.93f,.88f)};
+        float[] sheen={.80f,.86f,.78f,.95f,.91f,1f,.88f,.97f};
         var map=new Texture2D(sheen.Length,tints.Length,TextureFormat.RGBA32,false,true){
             name="贝母光泽",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear};
         var pixels=new Color[sheen.Length*tints.Length];
         for(int row=0;row<tints.Length;row++)
-            for(int i=0;i<sheen.Length;i++)pixels[row*sheen.Length+i]=sheen[i]*tints[row];
+            for(int i=0;i<sheen.Length;i++){
+                var color=sheen[i]*tints[row];
+                color.a=1;
+                pixels[row*sheen.Length+i]=color;
+            }
         map.SetPixels(pixels);
         map.Apply(false,true);
         return map;
     }
     internal static Vector2 Facet(Vector3 n,int row)=>
         new Vector2(.5f+.44f*n.y+.21f*n.x,(row+.5f)/tints.Length);
-    internal static int Shade(int pick)=>pick<57?0:pick<77?1:pick<92?2:3;
+    internal static int Shade(int pick)=>pick<17?1:0;
 
-    // The portable GLB stores four separate PBR finishes. Fold them back
+    // The portable GLB stores white shell and jade separately. Fold them back
     // into one draw in Unity without depending on the order of the colours.
     internal static void Gate(Mesh mesh,Material[] slots){
         var uv=new Vector2[mesh.vertexCount];
         var normals=mesh.normals;
         var beads=new List<int>();
         for(int i=1;i<slots.Length;i++){
-            int row=slots[i].name switch {"Celadon"=>1,"Champagne"=>2,"Rose"=>3,_=>0};
+            int row=slots[i].name=="Jade"?1:0;
             int[] ix=mesh.GetTriangles(i);
             foreach(int v in ix)uv[v]=Facet(normals[v],row);
             beads.AddRange(ix);

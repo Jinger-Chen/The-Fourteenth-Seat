@@ -115,7 +115,7 @@ def bezel(m,p,r,thick,axis=Y,n=40):
     b=thick
     lathe(m,p,[(r-b,-b*.45),(r,-b*.45),(r+b*.2,0),(r-b*.13,b*.45),
                (r-b*.79,b*.45),(r-b,b*.20),(r-b,-b*.45)],n,axis)
-def write(path, *, iridescent=()):
+def write(path, *, polished=()):
     blob=bytearray()
     doc={'asset':{'version':'2.0','generator':'The Fourteenth Seat / SeatInstruments'},
          'scene':0,'scenes':[{'nodes':list(range(len(parts)))}],
@@ -143,12 +143,9 @@ def write(path, *, iridescent=()):
                 tint=[round(((c/255+.055)/1.055)**2.4,6) if c>10 else c/3294.6 for c in bytes.fromhex(hexval)]
                 doc['materials'].append(dict(name=m,doubleSided=True,pbrMetallicRoughness=dict(baseColorFactor=tint+[1],
                     metallicFactor=metal,roughnessFactor=.24 if metal>.4 else .52)))
-                if m in iridescent:
+                if m in polished:
                     finish=doc['materials'][-1]
                     finish['pbrMetallicRoughness']['roughnessFactor']=.27
-                    finish['extensions']={'KHR_materials_iridescence':dict(iridescenceFactor=.18,
-                        iridescenceIor=1.33,iridescenceThicknessMaximum=390)}
-                    doc['extensionsUsed']=list(finish['extensions'])
             assert max(ix)<65535 and len(ix)%3==0
             primitives.append(dict(material=colors[m],attributes=dict(POSITION=put([p[:3] for p in v],3,5126),
                     NORMAL=put([p[3:] for p in v],3,5126)),indices=put([(i,) for i in ix],1,5123)))

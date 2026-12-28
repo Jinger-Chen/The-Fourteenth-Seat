@@ -20,8 +20,7 @@ public sealed partial class GalleryReader
     }
     Texture2D pearlRamp;
     // A single coating per curtain, even when its strands swing separately.
-    // The furnishings shader lights each facet. The thin film only shifts the
-    // underlying white a little with the viewing angle. No animation timer.
+    // Compensate for the warm gallery light, then vary intensity only.
     readonly System.Collections.Generic.Dictionary<Transform,(Material finish,Vector3 center,Vector3 axis)> curtains=new();
     Material Nacre(Transform frame,Vector3 center,Vector3 axis){
         if(curtains.TryGetValue(frame,out var entry))return entry.finish;
@@ -39,8 +38,8 @@ public sealed partial class GalleryReader
         Vector3 eyePos=transform.position;
         foreach(var layer in curtains.Values){
             float incidence=Mathf.Abs(Vector3.Dot(layer.axis,(eyePos-layer.center).normalized));
-            layer.finish.SetVector("_Tint",Vector4.Lerp(new Vector4(.56f,.69f,.835f,1),
-                new Vector4(.654f,.645f,.774f,1),Mathf.SmoothStep(0,1,incidence)));
+            float light=Mathf.SmoothStep(1.08f,1f,incidence);
+            layer.finish.SetVector("_Tint",new Vector4(.637f*light,.685f*light,.776f*light,1));
         }
     }
     void FitSilver(){

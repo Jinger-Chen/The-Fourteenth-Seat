@@ -137,7 +137,9 @@ public static class PearlArch
             float h=end?.042f:r*(.87f+.28f*(float)rng.NextDouble());
             float gap=.4f+(float)rng.NextDouble();
             if(r<.015f)gap*=.48f;
-            cuts[i]=(r,h,PearlFinish.Shade(rng.Next(100)),gap);
+            int tone=PearlFinish.Shade(rng.Next(100));
+            if(i>0&&cuts[i-1].tone!=0)tone=0;
+            cuts[i]=(r,h,tone,gap);
             free-=2*h;
             weight+=gap;
         }

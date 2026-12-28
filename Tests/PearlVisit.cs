@@ -30,12 +30,12 @@ public sealed partial class GalleryReader {
     }
     void BeginProbe(){StartCoroutine(ProbeRun());}
     static void Verify(bool ok,string name){Record((ok?"PASS ":"FAIL ")+name);}
-    // One material, four distinct swatches. Each individual bead must stay
+    // One material, white and jade swatches. Each individual bead must stay
     // in its own swatch while the U coordinate varies with its facets.
     static int Swatches(Mesh mesh,int slot){
         int mask=0;
         var uv=mesh.uv;
-        foreach(int v in mesh.GetTriangles(slot))mask|=1<<Mathf.FloorToInt(uv[v].y*4);
+        foreach(int v in mesh.GetTriangles(slot))mask|=1<<Mathf.FloorToInt(uv[v].y*2);
         return mask;
     }
     static bool CheckCuts(Mesh mesh){
@@ -95,15 +95,18 @@ public sealed partial class GalleryReader {
             if(slots.Length==2&&slots[0]==OfficeSilver()&&slots[1]==pearl)count++;
         }
         Verify(count==27,side+" arch 27 nacre strands with silver wires ("+count+")");
-        Verify(swatches==15&&CheckCuts(door.transform.Find("旧银珠串 14").GetComponent<MeshFilter>().sharedMesh),
-            side+" mixed diameters and four pearl shades");
+        Verify(swatches==3&&CheckCuts(door.transform.Find("旧银珠串 14").GetComponent<MeshFilter>().sharedMesh),
+            side+" mixed diameters and white and jade pearls");
         var center=door.transform.position+Vector3.up*1.21f;
         View(center+door.transform.forward*3.05f,center,54);
         yield return Shot(side);
         var white=pearl.GetVector("_Tint");
         View(center+door.transform.forward*.79f+Vector3.right*.86f,center,46);
         yield return Shot(side+"Detail");
-        float shift=(white-pearl.GetVector("_Tint")).magnitude;
+        var sideLight=pearl.GetVector("_Tint");
+        Vector3 front=white,oblique=sideLight;
+        Verify((front.normalized-oblique.normalized).magnitude<.0001f,side+" stable hue with viewing angle");
+        float shift=(white-sideLight).magnitude;
         Verify(shift>.001f&&shift<.12f,side+" angle-dependent sheen "+shift);
         if(hall){
             for(int i=1;i<=3;i++){
@@ -112,7 +115,7 @@ public sealed partial class GalleryReader {
                 var fitted=pod.GetComponent<MeshFilter>().sharedMesh;
                 int shades=0;
                 for(int k=0;k<ms.Length;k++)if(ms[k]==curtains[pod.transform].finish)shades|=Swatches(fitted,k);
-                Verify(shades==15,"pod "+i+" four pearl shades");
+                Verify(shades==3,"pod "+i+" white and jade pearls");
                 Verify(Array.FindAll(ms,m=>m==curtains[pod.transform].finish).Length==4&&ms[4]==OfficeSilver(),
                     "pod "+i+" beads coated and office silver preserved");
             }
@@ -130,7 +133,12 @@ public sealed partial class GalleryReader {
         Verify(gateSlots[1].mainTexture==pearl.mainTexture&&mesh.uv.Length==mesh.vertexCount,
             "shared nacre ramp and gate facet coordinates");
         Verify(mesh.GetIndexCount(0)==31*5*6&&mesh.GetIndexCount(1)==31*12*8*10*3,"31 wires and 372 faceted beads");
-        Verify(Swatches(mesh,1)==15&&CheckCuts(mesh),"gate mixed diameters and four pearl shades");
+        Verify(Swatches(mesh,1)==3&&CheckCuts(mesh),"gate mixed diameters and white and jade pearls");
+        var uv=mesh.uv;
+        var ix=mesh.GetTriangles(1);
+        int jade=0;
+        for(int k=0;k<ix.Length;k+=8*10*3)if(uv[ix[k]].y>.5f)jade++;
+        Verify(jade==62,"gate 310 white shell and 62 jade beads");
         var gate=At("gate").pos;
         var aim=new Vector3(gate.x,.84f,gate.z);
         View(aim+new Vector3(.01f,.32f,-3.14f),aim,41);

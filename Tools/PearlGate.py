@@ -4,7 +4,7 @@ from SeatInstruments import PALETTE, STORY, parts, node, face, box, lathe, write
 
 def build():
     parts.clear()
-    shells={'Nacre':'EEECE9','Celadon':'B7D9D5','Champagne':'EEDBBE','Rose':'E6CCD1'}
+    shells={'Nacre':'F1F1EF','Jade':'338664'}
     PALETTE.update({'Office silver':('E7E7E7',.42),'Wire':('E7E7E7',.42)})
     PALETTE.update({name:(color,.21) for name,color in shells.items()})
     silver='Office silver'
@@ -84,15 +84,21 @@ def build():
             if cut==0:gap[i]*=.48
         slack=height-sum(.002*cuts[k][1] for k in order)
         assert slack>0
+        # Two separated jade accents per strand. Keep the previous angles
+        # and geometry by drawing the same two values per bead as before.
+        finish=[(rng.random(),rng.random()*pi/4) for _ in order]
+        priority=sorted(range(len(order)),key=lambda i:finish[i][0])
+        first=priority[0]
+        second=next(i for i in priority if abs(i-first)>=4)
         y=.974
         for i,cut in enumerate(order):
             r,h=(m*.001 for m in cuts[cut])
             y-=slack*gap[i]/sum(gap)+h
             assert .214<y-h<y+h<.974
-            tone=rng.choices(list(shells),weights=(57,20,15,8))[0]
+            tone='Jade' if i in (first,second) else 'Nacre'
             profile=[(0,-h),(.32*r,-h),(.83*r,-.64*h),(r,-.07*h),(.86*r,.58*h),(.33*r,h),(0,h)]
-            lathe(tone,(x,y,0),profile,8,turn=rng.random()*pi/4)
+            lathe(tone,(x,y,0),profile,8,turn=finish[i][1])
             y-=h
-    write(STORY/'PearlGate.glb',iridescent=shells)
+    write(STORY/'PearlGate.glb',polished=shells)
 
 if __name__=='__main__':build()
