@@ -1,12 +1,12 @@
 # 《慧骃国：第十四席》游戏 UI 说明
 
-[返回项目](../README.md) · [设计反馈与实物参考](Feedback.md) · 对应 Unity 源码 1.24.1
+[返回项目](../README.md) · [设计反馈与实物参考](Feedback.md) · 对应 Unity 源码 1.25.0
 
 **看动作时，画面保持清晰，只留必要的白字。停下来读内容时，用磨砂玻璃和纯白文字。** 金属、珠宝和装饰纹样留给场景里的实物。
 
 | 看动作 | 读材料 |
 | --- | --- |
-| ![Y-09 指路时，画面下方只有白字操作提示](../Verification/04-point.png) | ![案卷在模糊的议事厅背景上显示白字和选项](../Verification/ReviewUI/File.png) |
+| ![Y-09 指路时，画面下方只有白字操作提示](../Verification/04-point.png) | ![案卷在模糊的议事厅背景上显示白字和选项](../Verification/Rotary125/File.png) |
 | 先让玩家看见手指向哪里，动作结束再提示下一步。 | 先读问题，再看材料。短白线标明当前选项，底部显示按键。 |
 
 ## 不同场景怎么显示
@@ -22,16 +22,21 @@
 
 ## 第二案的审议页
 
-| 选择意见 | 签署前核对 |
-| --- | --- |
-| ![左边的实体按键清晰，右边列出三种等权意见](../Verification/ReviewUI/Press.png) | ![核对附件和意见后，单独长按签名](../Verification/ReviewUI/Sign.png) |
-| 三种意见同色、同字号，初始不选中任何一项。按键编号与文字顺序一致。 | 显示提交材料、意见和不可撤回的后果。签署需要重新按住 A 或实体 XIV 键 0.8 秒。 |
+![左侧保留金属转环的清晰视野，右侧显示选择、陈述和入卷材料](../Verification/Rotary125/Ready.png)
 
-- **选意见**　按 1、2、3，或点实体键。也可用方向键选择、A 确认。选择只生成草稿。
-- **核对**　提交前可修改意见、更换附件或离席。读过但未附卷的回执不能写成已提交。
-- **签署**　[长按过程中](../Verification/ReviewUI/Holding.png)松开、把鼠标移出按键或切出窗口均取消。[封卷后](../Verification/ReviewUI/Sealed.png)从笔记的「署名档案」回看。
+左侧的三枚小三角固定在外壳上，正下方的标记代表当前选择。右侧沿用磨砂白字，短线指向键盘正在操作的一层。回到材料清单时恢复整屏磨砂。
 
-左侧控制器需要看清和点击，只有右侧文字区使用磨砂。回到材料清单时恢复整屏磨砂。移除[旧版](../Verification/Instruments1240/Press.png)的实色蓝底、金字、边框和装饰分隔线。实体按钮、指针与灯珠属于上一版模型，造型精简另行看图确认。
+| 位置 | 操作 | 画面反馈 |
+| --- | --- | --- |
+| 下层 | 翻看离岗记录、折叠画、条例、调配登记和探视回执 | 图标转到正前方，右栏显示材料名。未取得的材料只显示序号。 |
+| 中层 | 单独加入或撤回当前材料 | 空圈表示未入卷，浅色珠子表示已入卷。切换材料时显示那份材料自己的状态。离岗记录固定入卷。 |
+| 上层 | 选择支持处罚、为耶胡辩护或保留意见 | 初始留空，选中后依次对应 I、II、III。辩护陈述随探视回执是否入卷更新。 |
+| 顶盖 | 长按马蹄印 0.8 秒 | 顶盖下沉，进度线走完后封卷。提前松开、移出顶盖或切出窗口都会取消。 |
+
+- **鼠标**　左右拖动任意一层，或将指针放到转环上滚动。拖动中跨到相邻层，仍只操作最先按住的那一层。也可点击右侧的左右箭头。
+- **键盘**　↑↓ 选层，←→ 旋转，1、2、3 可直接选立场。按 A 阅读陈述，再按 A 核对附件，重新按住 A 才会签署。B 返回修改。
+- **签署**　[尚未选择立场](../Verification/Rotary125/Press.png)时不能签署。选好后可直接按住蹄印，或先打开[核对页](../Verification/Rotary125/Sign.png)。[长按中](../Verification/Rotary125/Holding.png)可取消，[封卷后](../Verification/Rotary125/Sealed.png)可从笔记的「署名档案」回看。
+- **满卷检查**　[16∶10](../Verification/Rotary125/Full.png)与 [16∶9](../Verification/Rotary125/FullWide.png)下均逐行列出五份材料。[签署清单](../Verification/Rotary125/FullSign.png)继续显示撤回条件。
 
 ## 排版和按键
 
@@ -58,4 +63,4 @@
 - [ ] 看手势时没有遮挡，翻译只在主动阅读后出现。读完回到原物件或笔记的原选中行。
 - [ ] 空选时连按 A 不会替玩家表态。短按不签署，返回不改变已封存记录。
 
-实现位置见 [字体](../Assets/ReadingRoom/GalleryType.cs)、[磨砂效果](../Assets/ReadingRoom/ReadingFocus.cs)、[对话与笔记](../Assets/Story/VisitorInterface.cs)、[书画排版](../Assets/ReadingRoom/BookLayout.cs) 和 [审议页](../Assets/Story/SeatPress.cs)。[实机测试记录](../Verification/ReviewUI/Instruments.log)列出已验证的项目。[宽屏实测](../Verification/ReviewUI/SignWide.png)和[对应记录](../Verification/ReviewUI/InstrumentsWide.log)可供复核。
+实现位置见 [字体](../Assets/ReadingRoom/GalleryType.cs)、[磨砂效果](../Assets/ReadingRoom/ReadingFocus.cs)、[对话与笔记](../Assets/Story/VisitorInterface.cs)、[书画排版](../Assets/ReadingRoom/BookLayout.cs) 和 [审议页](../Assets/Story/SeatPress.cs)。[实机测试记录](../Verification/Rotary125/Instruments.log)列出已验证的项目。[宽屏实测](../Verification/Rotary125/SignWide.png)和[对应记录](../Verification/Rotary125/InstrumentsWide.log)可供复核。

@@ -105,7 +105,7 @@ public sealed partial class GalleryReader
     string RowText(string key){
         switch(key){
             case "task":return story.Task+"\n\n"+Room+"　"+Inventory+"\n\n"+Assistance()+(saveError!=null?"\n"+saveError:"");
-            case "controls":return "方向键　行走　　 Shift　快走\n鼠标　观察　　 单击　锁定视角\nX　交谈　　 Y　阅读与查看\nA　确认选项　　 B　返回　　 E　过门\nTab　档案　　 J　任务与方向\n\n电梯口 E 观景，F 直达。舱内看向空处长按 E 跳过。L 切换书画语言。签名须长按确认，提交后自动保存。";
+            case "controls":return "方向键　行走　　 Shift　快走\n鼠标　观察　　 单击　锁定视角\nX　交谈　　 Y　阅读与查看\nA　确认选项　　 B　返回　　 E　过门\nTab　档案　　 J　任务与方向\n\n电梯口 E 观景，F 直达。舱内看向空处长按 E 跳过。L 切换书画语言。审议时上下选层、左右旋转。按住马蹄印或 A 签署，提交后自动保存。";
             case "restart":return "从穹顶大厅开始新的一次访问。确认前不会清空当前进度。";
             case "ending":return "重看最后的字幕，或回到居留审议。";
             case "signed":return story.S.signedCaseRecord;
@@ -137,11 +137,7 @@ public sealed partial class GalleryReader
         }
         int len=journal?rows.Count:story.Options.Count;
         if(len<1)return;
-        if(atPress&&(Input.anyKeyDown||Mathf.Abs(Input.mouseScrollDelta.y)>.1f))pressPointer=false;
-        if(atPress&&story.Id=="opinion"&&(Key(KeyCode.LeftArrow)||Key(KeyCode.RightArrow))){
-            int delta=Key(KeyCode.RightArrow)?1:-1;
-            cursorIndex=cursorIndex<0||cursorIndex>=3?(delta>0?0:2):(cursorIndex+delta+3)%3;
-        }
+        if(atPress&&story.Id=="opinion"){HandleRings();return;}
         if(Key(KeyCode.UpArrow)||Input.mouseScrollDelta.y>.1f){
             CancelSigning();cursorIndex=cursorIndex<0?len-1:(cursorIndex+len-1)%len;
         }

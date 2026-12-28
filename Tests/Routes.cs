@@ -176,6 +176,21 @@ class Routes {
   Console.WriteLine("PASS early evidence, optional leads, withdrawn receipt, direct replay, pending gate, book and record.");
  }
  // Each optional document has three states: unseen, read only, or attached.
+ static void RotaryFiling(){
+  Start();v.Inspect("E07");Next();v.Inspect("E10");Next();
+  v.Open("paper");Go("point","empty","offer","@E06","");
+  v.Open(v.Council);Go("file","opinion");
+  Check(!v.ToggleSupplement("E07")&&!v.ToggleSupplement("E08")&&!v.ToggleSupplement("E01"),"protect fixed, unseen and unrelated records");
+  Check(v.ToggleSupplement("E10")&&v.Options[1].to=="defend","attach and recompute defence");
+  Check(v.ToggleSupplement("E06")&&v.ToggleSupplement("E10")&&v.Options[1].to=="uncertain","withdraw and recompute defence");
+  Check(v.S.hearingExhibits.SequenceEqual(new[]{"E07","E06"}),"unrelated attachment unchanged");
+  Check(v.ToggleSupplement("E10"),"re-file receipt");
+  Go("defend","sign","@verdict");
+  Check(v.S.verdict==1&&!v.ToggleSupplement("E10"),"signature locks receipt");
+  Reload();
+  Check(v.S.signedExhibits.SequenceEqual(new[]{"E07","E06","E10"})&&!v.ToggleSupplement("E06"),"signed selection persists");
+  Console.WriteLine("PASS rotary filing, defence with and without receipt, fixed evidence, sealing and reload.");
+ }
  static void EvidenceMatrix(){
   Start();v.Inspect("E07");Next();
   var saved=JsonSerializer.Serialize(v.S,opt);
@@ -232,7 +247,7 @@ class Routes {
   Console.WriteLine("PASS loft notes in reverse order, revisit, old save, reload, no evidence.");
   int count=0;
   for(int i=0;i<3;i++)for(int e=0;e<3;e++)for(int k=0;k<4;k++)for(int r=0;r<3;r++){Run(i,e,k,r);count++;}
-  Minimum();Attachments();Corridor();Review();
+  Minimum();Attachments();Corridor();Review();RotaryFiling();
   Console.WriteLine("PASS minimum path without books or optional records, withdrawal, hearing-specific response.");
   Console.WriteLine("PASS "+count+" routes / "+checks+" assertions. 3 opinions x 3 endings x 4 receipt histories x 3 replies.");
   EvidenceMatrix();

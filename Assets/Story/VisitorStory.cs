@@ -181,6 +181,17 @@ public sealed class VisitorStory
         return text+"\n\n"+d.note;
     }
     public string ListNames(List<string> ids)=>string.Join("、",ids.Select(k=>Docs[k].title));
+    // The notice is a required exhibit. A dial edits only the current hearing,
+    // never the evidence inventory or an already signed case.
+    public bool ToggleSupplement(string id)
+    {
+        if(Id!="opinion"||Stage!="invest2"||S.verdict>=0||
+           !S.hearingExhibits.Contains("E07")||!Has(id)||
+           !(id=="E06"||id=="E08"||id=="E09"||id=="E10"))return false;
+        if(!S.hearingExhibits.Remove(id))Apply("file:"+id);
+        Open("opinion"); // recompute the two conditional defence variants and save
+        return true;
+    }
     string Draft(bool sign)
     {
         if(draft<0)throw new InvalidOperationException("No opinion");

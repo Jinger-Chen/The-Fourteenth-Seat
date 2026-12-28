@@ -1059,7 +1059,7 @@
           "act": "file:E08"
         },
         {
-          "label": "提交审议意见",
+          "label": "转动审议器，选择意见",
           "to": "opinion",
           "when": "",
           "act": ""

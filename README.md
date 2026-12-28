@@ -11,7 +11,7 @@
 
 ## 开始试玩
 
-当前 Unity 源码为 1.24.1，已发放的 Mac 试玩包为 1.24.0。两者沿用 1.22 的存档格式。
+Unity 源码与 Mac 试玩包已更新至 1.25.0，沿用 1.22 的存档格式。
 
 使用 Unity 6000.6.6f1 打开包含 Assets、Packages 和 ProjectSettings 的文件夹。双击 Assets/Scenes/照片拱廊.unity，按 Play。游戏会先取得画廊中的两个原始角色模型，首次游玩从穹顶书库的珠帘附近开始。通过 Unity 菜单「慧骃国 → 观景电梯 → 构建四场景 Mac 试玩」可从源码构建 Apple Silicon 版本。保留已有场景列表即可。
 
@@ -21,7 +21,8 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 | --- | --- |
 | 走动、快走、观察 | ↑↓ 前进后退，←→ 左右平移，Shift 快走，鼠标观察。单击画面锁定视角 |
 | 交谈、阅读 | X 与角色交流或开始审议，Y 阅读书画、档案和通行牌 |
-| 对话与选项 | ↑↓ 选择，A 确认，B 返回。也可用数字键、回车或 Esc。第二案按蓝键选意见，核对后按住红色 XIV 或 A 键 0.8 秒封卷 |
+| 对话与选项 | ↑↓ 选择，A 确认，B 返回。也可用数字键、回车或 Esc |
+| 第二案审议 | 拖动转环或使用滚轮。键盘 ↑↓ 选层，←→ 旋转。按住顶部马蹄印 0.8 秒签署，松手取消 |
 | 任务与方向 | J 短暂显示相对方向与直线距离。遇到墙请沿走廊绕行 |
 | 笔记 | Tab 打开，←→ 切换分类，↑↓ 选择，Y 查看或 A 确认，B 返回 |
 | 书画 | C 切换封面与内页，←→ 翻页，空格放大画作，L 切换书画语言。主线对白使用中文 |
@@ -31,7 +32,17 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 
 游戏在切换房间、记录证据和推进剧情时自动保存。加载后回到该房间的入口，按任务继续。未完成的谈话可重新进入。已有书画收藏与调查档案共用同一组书籍编号，读到第二页才计入。重开后会带回已读书籍关联的两份文献。启动参数 `-walk-only` 可单独查看原工程的自由漫游。
 
-## 1.24.1　审议页沿用案卷的磨砂白字
+## 1.25.0　转动三层审议器，按下马蹄印
+
+![银白色审议器和右侧案卷。图中已将探视回执入卷，选中为耶胡辩护，尚未签署](Verification/Rotary125/Ready.png)
+
+第二案在圆桌前按 X，进入材料清单，选择「转动审议器，选择意见」。下层翻看材料，中层决定当前材料是否入卷，上层选择立场。三层可以按任意顺序操作。离岗记录必须保留，其他材料可以单独增删。右侧的陈述随回执是否入卷更新。
+
+直接按住顶盖的马蹄印 0.8 秒即可签署。也可以按 A 阅读陈述、核对附件，再单独按住 A 签署。中途松开、移出顶盖或切出窗口都会取消按压。签署前按 B 可以返回修改，签署后从笔记的「署名档案」回看。
+
+[模型](Assets/StreamingAssets/Story/SeatPress.glb) · [三个转环的操作与标记](Docs/UI.md#第二案的审议页) · [满卷核对](Verification/Rotary125/FullSignWide.png) · [实机记录](Verification/Rotary125/Instruments.log) · [剧情回归](Verification/Rotary125/Routes.log) · [场景走查](Verification/Rotary125/Walk.log)
+
+## 1.24.1　审议页沿用案卷的磨砂白字（旧版）
 
 ![实体键保持清晰，右侧审议文字与选项使用磨砂白字](Verification/ReviewUI/Press.png)
 
@@ -39,7 +50,7 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 
 [材料清单](Verification/ReviewUI/File.png) · [签署前](Verification/ReviewUI/Sign.png) · [宽屏](Verification/ReviewUI/SignWide.png) · [封卷后](Verification/ReviewUI/Sealed.png) · [实机记录](Verification/ReviewUI/Instruments.log) · [剧情回归](Verification/ReviewUI/Routes.log)
 
-## 1.24　审议压印机与西廊清洁车
+## 1.24　审议压印机与西廊清洁车（旧版）
 
 ![第十四席的审议压印机](Verification/Instruments1240/Press.png)
 

@@ -5,37 +5,49 @@ using R=UnityEngine.Rect;
 
 public sealed partial class GalleryReader
 {
-    Transform pressRoot, indexHand, sealKey;
-    readonly Transform[] voteKeys=new Transform[3];
-    readonly Vector3[] voteRest=new Vector3[3];
-    readonly MeshRenderer[] sealLamps=new MeshRenderer[8];
-    Vector3 sealRest, walkPosition;
+    Transform pressRoot, sealKey;
+    // Ordered from the lid down, identical to the radial layout in SeatInstruments.py.
+    static readonly string[] drumNames={"Opinion","Filing","Evidence"};
+    static readonly string[] ringNames={"审议意见","是否入卷","查阅材料"};
+    static readonly string[] exhibitIds={"E07","E06","E08","E09","E10"};
+    readonly Transform[] drums=new Transform[3];
+    readonly float[] angles=new float[3],targets=new float[3];
+    int activeRing,ringVote=-1,exhibit,dragRing=-1;
+    float dragX,dragOffset,wheelNext,tipUntil;
+    string pressTip;
+    Vector3 sealRest,walkPosition;
     Quaternion walkRotation;
-    Material pearl,litPearl;
-    int litCount=-1;
-    float pressFov,pressNear,needleAngle=-78;
-    bool atPress;
-    int hotVote=-1;
-    bool pressPointer;
+    float pressFov,pressNear;
+    bool atPress,sealFromModel;
+    string Exhibit=>exhibitIds[exhibit];
+    bool Included=>story.S.hearingExhibits.Contains(Exhibit);
+    float SealProgress=>story.S.verdict>=0?1:signKey==KeyCode.None?0:
+        Mathf.Clamp01((Time.unscaledTime-signTime)/SignDuration);
 
     void BuildPress(){
-        pressRoot=Group("第十四席 · 审议压印机",new Vector3(0,.902f,-3.72f));
+        pressRoot=Group("第十四席 · 三层审议器",new Vector3(0,.902f,-3.72f));
         InstrumentModel.Load(pressRoot,CastFile("SeatPress.glb"),owned);
-        // Two soft contact shadows along the bevel, just above the stone.
-        foreach(float side in new[]{-1f,1f})
-            FloorShade(pressRoot,new Vector3(side*.128f,0,-.025f),.72f,.80f);
-        for(int i=0;i<voteKeys.Length;i++){
-            voteKeys[i]=pressRoot.Find("Vote"+i);voteRest[i]=voteKeys[i].localPosition;
+        FloorShade(pressRoot,Vector3.zero,.78f,.78f);
+        FloorShade(pressRoot,Vector3.zero,.63f,.63f);
+        for(int i=0;i<3;i++)drums[i]=pressRoot.Find(drumNames[i]);
+        sealKey=pressRoot.Find("Seal");sealRest=sealKey.localPosition;
+        SetSilver();
+        ringVote=story.S.verdict;
+        AlignDrums(true);
+        sealKey.localPosition=sealRest-Vector3.up*(.013f*SealProgress);
+    }
+    void AlignDrums(bool snap=false){
+        targets[0]=ringVote<0?-60:120*ringVote;
+        targets[1]=Included?180:0;
+        targets[2]=exhibit*72;
+        for(int i=0;i<3;i++){
+            if(!snap){
+                targets[i]=angles[i]+Mathf.DeltaAngle(angles[i],targets[i]);
+                continue;
+            }
+            angles[i]=targets[i];
+            drums[i].localRotation=Quaternion.Euler(0,angles[i],0);
         }
-        indexHand=pressRoot.Find("Index");
-        sealKey=pressRoot.Find("Seal");
-        sealRest=sealKey.localPosition;
-        for(int i=0;i<sealLamps.Length;i++)
-            sealLamps[i]=pressRoot.Find("Lamp"+i).GetComponent<MeshRenderer>();
-        pearl=sealLamps[0].sharedMaterial;
-        litPearl=new Material(pearl){name="封卷 · 亮珠"};
-        litPearl.SetFloat("_Mode",3);owned.Add(litPearl);
-        needleAngle=story.S.verdict<0?-78:(story.S.verdict-1)*50;
     }
     bool PressPage(){
         if(!pressRoot||!pressRoot.gameObject.activeSelf||!StoryOpen||journal)return false;
@@ -45,90 +57,208 @@ public sealed partial class GalleryReader
             default:return false;
         }
     }
-    // The player and camera share a transform. Only borrow it while modal,
-    // then restore the exact pose before walking, gesturing or opening a file.
     void FramePress(){
-        hotVote=-1;pressPointer=false;
+        dragRing=-1;tipUntil=0;
         if(!PressPage()){LeavePress();return;}
         if(!atPress){
             walkPosition=transform.position;walkRotation=transform.rotation;
             pressFov=eye.fieldOfView;pressNear=eye.nearClipPlane;atPress=true;
+            activeRing=0;ringVote=-1;exhibit=0;
+            for(int i=1;i<exhibitIds.Length;i++)if(story.Has(exhibitIds[i])){exhibit=i;break;}
         }
-        var aim=pressRoot.position+new Vector3(.222f,.115f,0);
-        transform.SetPositionAndRotation(aim+new Vector3(0,.944f,-.708f),
-            Quaternion.LookRotation(new Vector3(0,-.8f,.6f)));
-        eye.nearClipPlane=.025f;
+        if(story.S.verdict>=0)ringVote=story.S.verdict;
+        else if(story.Id!="opinion")ringVote=story.DraftIndex;
+        AlignDrums();
+        // Lens shift keeps the index column vertical in the left half of the screen.
+        transform.SetPositionAndRotation(pressRoot.position+new Vector3(0,.735f,-1.6f),
+            Quaternion.LookRotation(new Vector3(0,-.618f,1.6f)));
+        // Clip the foreground witness only in this view. The closest point
+        // on the instrument is more than 1.3 m from this camera plane.
+        eye.nearClipPlane=1.12f;
         FitPressView();
     }
     void FitPressView(){
-        // In a 1380 x 900 design frame the mechanism occupies the left 760 px.
-        eye.fieldOfView=2*Mathf.Rad2Deg*Mathf.Atan(.355f/1.18f*Screen.height/(900*DesignScale));
+        eye.fieldOfView=2*Mathf.Rad2Deg*Mathf.Atan(.349f/1.715f*Screen.height/(900*DesignScale));
+        eye.ResetProjectionMatrix();
+        var m=eye.projectionMatrix;
+        m.m02=560*DesignScale/Screen.width;
+        eye.projectionMatrix=m;
     }
     void LeavePress(){
         if(!atPress)return;
-        atPress=false;hotVote=-1;
+        atPress=false;dragRing=-1;
         transform.SetPositionAndRotation(walkPosition,walkRotation);
-        eye.fieldOfView=pressFov;eye.nearClipPlane=pressNear;
+        eye.fieldOfView=pressFov;eye.nearClipPlane=pressNear;eye.ResetProjectionMatrix();
     }
-    int LatchedVote=>story.S.verdict>=0?story.S.verdict:
-        atPress&&story.Id!="opinion"?story.DraftIndex:-1;
-    float SealProgress=>story.S.verdict>=0?1:signKey==KeyCode.None?0:
-        Mathf.Clamp01((Time.unscaledTime-signTime)/SignDuration);
-
     void StepPress(){
         if(atPress)FitPressView();
         if(!pressRoot.gameObject.activeSelf)return;
-        int chosen=LatchedVote;
-        int preview=atPress&&story.Id=="opinion"?(hotVote>=0?hotVote:cursorIndex):-1;
         float dt=Mathf.Min(.05f,Time.unscaledDeltaTime);
         for(int i=0;i<3;i++){
-            var where=voteRest[i]-Vector3.up*(i==chosen?.023f:i==preview?.005f:0);
-            voteKeys[i].localPosition=Vector3.MoveTowards(voteKeys[i].localPosition,where,.22f*dt);
+            float target=targets[i]+(dragRing==i?dragOffset:0);
+            angles[i]=Mathf.MoveTowards(angles[i],target,dt*640);
+            drums[i].localRotation=Quaternion.Euler(0,angles[i],0);
         }
-        float angle=chosen<0?-78:(chosen-1)*50;
-        needleAngle=Mathf.MoveTowards(needleAngle,angle,430*dt);
-        indexHand.localRotation=Quaternion.AngleAxis(needleAngle,new Vector3(0,.70f,-.714f));
-        float pressure=SealProgress;
-        sealKey.localPosition=Vector3.MoveTowards(sealKey.localPosition,sealRest-Vector3.up*(.032f*pressure),dt*.18f);
-        int lights=Mathf.FloorToInt(pressure*sealLamps.Length);
-        if(lights==litCount)return;
-        litCount=lights;
-        for(int j=0;j<sealLamps.Length;j++)
-            sealLamps[j].sharedMaterial=j<litCount?litPearl:pearl;
+        var down=sealRest-Vector3.up*(.013f*SealProgress);
+        sealKey.localPosition=Vector3.MoveTowards(sealKey.localPosition,down,dt*.09f);
+        ReflectSilver();
     }
 
-    // Project the unpressed cap, leaving the hit area stationary as it travels.
-    // This is the same coordinate space as the journal's mouse and key handlers.
     Vector2 PressPoint(Vector3 local){
         Vector3 q=eye.WorldToScreenPoint(pressRoot.TransformPoint(local));
         return new Vector2(q.x-Screen.width*.5f,Screen.height*.5f-q.y)/DesignScale;
     }
-    bool CapContains(int key,Vector2 pointer){
-        Vector3 centre=key<0?sealRest+Vector3.up*.059f:voteRest[key]+Vector3.up*.037f;
-        Vector2 c=PressPoint(centre);
-        float radius=Vector2.Distance(c,PressPoint(centre+Vector3.right*.061f));
-        var d=pointer-c;
-        return d.x*d.x+d.y*d.y*1.4f<=radius*radius;
+    Vector2 PressMouse(){
+        Vector2 p=Input.mousePosition;
+        return new Vector2(p.x-Screen.width*.5f,Screen.height*.5f-p.y)/DesignScale;
     }
-    bool ClickCap(){
-        Event ev=Event.current;
-        if(openedOn==Time.frameCount||ev.type!=EventType.MouseDown||ev.button!=0)return false;
-        ev.Use();return true;
+    // Intersect a resting lid plane, never the moving face: pressing must not
+    // cancel just because the contact point goes down with the lid.
+    bool OnSeal(Vector2 p){
+        var ray=eye.ScreenPointToRay(new Vector3(Screen.width*.5f+p.x*DesignScale,Screen.height*.5f-p.y*DesignScale,0));
+        if(ray.direction.y>=-.001f)return false;
+        var c=pressRoot.position+Vector3.up*.293f;
+        var d=ray.GetPoint((c.y-ray.origin.y)/ray.direction.y)-c;
+        return d.sqrMagnitude<=.17f*.17f;
     }
-    bool sealFromModel;
-    bool StillPressing(Vector2 p)=>atPress&&sealFromModel?CapContains(-1,p):signArea.Contains(p);
-    static readonly string[] roman={"I","II","III"};
+    bool StillPressing(Vector2 p)=>atPress&&sealFromModel?OnSeal(p):signArea.Contains(p);
+    Vector2 DrumPoint(int i)=>PressPoint(drums[i].localPosition-Vector3.forward*(.188f+.015f*i));
+    int HitDrum(Vector2 p){
+        // Follow the projected front arc, including the overhanging silver lip.
+        int hit=-1;float best=58;
+        for(int i=0;i<3;i++){
+            var c=drums[i].localPosition;
+            float radius=.188f+.015f*i;
+            float u=(p.x-DrumPoint(i).x)/Mathf.Abs(PressPoint(c+Vector3.right*radius).x-DrumPoint(i).x);
+            if(Mathf.Abs(u)>1.14f)continue;
+            var edge=c-Vector3.forward*(radius*Mathf.Sqrt(Mathf.Max(0,1-u*u)));
+            float dy=Mathf.Abs(PressPoint(edge).y-p.y);
+            if(dy<best){best=dy;hit=i;}
+        }
+        return hit;
+    }
+    void HintPress(string message){pressTip=message;tipUntil=Time.unscaledTime+2.3f;}
+    void TurnRing(int layer,int direction){
+        if(story.Id!="opinion"||story.S.verdict>=0||direction==0)return;
+        activeRing=layer;tipUntil=0;
+        float prior=targets[layer];
+        float step=layer==0?(ringVote<0?60:120):layer==1?180:72;
+        if(layer==0){
+            ringVote=(ringVote<0?(direction>0?0:2):(ringVote+direction+3)%3);
+        }else if(layer==1){
+            if(!story.ToggleSupplement(Exhibit)){
+                HintPress(exhibit==0?"离岗记录必须保留，请转动下层选择补充材料。":"这份材料还未收录，暂时无法入卷。");
+                return;
+            }
+        }else{
+            exhibit=(exhibit+direction+exhibitIds.Length)%exhibitIds.Length;
+        }
+        AlignDrums();
+        // The two filing positions are exactly opposite. Keep the user's
+        // direction through 180 degrees and when a drag crosses several stops.
+        float travel=prior+direction*step;
+        if(Mathf.Abs(travel-angles[layer])<=360)targets[layer]=travel;
+        if(pages&&keyClick)pages.PlayOneShot(keyClick,.29f);
+    }
+    void DragDrum(Vector2 p,bool held){
+        if(dragRing<0)return;
+        if(!held){dragRing=-1;return;}
+        float dx=dragX-p.x;
+        const float step=62;
+        // Keep the layer captured even if the pointer drifts over another track.
+        while(Mathf.Abs(dx)>=step){
+            int direction=dx>0?1:-1;
+            TurnRing(dragRing,direction);dragX-=direction*step;dx=dragX-p.x;
+        }
+        dragOffset=dx*.60f;
+    }
+    void HandleRings(){
+        Vector2 p=PressMouse();
+        DragDrum(p,Input.GetMouseButton(0));
+        if(dragRing>=0)return;
+        if(Key(KeyCode.UpArrow))activeRing=(activeRing+2)%3;
+        if(Key(KeyCode.DownArrow))activeRing=(activeRing+1)%3;
+        if(Key(KeyCode.LeftArrow))TurnRing(activeRing,-1);
+        if(Key(KeyCode.RightArrow))TurnRing(activeRing,1);
+        for(int i=0;i<3;i++)if(Key((KeyCode)((int)KeyCode.Alpha1+i))){
+            activeRing=0;ringVote=i;tipUntil=0;AlignDrums();
+        }
+        float scroll=Input.mouseScrollDelta.y;
+        if(Mathf.Abs(scroll)>.1f&&Time.unscaledTime>=wheelNext){
+            int i=HitDrum(p);
+            if(i<0)for(int j=0;j<3;j++)if(DialRow(j).Contains(p))i=j;
+            TurnRing(i<0?activeRing:i,scroll<0?1:-1);
+            wheelNext=Time.unscaledTime+.13f;
+        }
+        if(Key(KeyCode.A)||Key(KeyCode.Return)||Key(KeyCode.Space))ReviewRings(false);
+    }
+    void ReviewRings(bool physical){
+        if(ringVote<0){activeRing=0;HintPress("先转动上层，选择一项审议意见。");return;}
+        // Use the original conditional speech and draft, including withdrawn receipts.
+        Advance(ringVote);
+        if(!physical)return;
+        Advance(0);
+        BeginSeal();
+    }
+    void BeginSeal(){
+        if(story.Id!="sign"||story.S.verdict>=0)return;
+        SelectOption(0,KeyCode.Mouse0);sealFromModel=true;
+    }
+    const float panelX=191,panelW=464;
+    static R DialRow(int i)=>new R(panelX,-254+i*68,panelW,64);
+    void PaintRings(){
+        const float x=panelX,w=panelW;
+        Write("离岗事件　审议意见",x,-320,w,35,true);
+        string document=story.Has(Exhibit)?story.Docs[Exhibit].title:"未收录　"+(exhibit+1)+" / "+exhibitIds.Length;
+        string inclusion=exhibit==0?"已入卷 · 必需":!story.Has(Exhibit)?"尚未取得":Included?"已入卷":"未入卷";
+        for(int i=0;i<3;i++){
+            var row=DialRow(i);float cy=row.center.y;
+            bool active=i==activeRing;
+            if(active)ChoiceMark(x,cy);
+            Write(ringNames[i],x,cy,112,22,active);
+            Write("←",x+122,cy,36,23,true,A.MiddleCenter);
+            Write("→",x+w-36,cy,36,23,true,A.MiddleCenter);
+            string val=i==2?document:i==1?inclusion:ringVote<0?"请选择":story.Data.opinions[ringVote];
+            Write(val,x+159,cy,w-197,24,active,A.MiddleCenter);
+            if(Click(row)){
+                if(mouse.x<x+159&&mouse.x>=x+112)TurnRing(i,-1);
+                else if(mouse.x>x+w-42)TurnRing(i,1);
+                else activeRing=i;
+                return;
+            }
+        }
+        string note=ringVote<0?story.Body:story.Nodes[story.Options[ringVote].to].text;
+        if(Time.unscaledTime<tipUntil)note=pressTip;
+        Copy(note,new R(x,-36,w,102),23);
+        Copy("卷内材料　"+story.ListNames(story.S.hearingExhibits).Replace("、","\n　　　　　"),new R(x,76,w,126),19);
+        string warn=story.Has("E10")&&!story.S.hearingExhibits.Contains("E10")?"探视回执尚未入卷。":
+            story.S.hearingExhibits.Count==1?"目前只附了离岗记录。":"";
+        Write(warn+"签署后不可撤回。",x,213,w,20);
+        Write("A　核对签署　　　 B　返回材料清单",x,279,w,22,true);
+        if(Click(new R(x,254,185,50))){ReviewRings(false);return;}
+        if(Click(new R(x+185,254,w-185,50))){BackPanel();return;}
+        Write("上下选层　　左右旋转　　或拖动转环",x,FooterY,w,20,false,A.MiddleCenter);
+        Write(ringVote<0?"转动上层选择意见":"按住顶部马蹄印 0.8 秒签署",-625,FooterY,690,22,false,A.MiddleCenter);
+    }
     void PaintPress(){
         bool choosing=story.Id=="opinion", signing=story.Id=="sign", sealedCase=story.S.verdict>=0;
         float top=-Screen.height*.5f/DesignScale,right=Screen.width*.5f/DesignScale;
-        const float edge=143,x=191,w=464;
+        const float edge=143,x=panelX,w=panelW;
         lens.DrawGlass(new R(edge,top,right-edge,-2*top),.5f+edge/(2*right));
-
-        // Use the same title, text block, selection mark and footer as other documents.
-        string title=choosing?"记录审议意见":signing?story.Who:sealedCase?"委员会决定":story.Data.opinions[LatchedVote];
+        var ev=Event.current;
+        if(ev.type==EventType.MouseDown&&ev.button==0&&openedOn!=Time.frameCount){
+            if((choosing||signing)&&OnSeal(mouse)){
+                ev.Use();
+                if(choosing)ReviewRings(true);else BeginSeal();
+                return;
+            }
+            int k=choosing?HitDrum(mouse):-1; if(k>=0){
+                ev.Use();activeRing=dragRing=k;dragX=mouse.x;dragOffset=0;return;
+            }
+        }
+        if(choosing){PaintRings();return;}
+        string title=signing?story.Who:sealedCase?"委员会决定":story.Data.opinions[ringVote];
         int size=signing?22:25;
-        // Stack the attachment titles under the first item in the narrow column.
-        // Keep the original comma-separated list in the saved case record.
         string text=signing?story.Body.Replace("、","\n　　　　　"):story.Body;
         float body=Mathf.Min(Measure(text,w,size),signing?334:190);
         const float step=58;
@@ -137,41 +267,21 @@ public sealed partial class GalleryReader
         Write(title,x,start+16,w,35,true);
         Copy(text,new R(x,start+66,w,body),size);
         float first=start+66+body+36;
-        hotVote=-1;
-        if((lastPointer-(Vector2)Input.mousePosition).sqrMagnitude>1){
-            pressPointer=true;lastPointer=Input.mousePosition;
-        }
-        if(choosing){
-            for(int i=0;i<3;i++){
-                if(!CapContains(i,mouse))continue;
-                hotVote=i;
-                if(ClickCap()){SelectOption(i,KeyCode.Mouse0);return;}
-            }
-        }else if(signing&&CapContains(-1,mouse)){
-            if(ClickCap()){
-                SelectOption(0,KeyCode.Mouse0);sealFromModel=true;return;
-            }
-        }
-        int hover=new R(x,first,w,count*step).Contains(mouse)?Mathf.FloorToInt((mouse.y-first)/step):-1;
-        if(choosing&&hover>=0&&hover<3)hotVote=hover;
-        if(signing&&CapContains(-1,mouse))hover=0;
-        if(hotVote>=0)hover=hotVote;
-        if(!pressPointer||signKey!=KeyCode.None){hover=-1;hotVote=-1;}
         for(int i=0;i<count;i++){
             var row=new R(x,first+i*step,w,step);
-            bool physical=choosing&&i<3, seal=signing&&i==0;
-            bool active=(hover>=0?hover:cursorIndex)==i;
-            if(seal)signArea=row;
+            bool active=cursorIndex==i;
+            if(signing&&i==0)signArea=row;
             if(Click(row)){SelectOption(i,KeyCode.Mouse0);return;}
             if(active)ChoiceMark(x,row.center.y);
-            if(count>1)Write(physical?roman[i]:choosing?"B":(i+1).ToString("00"),x,row.center.y,50,20,active);
+            if(count>1)Write((i+1).ToString("00"),x,row.center.y,50,20,active);
             string label=story.Options[i].label;
-            if(!signing&&!choosing&&!sealedCase&&label=="继续")label="核对附件与签名";
+            if(!signing&&!sealedCase&&label=="继续")label="核对附件与签名";
             float indent=(count>1?66:0)+(active?9:0);
             Copy(label,new R(x+indent,row.y,w-indent,step),25);
         }
-        string help=choosing?"按 1 / 2 / 3 或点击对应的蓝键":
-            signing?(signKey==KeyCode.None?"按住 A 或 XIV 0.8 秒签署　松开取消":"正在签署　松开取消"):
+        if(signing&&signKey!=KeyCode.None&&ev.type==EventType.Repaint)
+            GUI.DrawTexture(new R(x,FooterY-30,w*SealProgress,2),Texture2D.whiteTexture);
+        string help=signing?(signKey==KeyCode.None?"按住 A 或马蹄印 0.8 秒签署　松开取消":"正在签署　松开取消"):
             sealedCase?"已存入笔记的「署名档案」":"B　修改意见";
         Write(help,x,FooterY,w,20,false,A.MiddleCenter);
     }

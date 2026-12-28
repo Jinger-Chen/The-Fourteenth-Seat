@@ -1,0 +1,69 @@
+Unity 6000.6.6f1
+runtime Metal 1280x720
+PASS single brush at work
+PASS chassis collision
+PASS reach station
+PASS Y for trolley
+PASS station text
+image Cart
+image Chassis
+image Silver
+PASS post-verdict station 0
+PASS post-verdict station 1
+PASS post-verdict station 2
+PASS absent during hearing
+PASS chamber approach
+PASS desk focus
+display 1440x900
+PASS no preselected verdict
+image Open
+PASS clear controls beside frosted choices
+PASS resting cap (-280.00, -219.79)
+PASS unselected lid cannot sign
+PASS separate drum 0 at (-280.00, -52.10)
+PASS mouse captured ring 0
+PASS settled drum 0
+PASS upper selects opinion only
+PASS separate drum 1 at (-280.00, 66.58)
+PASS mouse captured ring 1
+PASS settled drum 1
+PASS middle files drawing
+PASS separate drum 2 at (-280.00, 182.91)
+PASS mouse captured ring 2
+PASS settled drum 2
+PASS lower selects next exhibit
+PASS filing follows reverse rotation
+PASS withdraw only selected attachment
+PASS mandatory notice retained
+PASS defence without filed receipt
+PASS back preserves choice
+PASS third opinion
+PASS all available records filed
+image Full
+image FullSign
+PASS restore mandatory record alone
+image File
+PASS restored walk camera and lens
+image Press
+PASS select receipt
+PASS include receipt
+image Ready
+PASS receipt changes defence
+image Sign
+PASS release does not sign
+PASS press on physical hoof
+PASS cap drag boundary
+PASS dragging out cancels
+PASS direct press from dials
+PASS focus loss cancels
+image Holding
+PASS lid travel
+PASS seal commits filed defence
+image Sealed
+PASS sealed record immutable
+PASS release camera for witness
+image Detail
+PASS record survives reload
+PASS deferred station has two brushes and worker after reload
+image Return
+INSTRUMENTS COMPLETE

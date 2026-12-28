@@ -43,7 +43,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
  ReadingLog log=>ReadingLog.State;
  internal BookPortrait portrait;
  void OnDestroy(){ReleaseStory();portrait?.Dispose();ReleaseProof();}
- void OnApplicationFocus(bool focused){if(!focused){portrait?.Cancel();CancelSigning();}}
+ void OnApplicationFocus(bool focused){if(!focused){portrait?.Cancel();CancelSigning();dragRing=-1;}}
  public void Setup(LibraryWalker source,Font f){
   walker=source;entry=GetComponent<GalleryEntry>();
   if(f&&f!=GalleryType.Chinese)Debug.LogWarning("Scene font superseded by the current gallery typeface.");

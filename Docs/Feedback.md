@@ -2,7 +2,7 @@
 
 [返回项目](../README.md) · [游戏 UI 说明](UI.md) · 整理至 2026 年 12 月 28 日
 
-**下一件要简化的是审议器。** 保留能亲手按下的动作。现有的仪表、指针、灯珠和第四颗大按钮都是试做细节，尚未定稿。1.24.1 先统一了屏幕上的文字和背景，实体造型暂时保留。
+**审议器已按确认的极简图替换。** 1.25.0 采用银白金属切面、三层独立转环和顶盖凹入的马蹄印。移除旧表盘、灯圈、蓝色选择键和独立红色签署键。可查看[游戏内特写](../Verification/Rotary125/Ready.png)与[模型](../Assets/StreamingAssets/Story/SeatPress.glb)。
 
 ## 审议器和清洁车可以看哪些实物
 
@@ -11,12 +11,12 @@
 | 实物与出处 | 直接观察 | 在游戏里怎么用 |
 | --- | --- | --- |
 | [Portland Stevedoring Company 压印机，1923](https://victoriancollections.net.au/items/655a82f77f3f3810362ef1c1) · Glenelg Shire Council | 钢和青铜制成，黑色机身有少量金色装饰。向下压手柄即可盖印。 | 签署只需要一次明确的下压。让玩家看见按键沉下去，省去表盘读数。 |
-| [Fabergé 桌铃按钮，1896–1903](https://www.rct.uk/collection/23190/bell-push) · Royal Collection，RCIN 23190 | 软玉底座中间是一颗隆起的月光石，周边有金和珐琅。 | 用一处凸起的宝石标明按压位置。外壳少用花纹，省掉一圈装饰宝石。 |
-| [美国众议院表决器，1972](https://history.house.gov/Collection/Listing/2005/2005-204-000/) · 馆藏 2005.204.000 | 扁平机身上有三种表决键，另有提示投票开放的指示灯。[系统于 1973 年投入使用](https://history.house.gov/Exhibitions-and-Publications/Electronic-Technology/Electronic-Voting/)。 | 若保留三个实体键，让它们同形、同高、并排。三个立场仍按剧情定义，不用颜色暗示哪项正确。 |
+| [Fabergé 桌铃按钮，1896–1903](https://www.rct.uk/collection/23190/bell-push) · Royal Collection，RCIN 23190 | 软玉底座中间是一颗隆起的月光石，周边有金和珐琅。 | 小珠只用于中层的入卷状态，顶盖用凹入的马蹄印提示按压。 |
+| [美国众议院表决器，1972](https://history.house.gov/Collection/Listing/2005/2005-204-000/) · 馆藏 2005.204.000 | 扁平机身上有三种表决键，另有提示投票开放的指示灯。[系统于 1973 年投入使用](https://history.house.gov/Exhibitions-and-Publications/Electronic-Technology/Electronic-Voting/)。 | 上层的三个立场使用同一材质和等大的金属方片，用编号区分。 |
 | [Electrolux Model V，1921](https://www.electroluxgroup.com/en/electrolux-goes-global-with-first-mobile-vacuum-cleaner-26773) · [科学博物馆集团 1924 年实物](https://collection.sciencemuseumgroup.org.uk/objects/co48643/electrolux-vacuum-cleaner-model-5-1924) | 筒身横卧在两条细金属滑轨上。 | 对照书库原有吸尘器，先解决机身怎样着地、移动和收纳。 |
 | [Hoover Constellation 444，约 1956–1959](https://collections.lacma.org/object/284108) · LACMA | 球形机身有一道环带，软管从侧面的圆口接出。 | 取 Space Age 的球形比例、腰线和接口。用项目原有的银色金属和深色机身，珠宝只点在操作处。 |
 
-**下一轮看图建议，待确认。** 先把两种方案放在同一张圆桌、同一个玩家视角下比较。第一种只留一颗签署键，立场用现有文字选择。第二种用三颗等大的低键选立场，核对后长按已选键签署。两种都去掉表盘和环灯，都保留改选机会。确认方向后再改模型。
+**从实物参考到定稿。** 最终造型依据创作者提供的分层银色参考和确认的极简方案。外壳用四道切面分开三个转环，每层只在正前方留一枚定位标。由下往上依次查阅材料、决定入卷和选择意见。顶盖蹄印沿用 20 × 24 厘米的接触范围，签署时下沉 13 毫米。见[操作和测试](UI.md#第二案的审议页)。
 
 ## 已经明确的要求
 
@@ -31,8 +31,8 @@
 | 马蹄尺度 | 所有装置的蹄形踏板都要让当前马匹踩得下。 | 灰马前蹄约 16.1 × 20 厘米。踏板外沿统一为宽 20、长 24 厘米。[原场景 37 块测量记录](../Verification/Pedals1232/Pedals.log)，新清洁车沿用同一尺寸。 |
 | 西廊工具车 | 参考已有道具和真实产品。球形可以，材质与场景的金属、珠宝统一。 | 旧截图中的[窄木车](../Verification/NoCounter1231/Cart.png)是 Y-07 的工位。1.24 已换成[球形清洁车](../Verification/Instruments1240/Chassis.png)。[两把刷子归位](../Verification/Instruments1240/Return.png)表示他已回来等待复查。 |
 | 书画与电脑 | 书封用平面、简洁的 Art Deco 马元素。电脑白底黑字、小图标。独立内容可选历史、图像或档案，左看慧骃原屏，右读中文。 | 当前四台电脑仍用[图书目录](../Verification/White-desk10.png)。独立内容和分屏方案先讨论，再实现。 |
-| 界面与输入 | 动作用无底白字，正式阅读用磨砂白字。去掉米色纸面。按 Y 才看译文，键盘操作保持简单。 | [UI 说明](UI.md)列出各状态、字号与按键。[审议页旧版](../Verification/Instruments1240/Press.png) → [统一后](../Verification/ReviewUI/Press.png)。 |
-| 道具制作顺序 | 新道具先查实物，再与已有模型对照。先看几张方案图，确认后建模。 | 先前允许建模的是球形清洁车。审议器只明确了希望有实体按键、操作有趣、造型简洁。 |
+| 界面与输入 | 动作用无底白字，正式阅读用磨砂白字。去掉米色纸面。按 Y 才看译文，键盘操作保持简单。 | [UI 说明](UI.md)列出各状态、字号与按键。[审议页旧版](../Verification/Instruments1240/Press.png) → [统一后](../Verification/ReviewUI/Press.png) → [三层转环](../Verification/Rotary125/Press.png)。 |
+| 道具制作顺序 | 新道具先查实物，再与已有模型对照。先看几张方案图，确认后建模。 | 球形清洁车与三层银白审议器均已确认并建模。后续新增道具仍需先看图。 |
 
 ## 走查发现与处理
 
