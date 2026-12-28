@@ -6,7 +6,7 @@
 
 ## 开始试玩
 
-当前试玩版为 1.23.1，沿用 1.22 的造型与存档格式。
+当前试玩版为 1.23.2，沿用 1.22 的存档格式。
 
 使用 Unity 6000.6.6f1 打开包含 Assets、Packages 和 ProjectSettings 的文件夹。双击 Assets/Scenes/照片拱廊.unity，按 Play。游戏会先取得画廊中的两个原始角色模型，首次游玩从穹顶书库的珠帘附近开始。通过 Unity 菜单「慧骃国 → 观景电梯 → 构建四场景 Mac 试玩」可从源码构建 Apple Silicon 版本。保留已有场景列表即可。
 
@@ -25,6 +25,18 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 | 重看结局 | 三个结局都可直接回到圆桌重选，或留在原地补查。第二案签名仍然有效 |
 
 游戏在切换房间、记录证据和推进剧情时自动保存。加载后回到该房间的入口，按任务继续。未完成的谈话可重新进入。已有书画收藏与调查档案共用同一组书籍编号，读到第二页才计入。重开后会带回已读书籍关联的两份文献。启动参数 `-walk-only` 可单独查看原工程的自由漫游。
+
+## 1.23.2　马蹄踏板与双蹄托
+
+以当前灰马落地时约 16.1 × 20 厘米的前蹄为基准，将踏板外沿统一到宽 20 厘米、长 24 厘米。书库 14 块，画廊 19 块，电梯 4 块。按下 Play 或进入 Mac 试玩版即可看到调整，编辑模式保留原模型。
+
+![斑马纹扶手椅的双蹄托](Verification/Pedals1232/Chair.png)
+
+胶垫、防滑条和铰链随踏面一起调整。双蹄托保留原来的中心间距。为让踏板落在支撑面内，微调了书库两台吸尘器的摆位、书架托盘的踏板朝向、办公舱蹄托的安装高度和画廊圆几上酒具的位置。
+
+[书库吸尘器](Verification/Pedals1232/Cleaner02.png) · [书架托盘](Verification/Pedals1232/tray.png) · [办公舱](Verification/Pedals1232/Office.png) · [画廊圆几](Verification/Pedals1232/TeaTray.png) · [画廊吸尘器](Verification/Pedals1232/Cleaner.png)
+
+[实机尺寸记录](Verification/Pedals1232/Pedals.log)由 [HoofVisit](Tests/HoofVisit.cs) 在各场景按实际缩放逐块测量，允许 1 毫米误差。修改原始书库模型后，可在项目根目录执行 `python3 ExportCleaner.py`，重新提取吸尘器和书库静态合批前的踏板零件。
 
 ## 1.23.1　直接与登记员交谈
 

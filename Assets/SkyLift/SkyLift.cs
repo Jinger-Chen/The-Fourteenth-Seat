@@ -118,6 +118,7 @@ public sealed class SkyLift:MonoBehaviour {
   return Segment(36,13,t,.83f,1,-172,0);
  }
  void Awake(){
+  if(seats!=null)foreach(var seat in seats)if(seat)HoofPedals.LiftSeat(seat);
   ThisRide=requested?NextLook:previewLook;
   Choose((int)ThisRide+1);
   Debug.Log("FIXED boarding "+ThisRide);

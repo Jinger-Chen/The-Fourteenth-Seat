@@ -18,23 +18,24 @@ public sealed partial class GalleryReader
     // The original Mac hall uses static batching. Each prop still has its
     // own renderer and transform, but the vertex buffer belongs to the room.
     void UpdateHallNameplates(){
-        Mesh replacement=null;
         foreach(string suffix in new[]{"02","03"}){
             var go=GameObject.Find("复古筒式吸尘器 · 马蹄桌 · "+suffix);
             if(!go||!go.TryGetComponent<MeshFilter>(out var filter)||
                !go.TryGetComponent<MeshRenderer>(out var original))continue;
             var old=filter.sharedMesh;
-            if(!old||go.transform.Find("慧骃文机身"))continue;
+            if(!old||!original.enabled||go.transform.Find("慧骃文机身"))continue;
+            var finishes=original.sharedMaterials;
+            if(finishes.Length!=5)continue;
+            // Keep the enlarged tread and both runners on each curved desktop.
+            // Move the entire appliance so its short pedal linkage stays intact.
+            bool small=suffix=="02";
+            go.transform.Translate(small?new Vector3(.33f,0,.06f):new Vector3(.02f,0,-.07f),Space.Self);
+            go.transform.Rotate(Vector3.up,small?138:-12,Space.Self);
+            var replacement=ReadCanister(null,go.transform.lossyScale.x);
             if(!original.isPartOfStaticBatch && old.subMeshCount==5){
-                // A freshly imported library already has the correct letters.
-                if(old.vertexCount!=7286)continue;
-                if(!replacement)replacement=ReadCanister(null);
                 filter.sharedMesh=replacement;
                 continue;
             }
-            var finishes=original.sharedMaterials;
-            if(finishes.Length!=5)continue;
-            if(!replacement)replacement=ReadCanister(null);
             var body=new GameObject("慧骃文机身"){layer=go.layer};
             body.transform.SetParent(go.transform,false);
             body.AddComponent<MeshFilter>().sharedMesh=replacement;
@@ -50,7 +51,7 @@ public sealed partial class GalleryReader
     }
 
     // Both rooms can be loaded independently on resume.
-    Mesh ReadCanister(Material[] materials){
+    Mesh ReadCanister(Material[] materials,float scale){
         var model=new Mesh{name="复古筒式吸尘器 · 慧骃文铭牌"};
         owned.Add(model);
         var positions=new List<Vector3>();var normals=new List<Vector3>();
@@ -76,14 +77,14 @@ public sealed partial class GalleryReader
         }
         model.SetVertices(positions);model.SetNormals(normals);model.subMeshCount=5;
         for(int k=0;k<5;k++)model.SetTriangles(layers[k],k,false);
-        model.RecalculateBounds();
+        HoofPedals.Fit(model,scale,s=>s.Canister());
         return model;
     }
     Material[] PlaceCanister(){
         var materials=new Material[5];
-        var model=ReadCanister(materials);
         canister=Group("公共清洁装置 · 第三型",new Vector3(-2.85f,.002f,21.69f),-4);
         canister.localScale=Vector3.one*.89f;
+        var model=ReadCanister(materials,canister.lossyScale.x);
         canister.gameObject.AddComponent<MeshFilter>().sharedMesh=model;
         var skin=canister.gameObject.AddComponent<MeshRenderer>();
         skin.sharedMaterials=materials;skin.shadowCastingMode=ShadowCastingMode.Off;

@@ -127,7 +127,8 @@ public sealed partial class GalleryReader:MonoBehaviour {
  void Start(){
   shelf=FindObjectsByType<ShelfVolume>();
   SetOutBooks();
-  if(Room==Hall){ConnectTableScreen();UpdateHallNameplates();}
+  if(Room==Hall){ConnectTableScreen();UpdateHallNameplates();FitHallPedals();}
+  if(Room==Arcade)FitGalleryPedals();
   foreach(var s in shelf)if(s.kind==ShelfVolume.Kind.Screen){
    s.screenPrint=BindingPlate;
    s.SelectRecord(s.bookId);
