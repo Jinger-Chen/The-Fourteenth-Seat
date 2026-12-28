@@ -13,7 +13,7 @@
 
 ## 开始试玩
 
-Unity 源码与 Mac 试玩包已更新至 1.27.0，沿用 1.22 的存档格式。
+Unity 源码与 Mac 试玩包已更新至 1.27.1，沿用 1.22 的存档格式。
 
 使用 Unity 6000.6.6f1 打开包含 Assets、Packages 和 ProjectSettings 的文件夹。双击 Assets/Scenes/照片拱廊.unity，按 Play。游戏会先取得画廊中的两个原始角色模型，首次游玩从穹顶书库的珠帘附近开始。通过 Unity 菜单「慧骃国 → 观景电梯 → 构建四场景 Mac 试玩」可从源码构建 Apple Silicon 版本。保留已有场景列表即可。
 
@@ -35,6 +35,18 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 | 重看结局 | 三个结局都可直接回到圆桌重选，或留在原地补查。第二案签名仍然有效 |
 
 游戏在切换房间、记录证据和推进剧情时自动保存。加载后回到该房间的入口，按任务继续。未完成的谈话可重新进入。已有书画收藏与调查档案共用同一组书籍编号，读到第二页才计入。重开后会带回已读书籍关联的两份文献。启动参数 `-walk-only` 可单独查看原工程的自由漫游。
+
+## 1.27.1　银栏与贝母珠帘
+
+![东侧通行栏实景](Verification/Pearl1271/ThreeQuarter.png)
+
+通行栏从 17 串加密到 31 串，每串 12 颗。立柱、横梁和细丝沿用办公舱银色。主珠和隔珠靠大小区分，走动时能看到切面上很淡的粉白和青白反光。[穹顶书库](Verification/Pearl1271/Library.png)和[画廊](Verification/Pearl1271/Arcade.png)两侧的圆拱门各保留 27 串，与三个办公舱共用贝母光泽。电脑画报里的[办公舱照片](Assets/StreamingAssets/ReadingRoom/News/Desk.png)也已重拍。
+
+| 通行栏立柱与串珠 | 圆拱门珠帘 | 办公舱侧帘 |
+| --- | --- | --- |
+| ![通行标记](Verification/Pearl1271/Mark.png) | ![圆拱门](Verification/Pearl1271/ArcadeDetail.png) | ![办公舱](Verification/Pearl1271/Inside.png) |
+
+[正视图](Verification/Pearl1271/Gate.png) · [珠子近景](Verification/Pearl1271/GateDetail.png) · [放行后](Verification/Pearl1271/GateOpen.png) · [通行栏模型](Assets/StreamingAssets/Story/PearlGate.glb) · [材质检查](Verification/Pearl1271/PearlVisit.log) · [升降和交互检查](Verification/Pearl1271/InstrumentsVisit.log)
 
 ## 1.27.0　画报与通行栏
 

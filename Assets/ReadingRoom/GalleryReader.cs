@@ -218,6 +218,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
  }
  void OnDisable(){EndQuestion();LeaveObject();ReturnToAisle();LeavePress();RestoreLens();if(Open)Close(false);}
  void LateUpdate(){
+  PearlLight();
   if(asking)PollQuestion();
   if(campaign&&!starting&&story!=null)StepScene();
   UpdateFocus();if(examining!=null)FrameObject();else FrameScreen();

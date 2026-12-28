@@ -16,9 +16,7 @@ public static partial class RotundaAuthor
         var silver = DoorMaterial("凸起旧银条", "BAC4CA", .62f);
         var brass = DoorMaterial("香槟金细饰", "BD9A68", .47f);
         var cords = DoorMaterial("细银丝", "677C91", .4f);
-        var pearl = DoorMaterial("贝母珍珠", "DAD7C7", .59f);
-        var blue = DoorMaterial("烟蓝玻璃珠", "718B9C", .72f);
-        var amber = DoorMaterial("浅琥珀隔珠", "BC966C", .68f);
+        var pearl = DoorMaterial("贝母珍珠", "EEECE9", .21f);
         var recess = DoorMaterial("拱口后方阴影", "161F2A", 0);
         pearl.SetVector("_EmissionColor",new Vector4(.038f,.035f,.027f,1));
         cords.SetVector("_EmissionColor",new Vector4(.010f,.013f,.017f,1));
@@ -34,7 +32,7 @@ public static partial class RotundaAuthor
             AssetDatabase.CreateAsset(mesh,$"{path}/Meshes/珠帘-{i+1:00}.asset");
             strand.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=strand.gameObject.AddComponent<MeshRenderer>();
-            renderer.sharedMaterials=new[]{cords,pearl,blue,amber};
+            renderer.sharedMaterials=new[]{cords,pearl,pearl,pearl};
             renderer.shadowCastingMode=ShadowCastingMode.Off;
             renderer.receiveShadows=true;
             strands[i]=strand;

@@ -2,11 +2,12 @@
 
 [返回项目](../README.md) · [游戏 UI 说明](UI.md) · 整理至 2026 年 12 月 28 日
 
-## 1.27.0 设计反馈
+## 1.27.1 设计反馈
 
 - **剧情与光色**　[三次入厅](ThreeHearings.md)收录完整的两份演示链接、相关原图和实机同机位对照。玩家从受益者变成协助判断者，最后站到桌面中央，面对自己签下的旧案。
 - **道具材质**　银色部件以旧银珠帘办公舱的 Surface-095 为准。[圆几](../Verification/Seat127/SilverWest.png)、通行栏和审议器共用该材质。XIV 是第十四席编号，去掉黑金立牌，保留贴合桌沿的银色字。[告别](../Verification/Seat127/Farewell.png)停在徽章交回圆桌时。电梯的[壁灯](../Verification/Hall126/Wall.png)和[吊灯](../Verification/Hall126/Cabin.png)可见发光。
-- **实物代替解说牌**　两侧共用同尺寸珠链门。书库 21 件物品按 Y 读格列佛的观察。五台终端均可阅读。西廊沿用[主廊同款清洁机](../Verification/Hall126/Cart.png)，去掉挂钩。东侧[银栏](../Verification/Seat127/GateDetail.png)按最后确认的参考建模。阶梯柱头上有菱形顶饰，扇形浮雕位于横梁和立柱，中间 17 串沿用珠帘的贝母、烟蓝玻璃和琥珀隔珠。立柱刻字取代白色横牌。
+- **实物代替解说牌**　两侧共用同尺寸珠链门。书库 21 件物品按 Y 读格列佛的观察。五台终端均可阅读。西廊沿用[主廊同款清洁机](../Verification/Hall126/Cart.png)，去掉挂钩。东侧[银栏](../Verification/Pearl1271/ThreeQuarter.png)保留阶梯柱头、菱形顶饰与扇形浮雕，通行标记刻在立柱上。
+- **珠帘**　[通行栏](../Verification/Pearl1271/Mark.png)由 17 串加密至 31 串，每串 12 颗。去掉交替排列的烟蓝和琥珀色，用珠径变化区分主珠和隔珠。两道[圆拱门](../Verification/Pearl1271/ArcadeDetail.png)与三个[办公舱](../Verification/Pearl1271/Inside.png)沿用原来的疏密，统一为银白贝母，近看才有淡淡的冷暖反光。
 - **称呼与发言**　游戏文字统一使用慧骃、耶胡。[借书条](../Verification/Hall126/Slip.png)中借书的两位是耶胡，画中两位是慧骃。可向六位慧骃[自由提问](Dialogue.md)，耶胡保留手势表达。
 
 **审议器已按确认的极简图替换。** 1.27.0 采用银白金属切面、三层独立转环和顶盖凹入的马蹄印。移除旧表盘、灯圈、蓝色选择键和独立红色签署键。可查看[游戏内特写](../Verification/Seat127/Ready.png)与[模型](../Assets/StreamingAssets/Story/SeatPress.glb)。

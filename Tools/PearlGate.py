@@ -4,7 +4,7 @@ from SeatInstruments import PALETTE, STORY, parts, node, face, box, lathe, write
 def build():
     parts.clear()
     PALETTE.update({'Office silver':('E7E7E7',.42),'Wire':('E7E7E7',.42),
-                    'Nacre':('DAD7C7',.59),'Smoke':('718B9C',.72),'Amber':('BC966C',.68)})
+                    'Nacre':('EEECE9',.21)})
     silver='Office silver'
     def block(x,y,z,w,h,d,b=.005):
         box(silver,(x,y,z),(w,h,d),b,b*1.5,steps=1)
@@ -56,22 +56,22 @@ def build():
                 for i in range(4):
                     h=.026*(4-i)
                     block(side*(1.227-.036*i),y-.053+h/2,z*.044,.038,h,.024,.002)
-    # Same eight-sided profiles, offsets and material order as PearlArch.MakeCurtainStrand.
-    # Group all strands into four draw calls, keeping the exported GLB self-contained.
+    # Keep the octagonal facets of the arch. Change the size, not the dye,
+    # of the spacer beads. Mirror the pattern on either side of the axis.
     node('Strands')
     height=.760
-    steps=int((height-.02)/.084)
-    for j in range(-8,9):
-        x=j*.143
-        lathe('Wire',(x,.214,0),[(.0038,0),(.0038,height)],4)
-        for i in range(steps):
-            k=(i+abs(j)*3)%12
-            end=i==steps-1
-            mat='Amber' if not i or end or k==5 else 'Smoke' if k%3==1 else 'Nacre'
-            r=.025*(1.15 if end else .82+.095*(k%4))
-            h=r*(1.46 if end else .67 if mat=='Amber' else 1.03)
-            y=.974-i*(height-.028)/steps-.032
-            lathe(mat,(x,y,0),[(0,-h),(.32*r,-h),(r,-.55*h),(.94*r,.59*h),(.33*r,h),(0,h)],8)
-    write(STORY/'PearlGate.glb')
+    rows=12
+    pitch=height/rows
+    for j in range(-15,16):
+        x=j*.0795
+        lathe('Wire',(x,.214,0),[(.0031,0),(.0031,height)],5)
+        for i in range(rows):
+            end=i==0 or i==rows-1
+            r=.026 if end else (.024,.020,.023,.025)[(i+abs(j))%4]
+            h=.028 if end else r*1.04
+            y=.974-(i+.5)*pitch
+            profile=[(0,-h),(.32*r,-h),(.83*r,-.64*h),(r,-.07*h),(.86*r,.58*h),(.33*r,h),(0,h)]
+            lathe('Nacre',(x,y,0),profile,8,turn=pi/8*((i+j)%2))
+    write(STORY/'PearlGate.glb',iridescent='Nacre')
 
 if __name__=='__main__':build()

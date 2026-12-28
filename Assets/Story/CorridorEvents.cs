@@ -88,11 +88,11 @@ public sealed partial class GalleryReader
         InstrumentModel.Load(gate,CastFile("PearlGate.glb"),owned);
         bar=gate.Find("Portcullis");
         gate.Find("Strands").SetParent(bar,false);
-        // Use the existing door's live pearl, glass and separator materials.
-        var strands=GameObject.Find($"旧银珠串 {PearlArch.Count/2+1:00}");
-        var beads=strands.GetComponent<MeshRenderer>().sharedMaterials;
-        beads[0]=OfficeSilver();
-        bar.Find("Strands").GetComponent<MeshRenderer>().sharedMaterials=beads;
+        // The gate has two submeshes, independent of the arch's four slots.
+        var strands=bar.Find("Strands").GetComponent<MeshRenderer>();
+        var beads=new[]{OfficeSilver(),Nacre(gate,gate.position+Vector3.up*.594f,gate.forward)};
+        strands.sharedMaterials=beads;
+        CoatFacets(strands.GetComponent<MeshFilter>(),beads,beads[1]);
         foreach(var section in new[]{bar,gate.Find("Piers")})
             section.GetComponent<MeshRenderer>().sharedMaterial=OfficeSilver();
         foreach(float dx in new[]{-1.4f,1.4f}){
