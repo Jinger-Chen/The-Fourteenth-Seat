@@ -1,0 +1,8 @@
+Yahoo07Idle 3218 triangles
+Yahoo07Action 3218 triangles
+PASS Y-07.glb 3218 triangles, shading normals and winding
+Yahoo09Action 3374 triangles
+PASS Y-09.glb 3374 triangles, shading normals and winding
+Yahoo15Idle 3234 triangles
+PASS Y-15.glb 3234 triangles, shading normals and winding
+PASS reproducible assets, common head across poses, floor levels and fingertip anchors

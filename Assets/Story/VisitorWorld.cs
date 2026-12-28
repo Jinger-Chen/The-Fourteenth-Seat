@@ -247,11 +247,12 @@ public sealed partial class GalleryReader
             for(int i=-1;i<=1;i+=2)Part(counter,"窗柱",new Vector3(i*.44f,1.39f,0),new Vector3(.033f,1.28f,.053f),"967445");
             Part(counter,"上沿",new Vector3(0,2.02f,0),new Vector3(.95f,.061f,.08f),"967445");
             worker=GameObject.Find("耶胡").transform;worker.name="Y-09";workerBase=worker.position;
-            Rig(worker);
+            DressYahoo(worker,YahooForm.Yahoo09Action);
             BuildCleaner();
             PrepareCorridor();
         }else if(Room==Chamber){
-            visitor=Actor(yahooSource,"Y-07",new Vector3(0,0,-4.94f),90);Rig(visitor);
+            visitor=Actor(yahooSource,"Y-07",new Vector3(0,0,-4.94f),90);
+            DressYahoo(visitor,YahooForm.Yahoo07Action);
             slipInHand=Part(visitor,"折过的纸",new Vector3(-.36f,1.42f,.05f),new Vector3(.18f,.145f,.014f),"FFFFFF");
             slipInHand.localRotation=Quaternion.Euler(8,68,7);
             seatPlate=BrassPlate("XIV",new Vector3(.66f,1.006f,-3.71f),177,.40f);
@@ -278,11 +279,12 @@ public sealed partial class GalleryReader
             stamp.gameObject.SetActive(story.Stage=="leave"||story.Stage=="invite");
         }
     }
-    // This is a static imported mesh. Pose only a private copy at runtime.
-    void Rig(Transform actor){
+    // The original scene mesh needs a private copy if a variant is missing.
+    void Rig(Transform actor,bool privateMesh=false){
         var f=actor.GetComponent<MeshFilter>();
         if(!f||!f.sharedMesh.isReadable)return;
-        poseMesh=Instantiate(f.sharedMesh);owned.Add(poseMesh);f.sharedMesh=poseMesh;
+        poseMesh=f.sharedMesh;
+        if(!privateMesh){poseMesh=Instantiate(poseMesh);owned.Add(poseMesh);f.sharedMesh=poseMesh;}
         restPose=poseMesh.vertices;pose=new Vector3[restPose.Length];poseMesh.MarkDynamic();
         poseMesh.bounds=new Bounds(Vector3.up,new Vector3(3,3,3));
     }
@@ -294,7 +296,8 @@ public sealed partial class GalleryReader
         var head=Quaternion.Euler(0,turnAngle,headAngle);var hand=Quaternion.Euler(0,0,armAngle);
         for(int i=0;i<pose.Length;i++){
             var p=restPose[i];
-            float a=Mathf.InverseLerp(.01f,-.19f,p.x)*Mathf.InverseLerp(1.15f,1.34f,p.y);
+            bool onHead=poseHead!=null&&poseHead[i];
+            float a=onHead?0:Mathf.InverseLerp(.01f,-.19f,p.x)*Mathf.InverseLerp(1.15f,1.34f,p.y);
             // Isolate the pointing arm from the head. Curl the outstretched
             // fingertips only around the vacuum grip, never on the council copy.
             if(worker&&p.x<-.315f&&p.y>1.4f){
@@ -303,7 +306,7 @@ public sealed partial class GalleryReader
                 p.x+=.026f*bend;
                 p.z-=.019f*bend;
             }
-            float h=Mathf.InverseLerp(1.30f,1.53f,p.y)*(1-a);
+            float h=onHead?1:Mathf.InverseLerp(1.30f,1.53f,p.y)*(1-a);
             pose[i]=p+Vector3.right*(lean*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.57f,1.35f,p.y)))+(head*(p-neck)+neck-p)*h+(hand*(p-shoulder)+shoulder-p)*a;
         }
         poseMesh.vertices=pose;

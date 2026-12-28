@@ -1,0 +1,25 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+Starting
+Entered 穹顶书库
+Entered 照片拱廊
+PASS Yahoo07Idle triangles 3218
+PASS Yahoo09Action triangles 3374
+PASS Yahoo15Idle triangles 3234
+PASS unmodified template
+rendered 07
+rendered 09
+rendered 15
+rendered 09idle
+image cart
+image sweep
+hand error 1.907349E-06m, sweep length 0.198904m
+image wrist
+image gate
+image turn
+gate time 2.285774
+Entered 议事厅
+PASS Yahoo07Action triangles 3218
+image paper
+PASS Y-07 in chamber, paper active and arm at 31.7812 degrees
+DONE

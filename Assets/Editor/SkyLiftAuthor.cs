@@ -305,7 +305,7 @@ public static partial class SkyLiftAuthor {
  public static void Build(){
 
   string name="The Fourteenth Seat";
-  PlayerSettings.bundleVersion="1.21.0";
+  PlayerSettings.bundleVersion="1.22.0";
   PlayerSettings.productName=name;
   PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone,"studio.rotunda.visitorgallery");
   PlayerSettings.defaultScreenWidth=1440;PlayerSettings.defaultScreenHeight=900;PlayerSettings.fullScreenMode=FullScreenMode.Windowed;

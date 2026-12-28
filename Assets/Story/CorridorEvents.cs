@@ -95,11 +95,13 @@ public sealed partial class GalleryReader
         workSign=Inscribe(cart,new Vector3(0,1.10f,.038f),"volume notch track",.076f);
         tool=Handle(-.15f);spare=Handle(.15f);
         workmate=Actor(yahooSource,"Y-07 · 西廊工位",new Vector3(-9.14f,0,22.53f),-78);
+        DressYahoo(workmate,YahooForm.Yahoo07Idle);
         passer=Horse(Role.Traveller,"经过画廊的慧骃",new Vector3(-6.92f,0,21.16f),90);
         posts.Remove(passer);passer.gameObject.SetActive(false);
         var at=At("gate");
         gateManager=Horse(Role.Supervisor,"劳动管理者",new Vector3(16.96f,0,at.z+1.2f),-36);
         returning=Actor(yahooSource,"Y-15 · 通道前",new Vector3(15.33f,0,at.z+2.95f),-90);
+        DressYahoo(returning,YahooForm.Yahoo15Idle);
         posts.Remove(returning);
         var gate=Group("东侧通道",new Vector3(at.x,0,at.z));
         foreach(float x in new[]{-1.4f,1.4f}){
