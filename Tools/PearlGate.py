@@ -1,10 +1,12 @@
 """Run python3 Tools/PearlGate.py. Art Deco gate in metres, with moving infill."""
+from random import Random
 from SeatInstruments import PALETTE, STORY, parts, node, face, box, lathe, write, pi, sin, cos
 
 def build():
     parts.clear()
-    PALETTE.update({'Office silver':('E7E7E7',.42),'Wire':('E7E7E7',.42),
-                    'Nacre':('EEECE9',.21)})
+    shells={'Nacre':'EEECE9','Celadon':'B7D9D5','Champagne':'EEDBBE','Rose':'E6CCD1'}
+    PALETTE.update({'Office silver':('E7E7E7',.42),'Wire':('E7E7E7',.42)})
+    PALETTE.update({name:(color,.21) for name,color in shells.items()})
     silver='Office silver'
     def block(x,y,z,w,h,d,b=.005):
         box(silver,(x,y,z),(w,h,d),b,b*1.5,steps=1)
@@ -56,22 +58,41 @@ def build():
                 for i in range(4):
                     h=.026*(4-i)
                     block(side*(1.227-.036*i),y-.053+h/2,z*.044,.038,h,.024,.002)
-    # Keep the octagonal facets of the arch. Change the size, not the dye,
-    # of the spacer beads. Mirror the pattern on either side of the axis.
+    # The wires stay taut. Fit the pearls by their physical heights, sharing
+    # the leftover wire between groups of beads rather than aligning rows.
     node('Strands')
     height=.760
-    rows=12
-    pitch=height/rows
+    # Radius and half-height, in millimetres. The last cut is an oval drop.
+    cuts=[(12,10),(17,15),(23,22),(28,27),(32,33),(28,38)]
     for j in range(-15,16):
         x=j*.0795
         lathe('Wire',(x,.214,0),[(.0031,0),(.0031,height)],5)
-        for i in range(rows):
-            end=i==0 or i==rows-1
-            r=.026 if end else (.024,.020,.023,.025)[(i+abs(j))%4]
-            h=.028 if end else r*1.04
-            y=.974-(i+.5)*pitch
+        rng=Random(1729+j)
+        # One focal bead per group, separated by a pair of smaller pearls.
+        groups=[[0,2,4,1],[3,0,2,3],[1,5,2,0]]
+        rng.shuffle(groups)
+        order=[]
+        for group in groups:
+            order.extend(group if rng.random()<.5 else reversed(group))
+        phase=rng.randrange(len(order))
+        order=order[phase:]+order[:phase]
+        # Prevent repeated tiny spacers at the joins.
+        for i in range(1,len(order)):
+            if order[i]==order[i-1]==0:order[i]=2
+        gap=[rng.uniform(.38,1.42) for _ in range(len(order)+1)]
+        for i,cut in enumerate(order):
+            if cut==0:gap[i]*=.48
+        slack=height-sum(.002*cuts[k][1] for k in order)
+        assert slack>0
+        y=.974
+        for i,cut in enumerate(order):
+            r,h=(m*.001 for m in cuts[cut])
+            y-=slack*gap[i]/sum(gap)+h
+            assert .214<y-h<y+h<.974
+            tone=rng.choices(list(shells),weights=(57,20,15,8))[0]
             profile=[(0,-h),(.32*r,-h),(.83*r,-.64*h),(r,-.07*h),(.86*r,.58*h),(.33*r,h),(0,h)]
-            lathe('Nacre',(x,y,0),profile,8,turn=pi/8*((i+j)%2))
-    write(STORY/'PearlGate.glb',iridescent='Nacre')
+            lathe(tone,(x,y,0),profile,8,turn=rng.random()*pi/4)
+            y-=h
+    write(STORY/'PearlGate.glb',iridescent=shells)
 
 if __name__=='__main__':build()

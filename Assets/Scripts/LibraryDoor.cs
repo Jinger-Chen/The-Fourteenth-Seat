@@ -50,7 +50,11 @@ public sealed class LibraryDoor : MonoBehaviour
     private System.Collections.Generic.List<Mesh> replacements;
     private void Awake()
     {
-        if (!spansCorridor || IsPanelDoor || strands==null || strands.Length!=45) return;
+        if (IsPanelDoor || strands==null) return;
+        bool wide=spansCorridor&&strands.Length==45;
+        // The earlier 27-strand arch was baked with four material slots.
+        // Update its beads as well, leaving its opening and hinges alone.
+        if (!wide&&(strands.Length!=PearlArch.Count||strands[0].GetComponent<MeshFilter>().sharedMesh.subMeshCount==2))return;
         replacements=new System.Collections.Generic.List<Mesh>();
         Material Finish(string label)=>transform.Find(label).GetComponent<MeshRenderer>().sharedMaterial;
         void Replace(Transform element,Mesh mesh)
@@ -58,14 +62,18 @@ public sealed class LibraryDoor : MonoBehaviour
             replacements.Add(mesh);
             element.GetComponent<MeshFilter>().sharedMesh=mesh;
         }
-        PearlArch.Frame(true,Finish("连续圆拱门框"),Finish("外圈旧银凸条"),Finish("内圈香槟金细条"),
+        if(wide)PearlArch.Frame(true,Finish("连续圆拱门框"),Finish("外圈旧银凸条"),Finish("内圈香槟金细条"),
                         Finish("拱口内侧暗面"),Finish("帘后银灰弧边"),
                         (name,mesh,finish)=>Replace(transform.Find(name),mesh));
         for(int i=0;i<strands.Length;i++){
             if(i>=PearlArch.Count){strands[i].gameObject.SetActive(false);continue;}
             Replace(strands[i],PearlArch.Strand(i,out var position));
             strands[i].localPosition=position;
+            var renderer=strands[i].GetComponent<MeshRenderer>();
+            var slots=renderer.sharedMaterials;
+            renderer.sharedMaterials=new[]{slots[0],slots[1]};
         }
+        if(!wide)return;
         System.Array.Resize(ref strands,PearlArch.Count);
         transform.Find("拱门门槛").localScale=new Vector3(PearlArch.SillWidth,.026f,.32f);
         walkHalfWidth=PearlArch.SillWidth*.5f-.19f;

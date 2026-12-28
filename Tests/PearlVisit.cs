@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using System;
 using System.IO;
 using System.Collections;
@@ -31,6 +30,42 @@ public sealed partial class GalleryReader {
     }
     void BeginProbe(){StartCoroutine(ProbeRun());}
     static void Verify(bool ok,string name){Record((ok?"PASS ":"FAIL ")+name);}
+    // One material, four distinct swatches. Each individual bead must stay
+    // in its own swatch while the U coordinate varies with its facets.
+    static int Swatches(Mesh mesh,int slot){
+        int mask=0;
+        var uv=mesh.uv;
+        foreach(int v in mesh.GetTriangles(slot))mask|=1<<Mathf.FloorToInt(uv[v].y*4);
+        return mask;
+    }
+    static bool CheckCuts(Mesh mesh){
+        var p=mesh.vertices;var uv=mesh.uv;
+        var ix=mesh.GetTriangles(1);
+        const int bead=8*10*3;
+        float min=1,max=0;
+        if(ix.Length%bead!=0)return false;
+        for(int t=0;t<ix.Length;t+=bead){
+            var box=new Bounds(p[ix[t]],Vector3.zero);
+            for(int k=t;k<t+bead;k++){
+                if(uv[ix[k]].y!=uv[ix[t]].y)return false;
+                box.Encapsulate(p[ix[k]]);
+            }
+            max=Mathf.Max(max,box.size.x);
+            min=Mathf.Min(min,box.size.x);
+        }
+        return min>.02f&&max>2*min;
+    }
+    static int crossings;
+    IEnumerator Cross(LibraryDoor door){
+        bool entered=walker.ShowCurtain()&&door.TryEnter(walker);
+        Verify(entered,Room+" curtain pass");
+        if(!entered){Application.Quit();yield break;}
+        crossings++;
+        var middle=door.transform.Find("旧银珠串 14");
+        while(LibraryDoor.IsTransitioning&&Quaternion.Angle(middle.localRotation,Quaternion.identity)<.2f)
+            yield return null;
+        Verify(Quaternion.Angle(middle.localRotation,Quaternion.identity)>=.2f,Room+" moving strands");
+    }
     IEnumerator ProbeRun(){
         while(LibraryDoor.IsTransitioning)yield return null;
         yield return null;yield return null;
@@ -44,17 +79,24 @@ public sealed partial class GalleryReader {
         }
         bool hall=Room==Hall;
         string side=hall?"Library":"Arcade";
+        if(crossings==2){
+            Verify(hall,"return from arcade through curtain");
+            Record("COMPLETE");Application.Quit();yield break;
+        }
         Act(hall?"welcome":"invest1");
         var door=Array.Find(FindObjectsByType<LibraryDoor>(),item=>!item.IsPanelDoor);
         Record("door "+door.name+" "+door.transform.position);
         var pearl=curtains[door.transform].finish;
-        int count=0;
+        int count=0,swatches=0;
         foreach(Transform strand in door.transform){
             if(!strand.name.StartsWith("旧银珠串 ")||!strand.gameObject.activeSelf)continue;
             var slots=strand.GetComponent<MeshRenderer>().sharedMaterials;
-            if(slots.Length==4&&slots[0]==OfficeSilver()&&slots[1]==pearl&&slots[2]==pearl&&slots[3]==pearl)count++;
+            swatches|=Swatches(strand.GetComponent<MeshFilter>().sharedMesh,1);
+            if(slots.Length==2&&slots[0]==OfficeSilver()&&slots[1]==pearl)count++;
         }
         Verify(count==27,side+" arch 27 nacre strands with silver wires ("+count+")");
+        Verify(swatches==15&&CheckCuts(door.transform.Find("旧银珠串 14").GetComponent<MeshFilter>().sharedMesh),
+            side+" mixed diameters and four pearl shades");
         var center=door.transform.position+Vector3.up*1.21f;
         View(center+door.transform.forward*3.05f,center,54);
         yield return Shot(side);
@@ -67,6 +109,10 @@ public sealed partial class GalleryReader {
             for(int i=1;i<=3;i++){
                 var pod=GameObject.Find($"旧银珠帘办公舱 · 展开 · {i:00}").GetComponent<MeshRenderer>();
                 var ms=pod.sharedMaterials;
+                var fitted=pod.GetComponent<MeshFilter>().sharedMesh;
+                int shades=0;
+                for(int k=0;k<ms.Length;k++)if(ms[k]==curtains[pod.transform].finish)shades|=Swatches(fitted,k);
+                Verify(shades==15,"pod "+i+" four pearl shades");
                 Verify(Array.FindAll(ms,m=>m==curtains[pod.transform].finish).Length==4&&ms[4]==OfficeSilver(),
                     "pod "+i+" beads coated and office silver preserved");
             }
@@ -74,7 +120,7 @@ public sealed partial class GalleryReader {
             yield return Shot("Inside");
             View(new Vector3(4.45f,1.34f,2.06f),new Vector3(3.24f,1.3f,4.37f),47);
             yield return Shot("Office");
-            SceneManager.LoadScene(Arcade); yield break;
+            yield return Cross(door);yield break;
         }
         var strands=bar.Find("Strands");
         var gateSlots=strands.GetComponent<MeshRenderer>().sharedMaterials;
@@ -84,6 +130,7 @@ public sealed partial class GalleryReader {
         Verify(gateSlots[1].mainTexture==pearl.mainTexture&&mesh.uv.Length==mesh.vertexCount,
             "shared nacre ramp and gate facet coordinates");
         Verify(mesh.GetIndexCount(0)==31*5*6&&mesh.GetIndexCount(1)==31*12*8*10*3,"31 wires and 372 faceted beads");
+        Verify(Swatches(mesh,1)==15&&CheckCuts(mesh),"gate mixed diameters and four pearl shades");
         var gate=At("gate").pos;
         var aim=new Vector3(gate.x,.84f,gate.z);
         View(aim+new Vector3(.01f,.32f,-3.14f),aim,41);
@@ -96,6 +143,6 @@ public sealed partial class GalleryReader {
         yield return Shot("Mark");
         View(aim+new Vector3(.72f,-.15f,-.94f),aim-Vector3.up*.23f,42);
         yield return Shot("GateDetail");
-        Record("COMPLETE");Application.Quit();
+        yield return Cross(door);
     }
 }

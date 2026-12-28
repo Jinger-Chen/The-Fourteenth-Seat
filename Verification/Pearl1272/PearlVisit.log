@@ -1,0 +1,37 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+door 通往照片拱廊 · 北侧圆拱珠帘 (0.00, 0.00, 7.58)
+PASS Library arch 27 nacre strands with silver wires (27)
+PASS Library mixed diameters and four pearl shades
+image Library
+image LibraryDetail
+PASS Library angle-dependent sheen 0.0297358
+PASS pod 1 four pearl shades
+PASS pod 1 beads coated and office silver preserved
+PASS pod 2 four pearl shades
+PASS pod 2 beads coated and office silver preserved
+PASS pod 3 four pearl shades
+PASS pod 3 beads coated and office silver preserved
+image Inside
+image Office
+PASS 穹顶书库 curtain pass
+PASS 穹顶书库 moving strands
+door 返回穹顶书库 · 圆拱珠帘 (0.00, 0.00, 0.03)
+PASS Arcade arch 27 nacre strands with silver wires (27)
+PASS Arcade mixed diameters and four pearl shades
+image Arcade
+image ArcadeDetail
+PASS Arcade angle-dependent sheen 0.0297358
+PASS gate silver wire and nacre
+PASS shared nacre ramp and gate facet coordinates
+PASS 31 wires and 372 faceted beads
+PASS gate mixed diameters and four pearl shades
+image Gate
+image Angle
+image ThreeQuarter
+image Mark
+image GateDetail
+PASS 照片拱廊 curtain pass
+PASS 照片拱廊 moving strands
+PASS return from arcade through curtain
+COMPLETE

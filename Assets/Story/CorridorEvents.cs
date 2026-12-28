@@ -88,11 +88,9 @@ public sealed partial class GalleryReader
         InstrumentModel.Load(gate,CastFile("PearlGate.glb"),owned);
         bar=gate.Find("Portcullis");
         gate.Find("Strands").SetParent(bar,false);
-        // The gate has two submeshes, independent of the arch's four slots.
         var strands=bar.Find("Strands").GetComponent<MeshRenderer>();
-        var beads=new[]{OfficeSilver(),Nacre(gate,gate.position+Vector3.up*.594f,gate.forward)};
-        strands.sharedMaterials=beads;
-        CoatFacets(strands.GetComponent<MeshFilter>(),beads,beads[1]);
+        PearlFinish.Gate(strands.GetComponent<MeshFilter>().sharedMesh,strands.sharedMaterials);
+        strands.sharedMaterials=new[]{OfficeSilver(),Nacre(gate,gate.position+Vector3.up*.594f,gate.forward)};
         foreach(var section in new[]{bar,gate.Find("Piers")})
             section.GetComponent<MeshRenderer>().sharedMaterial=OfficeSilver();
         foreach(float dx in new[]{-1.4f,1.4f}){

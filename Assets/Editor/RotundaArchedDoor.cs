@@ -32,7 +32,7 @@ public static partial class RotundaAuthor
             AssetDatabase.CreateAsset(mesh,$"{path}/Meshes/珠帘-{i+1:00}.asset");
             strand.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=strand.gameObject.AddComponent<MeshRenderer>();
-            renderer.sharedMaterials=new[]{cords,pearl,pearl,pearl};
+            renderer.sharedMaterials=new[]{cords,pearl};
             renderer.shadowCastingMode=ShadowCastingMode.Off;
             renderer.receiveShadows=true;
             strands[i]=strand;

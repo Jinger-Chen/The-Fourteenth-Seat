@@ -115,7 +115,7 @@ def bezel(m,p,r,thick,axis=Y,n=40):
     b=thick
     lathe(m,p,[(r-b,-b*.45),(r,-b*.45),(r+b*.2,0),(r-b*.13,b*.45),
                (r-b*.79,b*.45),(r-b,b*.20),(r-b,-b*.45)],n,axis)
-def write(path, *, iridescent=None):
+def write(path, *, iridescent=()):
     blob=bytearray()
     doc={'asset':{'version':'2.0','generator':'The Fourteenth Seat / SeatInstruments'},
          'scene':0,'scenes':[{'nodes':list(range(len(parts)))}],
@@ -143,7 +143,7 @@ def write(path, *, iridescent=None):
                 tint=[round(((c/255+.055)/1.055)**2.4,6) if c>10 else c/3294.6 for c in bytes.fromhex(hexval)]
                 doc['materials'].append(dict(name=m,doubleSided=True,pbrMetallicRoughness=dict(baseColorFactor=tint+[1],
                     metallicFactor=metal,roughnessFactor=.24 if metal>.4 else .52)))
-                if m==iridescent:
+                if m in iridescent:
                     finish=doc['materials'][-1]
                     finish['pbrMetallicRoughness']['roughnessFactor']=.27
                     finish['extensions']={'KHR_materials_iridescence':dict(iridescenceFactor=.18,

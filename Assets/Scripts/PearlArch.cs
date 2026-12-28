@@ -107,13 +107,13 @@ public static class PearlArch
         float top=curtainProfile.Center+rise-.055f;
         float bottom=Mathf.Max(.052f,curtainProfile.Center-rise+.100f);
         position=new Vector3(across,top,.124f);
-        return MakeCurtainStrand(top-bottom,.084f,i);
+        return MakeCurtainStrand(top-bottom,.078f,i);
     }
 
     private static Mesh MakeCurtainStrand(float length,float interval,int order)
     {
         var points = new List<Vector3>();
-        var faces = new[] { new List<int>(),new List<int>(),new List<int>(),new List<int>() };
+        var faces = new[] { new List<int>(),new List<int>() };
         float thread = .0038f;
         for (int side=0;side<4;++side)
         {
@@ -123,18 +123,32 @@ public static class PearlArch
             AddQuad(points,faces[0],p,q,q+Vector3.down*length,p+Vector3.down*length);
         }
 
-        int steps=Mathf.Max(2,Mathf.FloorToInt((length-.02f)/interval));
-        float period=(length-.028f)/steps;
-        int pattern=Mathf.Abs(order-(Count/2));
-        for (int i=0;i<steps;++i)
-        {
+        // Treat the pearls as objects of unequal height. The residual cord
+        // is divided irregularly, leaving the pendant above the original sill.
+        var rng=new System.Random(731+order*73);
+        int steps=Mathf.Max(3,Mathf.RoundToInt(length/interval));
+        var cuts=new (float radius,float halfHeight,int tone,float gap)[steps];
+        float free=length,weight=1;
+        for(int i=0;i<steps;i++){
             bool end=i==steps-1;
-            bool collar=i==0;
-            int variation=(i+pattern*3)%12;
-            int slot=collar || end || variation==5 ? 3 : variation%3==1 ? 2 : 1;
-            float radius=.025f*(end ? 1.15f : ((variation%4)*.095f+.82f));
-            float height=radius*(end ? 1.46f : slot==3 ? .67f : 1.03f);
-            AddBead(i*period+.032f,radius,height,slot,i%2*Mathf.PI/8);
+            int pick=rng.Next(100);
+            float r=end?.031f:pick<24?.013f:pick<42?.019f:pick<71?.025f:.031f;
+            if(i>0&&r==cuts[i-1].radius&&!end)r=r>.023f?.016f:.029f;
+            float h=end?.042f:r*(.87f+.28f*(float)rng.NextDouble());
+            float gap=.4f+(float)rng.NextDouble();
+            if(r<.015f)gap*=.48f;
+            cuts[i]=(r,h,PearlFinish.Shade(rng.Next(100)),gap);
+            free-=2*h;
+            weight+=gap;
+        }
+        float drop=0;
+        var tintStart=new List<(int index,int row)>();
+        for(int i=0;i<steps;i++){
+            var cut=cuts[i];
+            drop+=free*cut.gap/weight+cut.halfHeight;
+            tintStart.Add((points.Count,cut.tone));
+            AddBead(drop,cut.radius,cut.halfHeight,(float)rng.NextDouble()*Mathf.PI/4);
+            drop+=cut.halfHeight;
         }
 
         var mesh=new Mesh {name="独立串珠 · "+(order+1)};
@@ -144,12 +158,19 @@ public static class PearlArch
             mesh.SetTriangles(faces[i],i,false);
         mesh.RecalculateBounds();
         mesh.RecalculateNormals();
+        var uv=new Vector2[points.Count];
+        var normals=mesh.normals;
+        for(int i=0;i<tintStart.Count;i++){
+            int end=i+1<tintStart.Count?tintStart[i+1].index:points.Count;
+            for(int v=tintStart[i].index;v<end;v++)uv[v]=PearlFinish.Facet(normals[v],tintStart[i].row);
+        }
+        mesh.uv=uv;
         return mesh;
 
-        void AddBead(float drop,float radius,float height,int slot,float turn)
+        void AddBead(float drop,float radius,float height,float turn)
         {
-            var vertical = new[]{1f,.59f,-.55f,-1f};
-            var profile = new[]{.33f,.94f,1f,.32f};
+            var vertical = new[]{1f,.58f,-.07f,-.64f,-1f};
+            var profile = new[]{.33f,.86f,1f,.83f,.32f};
             Vector3 At(int level,int side)
             {
                 float angle=turn+side*Mathf.PI/4;
@@ -159,10 +180,10 @@ public static class PearlArch
             for (int side=0;side<8;++side)
             {
                 int next=(side+1)%8;
-                for (int row=0;row<3;++row)
-                    AddQuad(points,faces[slot],At(row,side),At(row,next),At(row+1,next),At(row+1,side));
+                for (int row=0;row<vertical.Length-1;++row)
+                    AddQuad(points,faces[1],At(row,side),At(row,next),At(row+1,next),At(row+1,side));
                 Cap(new Vector3(0,height-drop,0),At(0,next),At(0,side));
-                Cap(new Vector3(0,-height-drop,0),At(3,side),At(3,next));
+                Cap(new Vector3(0,-height-drop,0),At(4,side),At(4,next));
             }
             void Cap(Vector3 a,Vector3 b,Vector3 c)
             {
@@ -170,7 +191,7 @@ public static class PearlArch
                 points.Add(a);
                 points.Add(b);
                 points.Add(c);
-                faces[slot].AddRange(new[]{baseIndex,baseIndex+1,baseIndex+2});
+                faces[1].AddRange(new[]{baseIndex,baseIndex+1,baseIndex+2});
             }
         }
     }
