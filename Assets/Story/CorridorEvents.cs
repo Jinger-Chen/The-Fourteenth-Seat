@@ -69,7 +69,6 @@ public sealed partial class GalleryReader
         Inscribe(t,new Vector3(0,p.y,.015f),caption,.083f);
     }
     void PrepareCorridor(){
-        CounterLabel("officeSign","arch ribbon mirror volume");
         CounterLabel("backOffice","arch ribbon notch countermark");
         drawing=Part(null,"折纸 · 两个人影",Vector3.zero,new Vector3(.23f,.006f,.16f),"FFFFFF");
         drawing.gameObject.SetActive(false);

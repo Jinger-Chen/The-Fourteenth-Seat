@@ -1,0 +1,23 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+Starting
+Entered 穹顶书库 transition False
+Entered 照片拱廊 transition False
+PASS no plate, support, hit point or post blocker dome
+image wall
+PASS no plate, support, hit point or post blocker workRules
+PASS no plate, support, hit point or post blocker door
+image entry
+image entryRight
+image aisle
+image lift
+PASS no plate, support, hit point or post blocker officeSign
+image clerk-wide
+image clerk
+image clerk-front
+PASS former counter accessible, X at horse, work rules and cabinet label retained
+image cart
+image pass
+PASS gate signage, Y and translation
+PASS reached elevator along gallery
+GALLERY CLEAR COMPLETE

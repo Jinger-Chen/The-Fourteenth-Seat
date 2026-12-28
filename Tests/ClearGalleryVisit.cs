@@ -69,12 +69,34 @@ public sealed partial class GalleryReader {
         yield return Shot("aisle");
         Face(0,32.3f,new Vector3(-.56f,1.58f,36.86f));
         yield return Shot("lift");
-        if(!GameObject.Find("公示单") || !GameObject.Find("arch ribbon mirror volume") || !GameObject.Find("arch ribbon notch countermark"))
+        CheckRemoved("officeSign","arch ribbon mirror volume",-1.10f,1.97f,23.5f);
+        if(GameObject.Find("公共事务咨询处")||GameObject.Find("窗口下沿")||GameObject.Find("窗柱"))
+            throw new Exception("clerk counter still visible");
+        if(!GameObject.Find("公示单") || !GameObject.Find("arch ribbon notch countermark"))
             throw new Exception("remaining notices");
-        UseStop(At("clerk"));Pick("workRules");
+        Face(.09f,21.34f,new Vector3(-1.22f,1.06f,24.76f));
+        yield return Shot("clerk-wide");
+        Face(-.1f,22.01f,At("clerk").pos);
+        if(point?.key!="clerk"||StopKey(point)!=KeyCode.X)throw new Exception("clerk approach");
+        yield return Shot("clerk");
+        UseStop(point);Pick("officeSign");
+        if(story.Who!="登记员")throw new Exception("registration question");
+        Pick("");
+        Face(-1.1f,22.32f,At("clerk").pos);
+        taskUntil=0;
+        yield return Shot("clerk-front");
+        for(int i=0;i<30;i++)if(walker.WalkTowards(new Vector2(-1.10f,23.56f),.05f))break;
+        if(Mathf.Abs(transform.position.z-23.56f)>.025f)throw new Exception("blocked at former desk");
+        walker.FacePoint(At("clerk").pos);UpdateFocus();
+        if(point?.key!="clerk"||StopKey(point)!=KeyCode.X)throw new Exception("clerk close");
+        UseStop(point);Pick("workRules");
         if(story.Id!="workRules"||!story.Body.Contains("公共通道"))throw new Exception("notice");
         Pick("");
-        Record("PASS notice and both window labels retained, work rules available at clerk");
+        Record("PASS former counter accessible, X at horse, work rules and cabinet label retained");
+        Face(-9.85f,21.5f,At("station").pos);
+        if(point?.key!="station"||StopKey(point)!=KeyCode.Y)throw new Exception("tool cart");
+        Face(-9.85f,20.80f,new Vector3(-9.86f,.66f,22.88f));
+        taskUntil=0;yield return Shot("cart");
         Face(15.15f,33.69f,At("passSign").pos);
         if(point?.key!="passSign"||StopKey(point)!=KeyCode.Y||!gateSign||!gateReverse)throw new Exception("gate focus");
         yield return Shot("pass");

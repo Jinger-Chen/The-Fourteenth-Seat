@@ -176,7 +176,7 @@ public sealed partial class GalleryReader
         if(k=="invest2"||k=="challenge"){
             if(story.Has("E10"))return "回执已收录 · "+story.ExhibitStatus("E10")+"。";
             if(story.WestLead=="E10")return "回执放在写字柜前的踏垫上方。";
-            if(story.WestLead=="clerk")return "可以向写字柜一侧的登记员核实调配情况。";
+            if(story.WestLead=="clerk")return "向写字柜旁穿绿色外套的灰马按 X，询问调配情况。";
             if(story.WestLead=="E09")return "看写字柜旁的斑马纹扶手椅，对着白书按 Y。";
             return "主廊两把斑马纹椅对面是西廊。那里有人在清洁。";
         }

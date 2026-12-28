@@ -140,8 +140,8 @@ public sealed partial class GalleryReader {
                 yield return Shot("04-board");
                 Traverse("Y09 to roster",-.49f,21.38f,-6.01f,21.38f);
                 walker.FacePoint(At("E09").pos);yield return Shot("04-register");
-                CheckAt("E09",-6.01f,21.38f);yield return Shot("04-roster");NextProbe("");Traverse("roster to window",-.1f,21.4f,-.1f,22.01f);CheckAt("clerk",-.1f,22.01f);Follow("transfer","gesture","reason","order","original","");
-                Traverse("window to receipt",-.1f,21.42f,-3.44f,21.42f,-3.44f,22.14f);CheckAt("E10",-3.44f,22.14f);yield return Shot("05-slip");if(!lens.enabled)throw new Exception("receipt missing blur");NextProbe("");Jump(Chamber);break;
+                CheckAt("E09",-6.01f,21.38f);yield return Shot("04-roster");NextProbe("");Traverse("roster to clerk",-.1f,21.4f,-.1f,22.01f);CheckAt("clerk",-.1f,22.01f);Follow("transfer","gesture","reason","order","original","");
+                Traverse("clerk to receipt",-.1f,21.42f,-3.44f,21.42f,-3.44f,22.14f);CheckAt("E10",-3.44f,22.14f);yield return Shot("05-slip");if(!lens.enabled)throw new Exception("receipt missing blur");NextProbe("");Jump(Chamber);break;
             case 6:
                 CheckAt("desk",0,-7.31f);Follow("file","rebuke","objection","clarify","file","opinion");
                 if(cursorIndex!=-1)throw new Exception("default verdict");

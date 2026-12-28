@@ -245,12 +245,11 @@ public sealed partial class GalleryReader
                 if(p.key=="E04")DamagedGear(p);
                 if(p.key=="E09")SeatBook(p,-11,-9,.351f,.052f);
             }
-            attendant=Horse(Role.Clerk,"登记员",new Vector3(-1.22f,0,24.76f),167);
-            var counter=Group("公共事务咨询处",new Vector3(-1.10f,0,23.56f));posts.Add(counter);
-            Part(counter,"窗口下沿",new Vector3(0,.78f,0),new Vector3(.93f,.065f,.33f),"5F4231");
-            Part(counter,"前挡",new Vector3(0,.39f,0),new Vector3(.85f,.78f,.13f),"342421");
-            for(int i=-1;i<=1;i+=2)Part(counter,"窗柱",new Vector3(i*.44f,1.39f,0),new Vector3(.033f,1.28f,.053f),"967445");
-            Part(counter,"上沿",new Vector3(0,2.02f,0),new Vector3(.95f,.061f,.08f),"967445");
+            var clerk=At("clerk");
+            attendant=Horse(Role.Clerk,"登记员",new Vector3(clerk.x,0,clerk.z),167);
+            // Aim the conversation and the journal bearing at the horse's chest.
+            var chest=attendant.TransformPoint(0,0,.48f);
+            clerk.x=chest.x;clerk.z=chest.z;
             worker=GameObject.Find("耶胡").transform;worker.name="Y-09";workerBase=worker.position;
             DressYahoo(worker,YahooForm.Yahoo09Action);
             At("y09").y*=YahooScale;
