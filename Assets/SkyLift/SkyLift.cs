@@ -49,6 +49,8 @@ public sealed class SkyLift:MonoBehaviour {
  bool routeTest;
  bool Locked=>Cursor.lockState==CursorLockMode.Locked;
  public bool Seated=>seated;
+ // The city pivot stays at its authored elevation. Only the passenger moves.
+ float RiderHeight=>GalleryReader.Campaign?GalleryEntry.StoryEyeHeight:.94f;
  float seatBlend;
  Vector2 standOrigin;
  float seatYaw,seatPitch;
@@ -179,7 +181,7 @@ public sealed class SkyLift:MonoBehaviour {
   }
  }
  public void Portal(Vector3 at,Quaternion look,float fov){
-  view.transform.localPosition=new Vector3(at.x,.94f,at.z-2.05f);
+  view.transform.localPosition=new Vector3(at.x,at.y,at.z-2.05f);
   view.transform.localRotation=look;
   view.fieldOfView=fov;
  }
@@ -196,7 +198,7 @@ public sealed class SkyLift:MonoBehaviour {
  }
  void Pose(float t,float progress){
   shot=t;City(t);
-  view.transform.localPosition=new Vector3(place.x,.94f+.009f*Sin(walk)-.062f*seatBlend,place.y);
+  view.transform.localPosition=new Vector3(place.x,RiderHeight+.009f*Sin(walk)-.062f*seatBlend,place.y);
   view.transform.localRotation=Quaternion.Euler(pitch,yaw,0);
   float room=Blend(-.51f,-1.57f,place.y)*(1-Blend(14f,72f,Abs(DeltaAngle(yaw,0))));
   view.fieldOfView=65.5f+room*16.5f;
@@ -321,7 +323,7 @@ public sealed class SkyLift:MonoBehaviour {
  // The recording uses the same collision envelope and control buttons as the player.
  public void WalkTo(Vector2 point,float pan,float tilt){
   Step(point-place);yaw=pan;pitch=tilt;
-  view.transform.localPosition=new Vector3(place.x,.94f+.009f*Sin(walk)-.062f*seatBlend,place.y);
+  view.transform.localPosition=new Vector3(place.x,RiderHeight+.009f*Sin(walk)-.062f*seatBlend,place.y);
   view.transform.localRotation=Quaternion.Euler(tilt,pan,0);
  }
  public void ResetSeat(){place=new Vector2(0,-1.456f);yaw=0;pitch=-19;walk=0;}
@@ -362,7 +364,7 @@ public sealed class SkyLift:MonoBehaviour {
   var cam=view.transform;
   float angle=fromYaw+DeltaAngle(fromYaw,180f);
   cam.localRotation=Quaternion.Euler(Lerp(fromPitch,-8.5f,f),Lerp(fromYaw,angle,f),0);
-  cam.localPosition=Vector3.Lerp(originPose,new Vector3(0,.94f,-.15f),Blend(0,3.67f,turn));
+  cam.localPosition=Vector3.Lerp(originPose,new Vector3(0,RiderHeight,-.15f),Blend(0,3.67f,turn));
   view.fieldOfView=Lerp(startFov,72f,f);
   if(turn<3.86f)return;
   retaking=Cursor.lockState==CursorLockMode.Locked;
@@ -381,20 +383,20 @@ public sealed class SkyLift:MonoBehaviour {
   endFov=arrived.fieldOfView;
   Quaternion face=Quaternion.Euler(0,up?0:180,0);
   start=landing- (face*Vector3.forward)*(up?.46f:1.36f);
-  start.y=.94f;
+  start.y=walker.ViewEyeHeight;
   transform.rotation=Quaternion.Euler(0,up?180:0,0);
-  transform.position=start-transform.rotation*new Vector3(0,.94f,-.15f);
+  transform.position=start-transform.rotation*new Vector3(0,RiderHeight,-.15f);
   Exit(0);
  }
  void Exit(float dt){
   exiting+=dt;
   Open(Blend(.18f,1.51f,exiting));
   float walkout=Blend(1.16f,3.48f,exiting);
-  Vector3 target=landing;target.y=.94f;
+  Vector3 target=landing;target.y=walker.ViewEyeHeight;
   Vector3 facing=Quaternion.Euler(0,up?0:180,0)*Vector3.forward;
   float dist=Vector3.Distance(start,target);
   arrived.transform.SetPositionAndRotation(Vector3.Lerp(start,target,walkout),Quaternion.Slerp(Quaternion.Euler(-8.5f,up?0:180,0),finalLook,walkout));
-  transform.position=start-transform.rotation*new Vector3(0,.94f,-.15f)-facing*((2.29f-dist)*walkout);
+  transform.position=start-transform.rotation*new Vector3(0,RiderHeight,-.15f)-facing*((2.29f-dist)*walkout);
   Shader.SetGlobalVector("_CabinPivot",new Vector4(0,0,transform.position.z,up?1:0));
   arrived.fieldOfView=Lerp(72,endFov,walkout);
   if(exiting<3.50f)return;

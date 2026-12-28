@@ -45,6 +45,8 @@ public sealed partial class GalleryReader {
             var m=part.GetComponent<MeshRenderer>();
             if(!m||m.sharedMaterial.name!=role.ToString()||m.sharedMaterial.shader.name!="Rotunda/Gallery furnishings")throw new Exception("coat "+role);
             if(Mathf.Abs(m.bounds.min.y-.001f)>.012f)throw new Exception("height "+role+" "+m.bounds);
+            float height=(role==Role.Clerk||role==Role.Traveller)?2.16f:1.92f;
+            if(Mathf.Abs(m.bounds.size.y-height)>.004f)throw new Exception("model size "+role);
             if(role==Role.Host&&(m.sharedMaterials.Length!=2||m.sharedMaterials[1].mainTexture.width<256))throw new Exception("tweed");
             Record("PASS "+role+" "+m.bounds);
         }
@@ -67,6 +69,22 @@ public sealed partial class GalleryReader {
         Record("PASS host X");
         story.S.currentQuest="invest1";story.S.currentChapter=1;story.S.sawPassage=false;
         story.RefreshGallery();SyncStops();
+        foreach(var actor in new[]{worker,workmate,returning}){
+            if((actor.lossyScale-Vector3.one*.82f).sqrMagnitude>.00001f||Mathf.Abs(actor.position.y)>.003f)
+                throw new Exception("Yahoo scale or ground "+actor.name);
+            Record("PASS "+actor.name+" scale "+actor.lossyScale);
+        }
+        if(Mathf.Abs(walker.ViewEyeHeight-.8f)>.001f)throw new Exception("standing view");
+        foreach(string key in new[]{"E02","E03","E09"}){
+            var book=displays[key];
+            if(book.activeSelf!=(key!="E09")||book.GetComponent<Collider>()||posts.Contains(book.transform)||
+               book.GetComponent<MeshRenderer>().sharedMaterial!=BookCloth()||book.transform.position!=At(key).pos)
+                throw new Exception("binding "+key);
+        }
+        View(.26f,23.15f,At("E03").pos);
+        if(point?.key!="E03")throw new Exception("weight");
+        yield return Shot("weight");
+        View(-.23f,23.78f,new Vector3(1.31f,.78f,24.53f));yield return Shot("old-stand");
         var gear=displays["E04"];
         var wheel=gear.transform.Find("缺齿传动轮");
         if(!gear.activeInHierarchy||posts.Contains(gear.transform)||gear.transform.Find("面板")||
@@ -104,7 +122,8 @@ public sealed partial class GalleryReader {
         yield return new WaitForSecondsRealtime(1.8f);yield return Shot("supervisor2");
         story.S.currentQuest="invest2";story.S.currentChapter=2;
         story.RefreshGallery();SyncStops();
-        if(gear.activeSelf||CanUse("E04"))throw new Exception("stale gear");
+        if(gear.activeSelf||CanUse("E04")||displays["E02"].activeSelf||displays["E03"].activeSelf||
+           !displays["E09"].activeSelf)throw new Exception("stale evidence");
         Record("PASS second case clears gear");
         SceneManager.LoadScene(Chamber);
     }

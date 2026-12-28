@@ -66,6 +66,9 @@ public sealed partial class GalleryReader
             if(!CanUse(p.key))continue;
             // Never select a point through the wooden cabinet from the main aisle.
             if(p.key=="backOffice"&&transform.position.x> -3.65f)continue;
+            // No reading through the back or the side panel of a chair.
+            if((p.key=="E02"||p.key=="E03")&&transform.position.x>.56f)continue;
+            if(p.key=="E09"&&transform.position.z>22.1f)continue;
             if(p.key=="E10"){
                 if(!receipt||!receipt.Facing(transform,false))continue;
                 point=p;break;
@@ -127,19 +130,22 @@ public sealed partial class GalleryReader
     Transform Group(string name,Vector3 position,float yaw=0){
         var t=new GameObject(name).transform;t.SetPositionAndRotation(position,Quaternion.Euler(0,yaw,0));return t;
     }
-    // Procedural desk props only. No scene mesh or material is edited.
-    Transform Display(VisitPoint p,float yaw){
-        var t=Group(p.label,new Vector3(p.x,0,p.z),yaw);displays.Add(p.key,t.gameObject);posts.Add(t);
-        Part(t,"足座",new Vector3(0,.035f,0),new Vector3(.46f,.065f,.32f),"302824");
-        Part(t,"支杆",new Vector3(0,.55f,0),new Vector3(.042f,1.04f,.042f),"AE8850");
-        var face=Group("面板",Vector3.zero);
-        face.SetParent(t,false);face.localPosition=new Vector3(0,p.y,0);
-        face.localRotation=Quaternion.Euler(-14,0,0);
-        Part(face,"胡桃木",Vector3.zero,new Vector3(.61f,.42f,.045f),"4F3428");
-        Part(face,"抄件",new Vector3(0,0,.026f),new Vector3(.54f,.366f,.006f),"FFFFFF");
-        if(p.key=="E09")Roster(face);else for(int i=0;i<5;i++)Part(face,"墨迹",new Vector3(-.03f,.10f-i*.049f,.031f),new Vector3(i==0?.22f:.36f,.007f,.002f),"68503E");
-        Part(face,"印",new Vector3(.19f,-.112f,.033f),new Vector3(.073f,.003f,.073f),"914130",PrimitiveType.Cylinder).localRotation=Quaternion.Euler(90,0,0);
-        return t;
+    // The points in places.json are on the cushion, 22 cm behind its front edge.
+    // The seats slope 50 mm over a horizontal run of 716 mm. Turn the book
+    // in that plane before laying it flat, so neither corner lifts off the seat.
+    void SeatBook(VisitPoint p,float chairYaw,float skew,float length,float thickness){
+        var seat=Quaternion.Euler(0,chairYaw,0)*Quaternion.Euler(Mathf.Atan2(.05f,.716f)*Mathf.Rad2Deg,0,0);
+        var book=Group(p.label,p.pos+seat*Vector3.up*(thickness*.5f+.001f));
+        book.rotation=seat*Quaternion.Euler(0,skew,0)*Quaternion.Euler(90,0,0);
+        var mesh=BookForm.Make(length,thickness,false);
+        owned.Add(mesh);
+        book.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
+        book.gameObject.AddComponent<MeshRenderer>().sharedMaterial=BookCloth();
+        // The chair already blocks walking. Move the hint and Y target with
+        // the binding and let SyncStops handle its chapter visibility.
+        displays.Add(p.key,book.gameObject);
+        var center=book.position;
+        p.x=center.x;p.y=center.y;p.z=center.z;
     }
     Transform Actor(GameObject src,string label,Vector3 pos,float yaw){
         var go=Instantiate(src,pos,Quaternion.Euler(0,yaw,0));go.name=label;
@@ -234,13 +240,12 @@ public sealed partial class GalleryReader
                 if(slip!=null){slip.x=receipt.Center.x;slip.y=receipt.Center.y;slip.z=receipt.Center.z;}
             }
             foreach(var p in stops){
-                if(p.key=="E02")Display(p,105);
-                if(p.key=="E03")Display(p,-132);
+                if(p.key=="E02")SeatBook(p,85,-13,.344f,.055f);
+                if(p.key=="E03")SeatBook(p,85,11,.338f,.043f);
                 if(p.key=="E04")DamagedGear(p);
-                if(p.key=="E09")Display(p,24);
+                if(p.key=="E09")SeatBook(p,-11,-9,.351f,.052f);
             }
             attendant=Horse(Role.Clerk,"登记员",new Vector3(-1.22f,0,24.76f),167);
-            attendant.localScale*=.89f;
             var counter=Group("公共事务咨询处",new Vector3(-1.10f,0,23.56f));posts.Add(counter);
             Part(counter,"窗口下沿",new Vector3(0,.78f,0),new Vector3(.93f,.065f,.33f),"5F4231");
             Part(counter,"前挡",new Vector3(0,.39f,0),new Vector3(.85f,.78f,.13f),"342421");
@@ -248,11 +253,13 @@ public sealed partial class GalleryReader
             Part(counter,"上沿",new Vector3(0,2.02f,0),new Vector3(.95f,.061f,.08f),"967445");
             worker=GameObject.Find("耶胡").transform;worker.name="Y-09";workerBase=worker.position;
             DressYahoo(worker,YahooForm.Yahoo09Action);
+            At("y09").y*=YahooScale;
             BuildCleaner();
             PrepareCorridor();
         }else if(Room==Chamber){
             visitor=Actor(yahooSource,"Y-07",new Vector3(0,0,-4.94f),90);
             DressYahoo(visitor,YahooForm.Yahoo07Action);
+            At("y07").y*=YahooScale;
             slipInHand=Part(visitor,"折过的纸",new Vector3(-.36f,1.42f,.05f),new Vector3(.18f,.145f,.014f),"FFFFFF");
             slipInHand.localRotation=Quaternion.Euler(8,68,7);
             seatPlate=BrassPlate("XIV",new Vector3(.66f,1.006f,-3.71f),177,.40f);

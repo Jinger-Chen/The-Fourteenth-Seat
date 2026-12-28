@@ -90,8 +90,11 @@ public sealed partial class GalleryReader {
                     if(!mesh||mesh.GetComponent<MeshRenderer>().sharedMaterial!=BookCloth())throw new Exception("gear paper");
                     continue;
                 }
-                var copy=pair.Value.transform.Find("面板/抄件");
-                if(!copy||copy.GetComponent<MeshRenderer>().sharedMaterial!=BookCloth())throw new Exception("document "+pair.Key);
+                var copy=pair.Value.transform;
+                if(posts.Contains(copy)||copy.childCount!=0||copy.GetComponent<Collider>()||
+                   copy.GetComponent<MeshRenderer>().sharedMaterial!=BookCloth()||
+                   copy.GetComponent<MeshFilter>().sharedMesh.name!="Clothbound volume"||
+                   copy.position!=At(pair.Key).pos)throw new Exception("seat book "+pair.Key);
                 Record("PASS document "+pair.Key);
             }
             if(!walker.TryPlace(new Vector3(15.15f,1.62f,30.7f),Quaternion.identity))throw new Exception("gate position");

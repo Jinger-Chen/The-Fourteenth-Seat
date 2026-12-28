@@ -6,10 +6,13 @@ public sealed partial class GalleryReader
 {
     // The first two use the same head. Only the arm rest pose differs between rooms.
     enum YahooForm { Yahoo07Idle, Yahoo07Action, Yahoo09Action, Yahoo15Idle }
+    const float YahooScale=.82f;
     bool[] poseHead;
 
     void DressYahoo(Transform actor,YahooForm form)
     {
+        // The mesh, hand-held paper, shadow and grip transform share the foot origin.
+        actor.localScale*=YahooScale;
         bool animated=form==YahooForm.Yahoo07Action||form==YahooForm.Yahoo09Action;
         var filter=actor.GetComponent<MeshFilter>();
         try {

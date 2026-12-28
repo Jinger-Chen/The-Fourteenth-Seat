@@ -1,0 +1,53 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+Starting
+Entered 穹顶书库 transition False
+PASS Host Center: (0.96, 0.96, 5.43), Extents: (0.67, 0.96, 1.02)
+穹顶书库 (0.00, 0.80, 2.85) host
+image library
+Entered 照片拱廊 transition False
+PASS Host Center: (-0.88, 0.96, 9.50), Extents: (1.02, 0.96, 0.69)
+PASS Clerk Center: (-1.22, 1.08, 24.76), Extents: (0.76, 1.08, 1.24)
+PASS Traveller Center: (-6.92, 1.08, 21.16), Extents: (1.16, 1.08, 0.51)
+PASS Supervisor Center: (16.96, 0.96, 33.32), Extents: (0.97, 0.96, 1.10)
+照片拱廊 (0.85, 0.80, 7.26) host
+image host
+照片拱廊 (1.12, 0.80, 7.83) host
+image tweed
+照片拱廊 (-0.66, 0.80, 7.65) host
+PASS host X
+PASS Y-09 scale (0.82, 0.82, 0.82)
+PASS Y-07 · 西廊工位 scale (0.82, 0.82, 0.82)
+PASS Y-15 · 通道前 scale (0.82, 0.82, 0.82)
+照片拱廊 (0.26, 0.80, 23.15) E03
+image weight
+照片拱廊 (-0.23, 0.80, 23.78)
+image old-stand
+照片拱廊 (-6.83, 0.80, 21.04) E04
+image alcove
+照片拱廊 (-7.82, 0.80, 20.61) E04
+image gear
+image evidence
+PASS grounded white gear, no stand or post, Y dispatch to evidence log
+照片拱廊 (-0.13, 0.80, 21.62) clerk
+image office
+照片拱廊 (-1.10, 0.80, 22.32) clerk
+image clerk
+照片拱廊 (-1.03, 0.80, 19.64)
+照片拱廊 (-1.18, 0.80, 19.68)
+image traveller
+照片拱廊 (15.30, 0.80, 35.45) gate
+image supervisor
+照片拱廊 (14.97, 0.80, 34.28) passSign
+照片拱廊 (15.15, 0.80, 30.70) passSign
+image sign
+照片拱廊 (16.20, 0.80, 30.00) gate
+image gate
+PASS gate X and passSign Y from both sides
+照片拱廊 (15.27, 0.80, 35.27) gate
+image supervisor2
+PASS second case clears gear
+Entered 议事厅 transition False
+议事厅 (1.17, 0.80, -5.27) desk
+image council
+PASS council 13, DONE

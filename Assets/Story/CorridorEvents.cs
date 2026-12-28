@@ -62,17 +62,6 @@ public sealed partial class GalleryReader
         if(size>maxWidth)t.characterSize*=maxWidth/size;
         tags.Add(t);return t;
     }
-    void Roster(Transform plate){
-        int i=0;
-        foreach(string row in story.Docs["E09"].body.Split('\n')){
-            if(!row.StartsWith("Y-",StringComparison.Ordinal))continue;
-            string id=row.Split('：')[0];
-            float h=.121f-i++*.08f;
-            Part(plate,id,new Vector3(-.124f,h,.032f),new Vector3(.214f,.067f,.004f),"48372F");
-            PrintOn(plate,id,new Vector3(-.124f,h,.036f),.18f,.049f);
-            Part(plate,"登记",new Vector3(.102f,h,.033f),new Vector3(.15f,.006f,.003f),"513624");
-        }
-    }
     void CounterLabel(string key,string caption){
         var p=At(key);
         var t=Group(caption,new Vector3(p.x,0,p.z),180);
@@ -178,10 +167,10 @@ public sealed partial class GalleryReader
         worker.position=Vector3.Lerp(worker.position,workerBase+new Vector3(aside?-.17f:0,0,aside?.075f:0),dt*7);
         worker.rotation=Quaternion.Slerp(worker.rotation,Quaternion.Euler(0,yaw,0),dt*6);
         drawing.gameObject.SetActive(gesture=="board"&&(look||cue==CorridorRules.Motion.FaceBoard));
-        // Shift weight through the hips instead of skating both feet.
-        lean=Mathf.Lerp(lean,-swing*.102f,dt*6);
+        // Keep the same world-space sweep with the shorter torso and planted feet.
+        lean=Mathf.Lerp(lean,-swing*.102f/YahooScale,dt*6);
         Pose(cue==CorridorRules.Motion.ReadPaper||cue==CorridorRules.Motion.Inspect?28:cleaning?14:0,
-             cue==CorridorRules.Motion.Point?26:aside?51:39+7*swing,pointAt?6:0);
+             cue==CorridorRules.Motion.Point?19:aside?51:39+7*swing,pointAt?6:0);
         MoveCleaner(pointAt||look||cue==CorridorRules.Motion.Stop,aside,swing,dt);
         if(drawing.gameObject.activeSelf){
             drawing.rotation=worker.rotation*Quaternion.Euler(9,4,-22);

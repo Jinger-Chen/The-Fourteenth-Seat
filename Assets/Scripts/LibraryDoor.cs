@@ -135,7 +135,7 @@ public sealed class LibraryDoor : MonoBehaviour
         var start=eye.position;
         Quaternion look=eye.rotation;
         Quaternion matching=transform.rotation*Quaternion.Euler(0,180,0);
-        Vector3 end=transform.position+.118f*transform.forward+Vector3.up*.94f;
+        Vector3 end=transform.position+.118f*transform.forward+Vector3.up*passenger.GetComponent<LibraryWalker>().ViewEyeHeight;
         lift.view.targetTexture=image;
         lift.view.aspect=passenger.aspect;
         lift.view.depth=passenger.depth-1;

@@ -167,7 +167,7 @@ public sealed partial class GalleryReader
         if(k=="end")return "在行程中重看结局，可以返回最后的选择。";
         if(Room==Chamber){
             if(k=="invite"||k=="notice"||k=="stay"||k=="leave"||k=="welcome"||k=="dock")return "背对圆桌，乘电梯回画廊。";
-            if(k=="invest1"&&!(story.Has("E02")&&story.Has("E03"))||k=="weight"&&!story.Has("E03"))return "乘电梯回画廊。出门沿走廊向前，留意两侧的木架。";
+            if(k=="invest1"&&!(story.Has("E02")&&story.Has("E03"))||k=="weight"&&!story.Has("E03"))return "乘电梯回画廊。沿主廊走，留意两把斑马纹扶手椅上的白书。";
             if(k=="invest2"&&!story.Has("E07"))return "可以先看向 Y-07，再乘电梯回画廊。公示架在珠帘附近。";
             return "走向圆桌，面向桌面按 "+StopKey(At("desk"))+"。"+
                 (k=="invest2"?"往后退一步，可以在记录席和 Y-07 之间切换视线。":"");
@@ -177,9 +177,11 @@ public sealed partial class GalleryReader
             if(story.Has("E10"))return "回执已收录 · "+story.ExhibitStatus("E10")+"。";
             if(story.WestLead=="E10")return "回执放在写字柜前的踏垫上方。";
             if(story.WestLead=="clerk")return "可以向写字柜一侧的登记员核实调配情况。";
-            if(story.WestLead=="E09")return "登记板在西廊内侧，靠近白色纸张按 Y。";
+            if(story.WestLead=="E09")return "看写字柜旁的斑马纹扶手椅，对着白书按 Y。";
             return "主廊两把斑马纹椅对面是西廊。那里有人在清洁。";
         }
+        if((k=="invest1"&&!story.HasPortPair)||(k=="weight"&&!story.Has("E03")))
+            return "主廊两把斑马纹扶手椅上各有一本白书。靠近后按 Y。";
         if(k=="stay")return "从电梯往珠帘走，在两把斑马纹椅前右转。";
         if(k=="invite")return "从电梯往珠帘方向走，留意戴侦探帽、系蓝领带的主人马。";
         if(k=="notice"||k=="leave"||k=="welcome"||k=="dock")return "沿主廊走到珠帘，穿过去就是穹顶大厅。";

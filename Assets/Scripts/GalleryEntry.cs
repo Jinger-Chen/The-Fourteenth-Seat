@@ -20,7 +20,10 @@ public sealed class GalleryEntry : MonoBehaviour
     private bool noticeOpen;
 
     internal bool NoticeOpen => noticeOpen;
-    internal float CameraHeight => cameraHeight;
+    // Story scenes and the lift share a single standing height, including
+    // players built with the original serialized walk-through settings.
+    internal const float StoryEyeHeight = .80f;
+    internal float CameraHeight => GalleryReader.Campaign ? StoryEyeHeight : cameraHeight;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     internal static void ResetOpening()

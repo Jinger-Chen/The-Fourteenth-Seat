@@ -156,7 +156,7 @@ public sealed partial class GalleryReader
             case "desk":
                 if(story.Council=="hearing2"||story.Stage=="invest2"){
                     walker.TryPlace(new Vector3(1.11f,1.62f,-5.68f),Quaternion.identity);
-                    walker.FacePoint(new Vector3(.16f,1.20f,-4.78f));
+                    walker.FacePoint(new Vector3(.16f,1.20f*YahooScale,-4.78f));
                 }else if(story.Council!="table"){
                     walker.TryPlace(new Vector3(0,1.62f,-4.94f),Quaternion.identity);
                     walker.FacePoint(new Vector3(0,1.34f,5.12f));
@@ -165,8 +165,8 @@ public sealed partial class GalleryReader
             case "y07":
                 if(Vector3.Distance(transform.position,p.pos)<1.27f||transform.position.z< -6.77f)
                     walker.TryPlace(new Vector3(1.11f,1.62f,-5.68f),Quaternion.identity);
-                walker.FacePoint(new Vector3(0,1.17f,-4.94f));Talk(story.Has("E06")?"wait":"paper");break;
-            case "y09":walker.FacePoint(new Vector3(-2.18f,1.18f,22.14f));Talk(story.Stage=="stay"?"lastShift":"cleaner");break;
+                walker.FacePoint(new Vector3(0,1.17f*YahooScale,-4.94f));Talk(story.Has("E06")?"wait":"paper");break;
+            case "y09":walker.FacePoint(new Vector3(-2.18f,1.18f*YahooScale,22.14f));Talk(story.Stage=="stay"?"lastShift":"cleaner");break;
             case "clerk":Talk(story.IsLabor?"clerk":"clerkEarly");break;
             case "station":Talk(story.StationNode);break;
             case "gate":Talk(story.GateNode);break;

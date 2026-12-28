@@ -2,6 +2,8 @@
 This is a grid/geometry test, not a replacement for a playthrough."""
 import math, re, json, struct, pathlib, array, collections
 P=pathlib.Path
+eye=.80
+yahoo=.82
 places=json.loads(P('Assets/StreamingAssets/Story/places.json').read_text())
 # Independent entrance text stays available in the library and chamber.
 assert any(t["key"]=="dome" for t in places["hall"])
@@ -35,7 +37,7 @@ def verify(room,config,start,extra):
     targets=places[room];assert len(set(t['key'] for t in targets))==len(targets)
     block=list(boxes()) if room=='arcade' else list(chairs()) if room=='chamber' else []
     discs={'arcade':[(-1.1,23.56,.32),(-1.22,24.76,.52),(-9.14,22.53,.32),(16.96,33.32,.52)],'hall':[(.96,5.43,.52)],'chamber':[(0,-4.94,.42)]}[room]
-    discs.extend((p['x'],p['z'],.32) for p in targets if room=='arcade' and p['key'] in ('E02','E03','E09','station'))
+    discs.extend((p['x'],p['z'],.32) for p in targets if room=='arcade' and p['key']=='station')
     def free(x,z):
         if room=='arcade' and abs(x-16.2)<2.6 and abs(z-32.12)<.125:return False
         if any((x-a)**2+(z-b)**2<r*r for a,b,r in discs):return False
@@ -68,31 +70,33 @@ def verify(room,config,start,extra):
         print('loft',len(upper),'reachable upper cells')
     for t in targets:
         x,y,z,r=t['x'],t['y'],t['z'],t['reach'];k=t['key']
+        if k in ('y07','y09'):y*=yahoo
         found=False
         loft=room=="hall" and y>4.75
         for a,b in (upper if loft else points):
             d2=(x-a)**2+(z-b)**2
-            if not .21<d2<r*r-(y-(5.852 if loft else .94))**2:continue
+            if not .21<d2<r*r-(y-(4.912+eye if loft else eye))**2:continue
             if k=='E10' and not(abs(a+3.435)<.72 and -.51<b-22.138<.22):continue
             if k=='backOffice' and a> -3.65:continue
             if room=='chamber' and k=='door' and (math.hypot(a,b+10.92)<2.46):continue
             if k=='desk' and b> -7.3:continue
             if k=='y07' and a<.8:continue
-            if k=='E09' and b<20.5:continue
+            if k in ('E02','E03') and a>.56:continue
+            if k=='E09' and b>22.1:continue
             if k=='clerk' and b>23.25:continue
             if k=='notice' and b<2.55:continue
             found=True;break
         assert found,k
     if room=='arcade':
-        for x,z in ((1.68,11.75),(-1.69,18.17),(-1.58,35.62)):
+        for x,z in ((-1.38,31.45),(1.24,24.71),(-5.05,20.15),(1.68,11.75),(-1.69,18.17),(-1.58,35.62)):
             assert free(x,z),("remaining prop collision",x,z)
             # Inspect from the central walk. Keep all pre-existing wall limits.
             assert min(math.hypot(x*.53-a,z-b) for a,b in points)<.2,("approach",x,z)
-        print("PASS original 3 positions have no post and nearby aisle is reachable")
+        print("PASS original 6 positions have no post and nearby aisle is reachable")
     for x,z in extra:
         d=min(math.hypot(x-a,z-b) for a,b in points)
         assert d<max(.16,s*1.4),(room,x,z,d)
     print('PASS',len(targets),'points plus',len(extra),'door/seat/book approaches')
 verify('hall','Assets/Source/Walk',(0,2.85),[(0,6.2),(0,-6.76),(-1.81,4.62)])
-verify('arcade','Assets/Source/GalleryWalk',(0,1.12),[(0,37.45),(-3.44,22.14),(-7.82,20.61),(-6.83,21.04),(0,21.6),(0,9.5),(.82,15.04),(.8,33.63),(16.2,30.0),(16.2,34.3),(32.4,21.6)])
+verify('arcade','Assets/Source/GalleryWalk',(0,1.12),[(0,19.98),(0,23.38),(-6.01,21.38),(0,37.45),(-3.44,22.14),(-7.82,20.61),(-6.83,21.04),(0,21.6),(0,9.5),(.82,15.04),(.8,33.63),(16.2,30.0),(16.2,34.3),(32.4,21.6)])
 verify('chamber','Assets/Council/Source/CouncilWalk',(0,-9.98),[(1.11,-5.68),(0,-7.4),(0,-5.43)])

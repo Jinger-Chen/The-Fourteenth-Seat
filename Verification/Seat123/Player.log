@@ -1,0 +1,112 @@
+Unity 6000.6.6f1
+runtime Metal 3024x1898
+0 穹顶书库 welcome
+image 00-arrive
+PASS return from book and document
+focus host -> host at (0.00, 0.80, 2.85)
+image 01-welcome
+focus host -> host at (0.00, 0.80, 2.85)
+focus host -> host at (0.00, 0.80, 2.85)
+PASS WalkTowards hall to curtain (0.00, 0.80, 2.85) -> (0.00, 0.80, 6.20)
+start curtain -> 照片拱廊
+1 照片拱廊 hearing1
+PASS WalkTowards curtain to E02 (0.00, 0.80, 1.12) -> (0.00, 0.80, 19.98)
+image 02-repair
+focus E02 -> E02 at (0.00, 0.80, 19.98)
+PASS WalkTowards E02 to E03 (0.00, 0.80, 19.98) -> (0.00, 0.80, 23.38)
+image 02-weight
+focus E03 -> E03 at (0.00, 0.80, 23.38)
+image 02-log
+PASS WalkTowards E03 to lift (0.00, 0.80, 23.38) -> (0.00, 0.80, 37.45)
+start elevator -> 议事厅
+2 议事厅 hearing1
+PASS WalkTowards lift to desk (0.00, 0.80, -9.98) -> (0.00, 0.80, -7.31)
+focus desk -> desk at (0.00, 0.80, -7.31)
+image 02-early
+image 02-choices
+PASS WalkTowards desk to lift (0.00, 0.80, -4.94) -> (0.00, 0.80, -9.98)
+start elevator -> 照片拱廊
+3 照片拱廊 invite
+PASS WalkTowards lift to host (0.00, 0.80, 37.45) -> (0.00, 0.80, 8.13)
+focus host -> host at (0.00, 0.80, 8.13)
+focus passSign -> passSign at (15.15, 0.80, 33.69)
+focus gate -> gate at (16.20, 0.80, 34.30)
+image 03-gate
+image 03-translation
+direct load 议事厅
+4 议事厅 hearing2
+focus desk -> desk at (0.00, 0.80, -7.31)
+image 03-seat
+focus y07 -> y07 at (1.11, 0.80, -5.68)
+image 03-paper
+image 03-sketch
+direct load 照片拱廊
+5 照片拱廊 invest2
+focus notice -> notice at (0.00, 0.80, 3.51)
+image 04-guide
+PASS WalkTowards notice to Y09 (0.00, 0.80, 3.51) -> (-0.49, 0.80, 20.83)
+focus y09 -> y09 at (-0.49, 0.80, 20.83)
+image 04-read
+image 04-point
+image 04-board
+PASS WalkTowards Y09 to roster (-0.49, 0.80, 20.83) -> (-6.01, 0.80, 21.38)
+image 04-register
+focus E09 -> E09 at (-6.01, 0.80, 21.38)
+image 04-roster
+PASS WalkTowards roster to window (-6.01, 0.80, 21.38) -> (-0.10, 0.80, 22.01)
+focus clerk -> clerk at (-0.10, 0.80, 22.01)
+PASS WalkTowards window to receipt (-0.10, 0.80, 22.01) -> (-3.44, 0.80, 22.14)
+focus E10 -> E10 at (-3.44, 0.80, 22.14)
+image 05-slip
+direct load 议事厅
+6 议事厅 invest2
+focus desk -> desk at (0.00, 0.80, -7.31)
+image 06-opinion
+image 06-sign
+PASS no default, back, early release, pointer exit, deliberate hold
+image 06-outcome
+PASS disk checkpoint reload, signed receipt, clerk, drawing
+direct load 穹顶书库
+7 穹顶书库 notice
+focus host -> host at (0.00, 0.80, 2.85)
+direct load 议事厅
+8 议事厅 hearing3
+image 07-XIV
+focus desk -> desk at (0.00, 0.80, -7.31)
+image 07-signed
+direct load 照片拱廊
+9 照片拱廊 challenge
+focus passSign -> passSign at (15.15, 0.80, 30.86)
+focus gate -> gate at (16.20, 0.80, 34.30)
+image 08-hold
+focus station -> station at (-9.85, 0.80, 21.50)
+image 08-station
+image 08-notebook
+direct load 议事厅
+10 议事厅 challenge
+focus desk -> desk at (0.00, 0.80, -7.31)
+focus desk -> desk at (0.00, 0.80, -7.31)
+image 09-end
+PASS REQUEST_EQUAL_REVIEW
+PASS direct replay 议事厅 final
+direct load 照片拱廊
+11 照片拱廊 stay
+focus y09 -> y09 at (-0.49, 0.80, 20.83)
+image 10-lastShift
+PASS STAY_AS_EXCEPTION
+12 议事厅 challenge
+PASS direct replay 议事厅 final
+direct load 照片拱廊
+13 照片拱廊 leave
+start curtain -> 穹顶书库
+14 穹顶书库 leave
+PASS WalkTowards curtain to door (0.00, 0.80, 6.20) -> (0.00, 0.80, -4.96)
+image 11-approach
+PASS WalkTowards door to exit (0.00, 0.80, -4.96) -> (0.00, 0.80, -6.76)
+image 11-south
+focus exit -> exit at (0.00, 0.80, -6.76)
+PASS LEAVE_COUNTRY
+15 议事厅 challenge
+PASS direct replay 议事厅 final
+image 12-replay
+PASS replayed three endings from one hearing

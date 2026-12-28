@@ -58,7 +58,7 @@ public sealed partial class GalleryReader {
     void Ride(string destination){
         LibraryDoor door=Array.Find(FindObjectsByType<LibraryDoor>(),d=>d.TargetScene==destination);
         if(!door||!walker.TryPlace(door.Approach,Quaternion.identity))throw new Exception("no door");
-        walker.FacePoint(door.transform.position+Vector3.up*.94f);
+        walker.FacePoint(door.transform.position+Vector3.up*walker.ViewEyeHeight);
         Record("start "+(door.IsPanelDoor?"elevator":"curtain")+" -> "+destination);
         if(walker.DoorInReach!=door||!(door.IsPanelDoor?door.TryDirect(walker):door.TryEnter(walker)))throw new Exception("door out of range");
         step++;
@@ -88,6 +88,7 @@ public sealed partial class GalleryReader {
     IEnumerator ProbeRun(){
         while(LibraryDoor.IsTransitioning)yield return null;
         Record(step+" "+Room+" "+story.Stage);yield return null;yield return null;
+        if(Mathf.Abs(transform.position.y-walker.FloorHeight-.80f)>.001f)throw new Exception("eye height "+transform.position);
         switch(step){
             case 0:
                 yield return Shot("00-arrive");
@@ -101,8 +102,14 @@ public sealed partial class GalleryReader {
                 yield return Shot("01-welcome");BackPanel();CheckAt("host",0,2.85f);
                 if(story.Id!="welcome")throw new Exception("lost greeting");Follow("topics",""); CheckAt("host",0,2.85f);Follow("report","");Traverse("hall to curtain",0,6.2f);Ride(Arcade);break;
             case 1:
-                Traverse("curtain to E03",0,24.1f);CheckAt("E03",0,24.1f);NextProbe("");Traverse("E03 to E02",0,31.3f);CheckAt("E02",0,31.3f);
-                yield return Shot("02-log");NextProbe("");Traverse("E02 to lift",0,37.45f);Ride(Chamber);break;
+                Traverse("curtain to E02",0,19.98f);
+                walker.FacePoint(At("E02").pos);yield return Shot("02-repair");
+                CheckAt("E02",0,19.98f);NextProbe("");
+                Traverse("E02 to E03",0,23.38f);
+                walker.FacePoint(At("E03").pos);yield return Shot("02-weight");
+                CheckAt("E03",0,23.38f);
+                if(!story.HasPortPair)throw new Exception("port books");
+                yield return Shot("02-log");NextProbe("");Traverse("E03 to lift",0,37.45f);Ride(Chamber);break;
             case 2:
                 Traverse("lift to desk",0,-7.31f);CheckAt("desk",0,-7.31f);Follow("accept","check");yield return Shot("02-early");
                 if(story.Options[0].to!="fault")throw new Exception("early evidence");
@@ -127,9 +134,13 @@ public sealed partial class GalleryReader {
             case 5:
                 CheckAt("notice",0,3.51f);NextProbe("");yield return Shot("04-guide");Traverse("notice to Y09",0,20.83f,-.49f,20.83f);CheckAt("y09",-.49f,20.83f);NextProbe("show");if(!KeepView)throw new Exception("gesture backdrop");
                 yield return new WaitForSecondsRealtime(1.04f);yield return Shot("04-read");if(lens.enabled)throw new Exception("gesture blur enabled");
-                yield return new WaitForSecondsRealtime(1.43f);yield return Shot("04-point");NextProbe("");
+                yield return new WaitForSecondsRealtime(1.43f);while(LockedBeat)yield return null;
+                yield return Shot("04-point");NextProbe("");
+                if(StoryOpen||story.S.hint!="board")throw new Exception("register gesture");
                 yield return Shot("04-board");
-                Traverse("Y09 to roster",-.49f,21.38f,-4.75f,21.38f);CheckAt("E09",-4.75f,21.4f);yield return Shot("04-roster");NextProbe("");Traverse("roster to window",-.1f,21.4f,-.1f,22.01f);CheckAt("clerk",-.1f,22.01f);Follow("transfer","gesture","reason","order","original","");
+                Traverse("Y09 to roster",-.49f,21.38f,-6.01f,21.38f);
+                walker.FacePoint(At("E09").pos);yield return Shot("04-register");
+                CheckAt("E09",-6.01f,21.38f);yield return Shot("04-roster");NextProbe("");Traverse("roster to window",-.1f,21.4f,-.1f,22.01f);CheckAt("clerk",-.1f,22.01f);Follow("transfer","gesture","reason","order","original","");
                 Traverse("window to receipt",-.1f,21.42f,-3.44f,21.42f,-3.44f,22.14f);CheckAt("E10",-3.44f,22.14f);yield return Shot("05-slip");if(!lens.enabled)throw new Exception("receipt missing blur");NextProbe("");Jump(Chamber);break;
             case 6:
                 CheckAt("desk",0,-7.31f);Follow("file","rebuke","objection","clarify","file","opinion");
@@ -164,7 +175,7 @@ public sealed partial class GalleryReader {
                 yield return Shot("08-hold");FinishPanel();
                 CheckAt("station",-9.85f,21.5f);FinishPanel();yield return Shot("08-station");OpenJournal();SetSection(5);yield return Shot("08-notebook");FinishPanel();Jump(Chamber);break;
             case 10:
-                CheckAt("desk",0,-7.31f);Follow("contrast","ability","proof","silence");yield return new WaitForSecondsRealtime(1.35f);
+                CheckAt("desk",0,-7.31f);Follow("contrast","ability","proof","silence");yield return new WaitForSecondsRealtime(1.35f);while(LockedBeat)yield return null;
                 Follow("doubt","continue","final","proposal","defer","");CheckAt("desk",0,-7.31f);Follow("ending1","question");
                 yield return Shot("09-end");Record("PASS "+story.S.endingType);
                 NextProbe("final");AssertReplay();Follow("stay","permit","");Jump(Arcade);break;

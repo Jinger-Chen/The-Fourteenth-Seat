@@ -105,8 +105,8 @@ public sealed class VisitorStory
         get {
             if(Stage=="invest1"){
                 if(HasPortPair)return "两份记录已齐，可以在议事厅当场出示。";
-                if(Has("E02"))return "查阅马蹄桌南侧的货物重量清单。";
-                if(Has("E03"))return "查阅主廊北段西侧的设备维修登记册。";
+                if(Has("E02"))return "查阅靠马蹄桌那把椅子上的货物重量清单。";
+                if(Has("E03"))return "查阅靠珠帘那把椅子上的设备维修登记册。";
             }
             if(Stage=="invest2"||Stage=="challenge"){
                 if(Stage=="invest2"&&!Has("E07"))
@@ -115,7 +115,7 @@ public sealed class VisitorStory
                 switch(WestLead){
                     case "E10":return next+"，也可站上写字柜前的踏垫，抬头看回执。";
                     case "clerk":return next+"，也可向登记员追问调配记录。";
-                    case "E09":return next+"，也可去看 Y-09 指过的登记板。";
+                    case "E09":return next+"，也可去看 Y-09 指过的登记册。";
                     case "y09":return next+"，也可把画给西廊的清洁工 Y-09 看。";
                 }
                 if(Has("E10"))return Stage=="invest2"?"回执已收录。回到记录席，决定是否把它附入案卷。":

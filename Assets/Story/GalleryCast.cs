@@ -98,6 +98,9 @@ public sealed partial class GalleryReader
             stand.name=label;
             foreach(Transform child in stand)child.gameObject.SetActive(false);
         }
+        // Scale at the hooves, including the contact shadows. The supervisor
+        // uses the same mesh but keeps the original chestnut proportions.
+        if(role==Role.Clerk||role==Role.Traveller)stand.localScale*=1.125f;
         var form=role==Role.Host ? (tweedForm??=ReadHorse("HostTweed")) : (silverForm??=ReadHorse("Silver"));
         var model=new GameObject(role.ToString());
         model.transform.SetParent(stand,false);

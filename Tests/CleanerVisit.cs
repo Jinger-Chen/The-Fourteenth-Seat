@@ -103,7 +103,7 @@ public sealed partial class GalleryReader {
             if(Mathf.Abs(nozzle.position.y-JointHeight)>.0001f||Vector3.Distance(wand.position,nozzle.position)>.0001f||hose.mesh.bounds.min.y<-.001f)throw new Exception("off floor");
             if(n==0||n==55)yield return Shot("wide"+n);
         }
-        Record("Stroke "+low+" - "+high+" max hand error "+err);
+        Record("Stroke "+low+" - "+high+" max hand error "+err+" motor "+motor.volume);
         if(err>.001f||high-low<.18f||motor.volume<.1f)throw new Exception("sweep");
         View(-.49f,20.83f,wide);yield return Shot("side");
         View(-2.88f,20.10f,new Vector3(-2.69f,.62f,21.87f));yield return Shot("front");
@@ -123,7 +123,7 @@ public sealed partial class GalleryReader {
         yield return Shot("draw");
         yield return new WaitForSecondsRealtime(1.35f);
         if(dock<.999f||drawing.gameObject.activeSelf||motor.volume>.001f)throw new Exception("point");
-        yield return Shot("point");Pick("");
+        while(LockedBeat)yield return null;yield return Shot("point");Pick("");
         if(!story.S.showedDrawing||story.S.hint!="board")throw new Exception("story");
         Record("PASS Y-09 receives drawing and points to register");
         void Walk(float x,float z){
@@ -131,12 +131,12 @@ public sealed partial class GalleryReader {
             throw new Exception("obstruction at "+transform.position+" toward "+x+" "+z);
         }
         if(!StoryBlocks(new Vector2(-2.85f,21.41f),new Vector2(-2.85f,21.57f),0))throw new Exception("sled");
-        Walk(-.49f,21.36f);Walk(-4.75f,21.36f);
+        Walk(-.49f,21.36f);Walk(-6.01f,21.36f);
         Record("PASS solid canister and walk past cleaner");
         walker.FacePoint(At("E09").pos);UpdateFocus();
         if(point?.key!="E09")throw new Exception("roster");
         UseStop(point);Pick("");
-        Walk(-4.75f,22.14f);Walk(-3.44f,22.14f);
+        Walk(-4.75f,21.36f);Walk(-4.75f,22.14f);Walk(-3.44f,22.14f);
         walker.FacePoint(At("E10").pos);UpdateFocus();
         if(point?.key!="E10")throw new Exception("receipt");
         yield return new WaitForSecondsRealtime(1.95f);
