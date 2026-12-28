@@ -202,7 +202,9 @@ public sealed partial class GalleryReader:MonoBehaviour {
  void OnDisable(){LeavePress();RestoreLens();if(Open)Close(false);}
  void LateUpdate(){
   if(campaign&&!starting&&story!=null)StepScene();
-  UpdateFocus();FrameScreen();lens.enabled=(Open&&!KeepView&&!atPress) || (entry && entry.NoticeOpen);
+  UpdateFocus();FrameScreen();
+  lens.SplitView=atPress;
+  lens.enabled=(Open&&!KeepView) || (entry && entry.NoticeOpen);
   foreach(var s in shelf)if(s)s.Present(s==focus);
   if(mode==Mode.Page)portrait?.Step();
  }

@@ -121,6 +121,7 @@ public sealed partial class GalleryReader {
         Into("opinion");
         Require(atPress&&cursorIndex==-1,"no preselected verdict");
         yield return Shot("Press");
+        Require(lens.enabled&&lens.SplitView,"clear controls beside frosted choices");
         for(int i=0;i<3;i++){
             var pointer=PressPoint(voteRest[i]+Vector3.up*.037f);
             Require(CapContains(i,pointer)&&!CapContains((i+1)%3,pointer),"separate hit area "+i+" "+pointer);
@@ -138,6 +139,8 @@ public sealed partial class GalleryReader {
         }
         BackPanel();
         Require(!atPress&&transform.position==original&&Quaternion.Angle(transform.rotation,rot)<.1f&&eye.fieldOfView==fov,"walk camera restored at file");
+        yield return Shot("File");
+        Require(lens.enabled&&!lens.SplitView,"return to full document lens");
         Into("rebuke");Into("objection");Into("clarify");Into("file");
         foreach(string k in new[]{"E09","E08","E06"})story.S.hearingExhibits.Add(k);
         Into("opinion");
@@ -147,6 +150,7 @@ public sealed partial class GalleryReader {
         yield return Shot("Defence");
         Into("sign");
         yield return Shot("Sign");
+        Require(lens.enabled&&lens.SplitView,"signature uses the same split view");
         walker.enabled=false;
         var centre=PressPoint(sealRest+Vector3.up*.059f);
         yield return ModelClick(centre);

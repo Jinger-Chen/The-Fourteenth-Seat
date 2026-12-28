@@ -16,6 +16,7 @@ public sealed partial class GalleryReader
     float pressFov,pressNear,needleAngle=-78;
     bool atPress;
     int hotVote=-1;
+    bool pressPointer;
 
     void BuildPress(){
         pressRoot=Group("第十四席 · 审议压印机",new Vector3(0,.902f,-3.72f));
@@ -47,7 +48,7 @@ public sealed partial class GalleryReader
     // The player and camera share a transform. Only borrow it while modal,
     // then restore the exact pose before walking, gesturing or opening a file.
     void FramePress(){
-        hotVote=-1;
+        hotVote=-1;pressPointer=false;
         if(!PressPage()){LeavePress();return;}
         if(!atPress){
             walkPosition=transform.position;walkRotation=transform.rotation;
@@ -116,30 +117,30 @@ public sealed partial class GalleryReader
     }
     bool sealFromModel;
     bool StillPressing(Vector2 p)=>atPress&&sealFromModel?CapContains(-1,p):signArea.Contains(p);
-    static readonly Color pressInk=new Color(.018f,.028f,.060f,1f);
-    static readonly Color pressGold=new Color(1,.83f,.54f);
-    static readonly Color pressPaper=new Color(1,.96f,.84f);
     static readonly string[] roman={"I","II","III"};
-    static void PressFill(R rect,Color c){
-        if(Event.current.type!=EventType.Repaint)return;
-        GUI.color=c;GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=Color.white;
-    }
     void PaintPress(){
         bool choosing=story.Id=="opinion", signing=story.Id=="sign", sealedCase=story.S.verdict>=0;
         float top=-Screen.height*.5f/DesignScale,right=Screen.width*.5f/DesignScale;
-        // A narrow docket keeps the actual table, all four keys and the dial in view.
-        const float edge=143,x=188,w=454;
-        PressFill(new R(edge,top,right-edge,-2*top),pressInk);
-        PressFill(new R(edge+7,top,1.5f,-2*top),new Color(.78f,.62f,.35f,.8f));
-        PressFill(new R(x,-321,w,1),pressGold);
-        GUI.color=pressGold;
-        Write("XIV     /     Y-07-D",x,-354,w,23,true);
-        Write(sealedCase?"已封卷":signing?"待签署":"离岗事件",x,-354,w,21,false,A.MiddleRight);
-        GUI.color=pressPaper;
-        Write(choosing?"记录审议意见":signing?"核对并签署":sealedCase?"委员会决定":"核对意见",x,-265,w,37,true);
-        GUI.color=Color.white;
-        Copy(story.Body,new R(x,-215,w,signing?316:174),signing?21:25);
+        const float edge=143,x=191,w=464;
+        lens.DrawGlass(new R(edge,top,right-edge,-2*top),.5f+edge/(2*right));
+
+        // Use the same title, text block, selection mark and footer as other documents.
+        string title=choosing?"记录审议意见":signing?story.Who:sealedCase?"委员会决定":story.Data.opinions[LatchedVote];
+        int size=signing?22:25;
+        // Stack the attachment titles under the first item in the narrow column.
+        // Keep the original comma-separated list in the saved case record.
+        string text=signing?story.Body.Replace("、","\n　　　　　"):story.Body;
+        float body=Mathf.Min(Measure(text,w,size),signing?334:190);
+        const float step=58;
+        int count=story.Options.Count;
+        float start=-(66+body+36+step*count)*.5f-14;
+        Write(title,x,start+16,w,35,true);
+        Copy(text,new R(x,start+66,w,body),size);
+        float first=start+66+body+36;
         hotVote=-1;
+        if((lastPointer-(Vector2)Input.mousePosition).sqrMagnitude>1){
+            pressPointer=true;lastPointer=Input.mousePosition;
+        }
         if(choosing){
             for(int i=0;i<3;i++){
                 if(!CapContains(i,mouse))continue;
@@ -151,37 +152,27 @@ public sealed partial class GalleryReader
                 SelectOption(0,KeyCode.Mouse0);sealFromModel=true;return;
             }
         }
-        bool response=!choosing&&!signing;
-        if(response){
-            GUI.color=pressGold;
-            Write("记录意见　"+story.Data.opinions[LatchedVote],x,32,w,23,true);
-            GUI.color=Color.white;
-            if(!sealedCase)Copy("核对附件后，再按下红色压印钮。",new R(x,63,w,86),21);
-        }
-        float first=signing?116:choosing?-9:218,step=signing?59:74;
-        for(int i=0;i<story.Options.Count;i++){
+        int hover=new R(x,first,w,count*step).Contains(mouse)?Mathf.FloorToInt((mouse.y-first)/step):-1;
+        if(choosing&&hover>=0&&hover<3)hotVote=hover;
+        if(signing&&CapContains(-1,mouse))hover=0;
+        if(hotVote>=0)hover=hotVote;
+        if(!pressPointer||signKey!=KeyCode.None){hover=-1;hotVote=-1;}
+        for(int i=0;i<count;i++){
             var row=new R(x,first+i*step,w,step);
             bool physical=choosing&&i<3, seal=signing&&i==0;
-            bool hovered=row.Contains(mouse);
-            if(hovered&&physical)hotVote=i;
-            bool active=hovered||cursorIndex==i||physical&&hotVote==i||seal&&CapContains(-1,mouse);
+            bool active=(hover>=0?hover:cursorIndex)==i;
             if(seal)signArea=row;
             if(Click(row)){SelectOption(i,KeyCode.Mouse0);return;}
-            PressFill(new R(x,row.y,w,1),new Color(.77f,.71f,.59f,.34f));
-            if(active)PressFill(new R(x,row.y+2,w,step-3),new Color(.85f,.69f,.41f,.13f));
-            if(seal)PressFill(new R(x,row.yMax-4,w*SealProgress,3),pressGold);
-            GUI.color=active?pressGold:pressPaper;
-            Write(physical?roman[i]:seal?"XIV":choosing?"‹":(i+1).ToString("00"),x,row.center.y,62,21,true,A.MiddleCenter);
-            string label=seal?"长按签署并提交　0.8 秒":story.Options[i].label;
-            if(response&&label=="继续"&&!sealedCase)label="核对附件与签名";
-            Write(label,x+78,row.center.y,w-85,seal?23:24,active);
-            GUI.color=Color.white;
+            if(active)ChoiceMark(x,row.center.y);
+            if(count>1)Write(physical?roman[i]:choosing?"B":(i+1).ToString("00"),x,row.center.y,50,20,active);
+            string label=story.Options[i].label;
+            if(!signing&&!choosing&&!sealedCase&&label=="继续")label="核对附件与签名";
+            float indent=(count>1?66:0)+(active?9:0);
+            Copy(label,new R(x+indent,row.y,w-indent,step),25);
         }
-        string help=choosing?"点击蓝色按键　或按 1 / 2 / 3 选择":
-            signing?(signKey==KeyCode.None?"按住红色压印钮或 A　松开可取消":"正在压印　松开可取消"):
-            sealedCase?"已封卷　可在笔记中查看署名档案":"A　核对附件　　 B　修改意见";
-        GUI.color=pressGold;
-        Write(help,x,388,w,19);
-        GUI.color=Color.white;
+        string help=choosing?"按 1 / 2 / 3 或点击对应的蓝键":
+            signing?(signKey==KeyCode.None?"按住 A 或 XIV 0.8 秒签署　松开取消":"正在签署　松开取消"):
+            sealedCase?"已存入笔记的「署名档案」":"B　修改意见";
+        Write(help,x,FooterY,w,20,false,A.MiddleCenter);
     }
 }

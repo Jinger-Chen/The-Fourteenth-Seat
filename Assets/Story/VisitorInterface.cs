@@ -137,6 +137,7 @@ public sealed partial class GalleryReader
         }
         int len=journal?rows.Count:story.Options.Count;
         if(len<1)return;
+        if(atPress&&(Input.anyKeyDown||Mathf.Abs(Input.mouseScrollDelta.y)>.1f))pressPointer=false;
         if(atPress&&story.Id=="opinion"&&(Key(KeyCode.LeftArrow)||Key(KeyCode.RightArrow))){
             int delta=Key(KeyCode.RightArrow)?1:-1;
             cursorIndex=cursorIndex<0||cursorIndex>=3?(delta>0?0:2):(cursorIndex+delta+3)%3;
@@ -338,6 +339,10 @@ public sealed partial class GalleryReader
         }
         for(int j=0;j<3;j++)Loop(-185+4*j,-99-j*2,23+j*2,29+j*2,j);
     }
+    static void ChoiceMark(float x,float y){
+        if(Event.current.type==EventType.Repaint)
+            GUI.DrawTexture(new R(x-30,y,15,1.5f),Texture2D.whiteTexture);
+    }
     void PaintConversation(){
         bool ending=AtEnd;
         bool viewSlip=story.Id=="@E10"&&receipt;
@@ -392,10 +397,9 @@ public sealed partial class GalleryReader
             var line=ending?b:new R(x+(n>1?66:0),b.y,w-(n>1?66:0),row);
             if(active)line.x+=ending?0:9;
             Copy(label,line,n>5?23:25,ending);
-            if(active&&Event.current.type==EventType.Repaint){
-                float left=ending?-14:x-30;
-                GUI.DrawTexture(new R(left,ending?b.yMax-5:b.center.y,ending?28:15,1.5f),Texture2D.whiteTexture);
-            }
+            if(active&&!ending)ChoiceMark(x,b.center.y);
+            if(active&&ending&&Event.current.type==EventType.Repaint)
+                GUI.DrawTexture(new R(-14,b.yMax-5,28,1.5f),Texture2D.whiteTexture);
         }
         if(evidence&&cursorIndex<n-1){
             var k=story.S.collectedEvidence.Find(key=>story.Docs[key].title==story.Options[cursorIndex].label);
