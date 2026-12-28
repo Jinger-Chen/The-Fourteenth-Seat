@@ -1,0 +1,402 @@
+"""Build the portable GLB props used directly by the player, in metres.
+Run python3 Tools/SeatInstruments.py from the repo root. No dependencies.
+Each moving part is a root node with its origin on the mechanical pivot.
+The viewer faces the +Z side, Y up. The Unity reader reflects Z on import.
+"""
+import json
+from math import sin, cos, pi, sqrt, radians, dist, atan2
+from pathlib import Path
+from struct import pack
+
+STORY = Path('Assets/StreamingAssets/Story')
+PALETTE = {
+    'Onyx': ('171B23', .48), 'Rubber': ('211F20', .06),
+    'Nickel': ('D5D2C6', .90), 'Pewter': ('888986', .83),
+    'Gold': ('D7A45A', .87), 'Light gold': ('FFE5A1', .79), 'Bronze': ('80502C', .82),
+    'Ivory': ('FFF5D8', .14), 'Ink': ('151A2C', .16), 'Garnet': ('AE2630', .43),
+    'Crimson': ('E3483F', .28), 'Merlot': ('621A28', .46), 'Pearl': ('F9EACE', .58),
+    'Midnight': ('293951', .73), 'Coal': ('0B101B', .23),
+    'Lapis': ('1B4376', .51), 'Ocean': ('197183', .44), 'Jade': ('39B3AB', .41),
+    'Crystal': ('94DACF', .58), 'Abyss': ('092E3A', .42), 'Bakelite': ('302934', .15),
+    'Plate': ('FFFDF4', .08), 'Slate': ('4E5F70', .72)
+}
+X, Y, Z, O = (1,0,0), (0,1,0), (0,0,1), (0,0,0)
+def add(a,b): return tuple(x+y for x,y in zip(a,b))
+def sub(a,b): return tuple(x-y for x,y in zip(a,b))
+def mul(a,f): return tuple(v*f for v in a)
+def unit(v): return mul(v,1/dist(v,O))
+def cross(a,b):
+    x,y,z=a; u,v,w=b
+    return (y*w-z*v,z*u-x*w,x*v-y*u)
+def basis(n):
+    y=unit(n)
+    x=unit(cross(y, Z if abs(y[2])<.96 else (0,-1,0)))
+    return x,y,cross(x,y)
+def local(p,x,y,z,q):
+    return add(p,add(mul(x,q[0]),add(mul(y,q[1]),mul(z,q[2]))))
+def node(name,origin=O):
+    global active,anchor
+    assert name not in parts
+    anchor=origin
+    active={}
+    parts[name]=(origin,active)
+
+def face(m,*vs):
+    # Flat faces on purpose. Narrow planar highlights match the gallery props.
+    a,b,c=vs[:3]
+    n=cross(sub(b,a),sub(c,a))
+    if dist(n,O)<1e-11:
+        if len(vs)>3: face(m,a,c,vs[3])
+        return
+    n=unit(n)
+    bank,verts,ix=active.setdefault(m,({},[],[]))
+    ids=[]
+    for v in vs:
+        data=tuple(round(x,7) for x in sub(v,anchor)+n)
+        if data not in bank:
+            bank[data]=len(verts); verts.append(data)
+        ids.append(bank[data])
+    ix.extend(ids[:3])
+    if len(ids)==4 and ids[2]!=ids[3] and ids[0]!=ids[3]: ix.extend((ids[0],ids[2],ids[3]))
+def band(m,a,b,wrap=True):
+    for k in range(len(a) if wrap else len(a)-1):
+        j=(k+1)%len(a)
+        face(m,a[k],a[j],b[j],b[k])
+def lathe(m,p,profile,n=32,axis=Y,stretch=1):
+    x,y,z=basis(axis)
+    def ring(r,h):
+        return [local(p,x,y,z,(sin(a)*r,h,cos(a)*r*stretch)) for a in (2*pi*i/n for i in range(n))]
+    rings=[ring(*rh) for rh in profile]
+    for a,b in zip(rings,rings[1:]):band(m,a,b)
+def disc(m,p,r,h,n=32,axis=Y,b=0):
+    b=min(b,h*.49,r*.45)
+    edges=[(r-b,-h/2),(r,-h/2+b),(r,h/2-b),(r-b,h/2)] if b else [(r,-h/2),(r,h/2)]
+    lathe(m,p,[(0,-h/2)]+edges+[(0,h/2)],n,axis)
+def ball(m,p,r,n=12,h=1):
+    lathe(m,p,[(r*cos(a),r*h*sin(a)) for a in (pi*(i/(n//2)-.5) for i in range(n//2+1))],n)
+def box(m,p,s,b=.001,rad=.002,frame=(X,Y,Z),steps=4):
+    w,h,d=s; w/=2;h/=2;d/=2
+    rad=min(rad,w*.999,d*.999)
+    b=min(b,rad*.9,h*.85)
+    def ring(v,y):
+        q=[]
+        for i,(u,t) in enumerate(((1,1),(1,-1),(-1,-1),(-1,1))):
+            for j in range(steps+1):
+                a=pi*.5*(i+j/steps)
+                q.append(local(p,*frame,(u*(w-rad)+sin(a)*(rad-v),y,t*(d-rad)+cos(a)*(rad-v))))
+        return q
+    rings=[ring(b,-h),ring(0,-h+b),ring(0,h-b),ring(b,h)] if b else [ring(0,-h),ring(0,h)]
+    for a,c in zip(rings,rings[1:]):band(m,a,c)
+    for j in range(len(rings[0])):
+        face(m,add(p,mul(frame[1],h)),rings[-1][j-1],rings[-1][j])
+        face(m,add(p,mul(frame[1],-h)),rings[0][j],rings[0][j-1])
+def tube(m,path,r,n=10):
+    circles=[]
+    for i,p in enumerate(path):
+        axis=unit(sub(path[min(i+1,len(path)-1)],path[max(0,i-1)]))
+        if not i: x,y,z=basis(axis)
+        else: x=unit(cross(axis,z));z=cross(x,axis)
+        rr=r[i] if isinstance(r,list) else r
+        circles.append([add(p,add(mul(x,rr*sin(2*pi*j/n)),mul(z,rr*cos(2*pi*j/n)))) for j in range(n)])
+        if i: band(m,circles[-2],circles[-1])
+    for j in range(n):
+        face(m,path[0],circles[0][j],circles[0][j-1])
+        face(m,path[-1],circles[-1][j-1],circles[-1][j])
+def curved(ctrl,n=12):
+    out=[]
+    for i in range(len(ctrl)-1):
+        a=ctrl[max(i-1,0)];b=ctrl[i];c=ctrl[i+1];d=ctrl[min(i+2,len(ctrl)-1)]
+        for j in range(n):
+            t=j/n
+            out.append(tuple(.5*(2*v+(w-u)*t+(2*u-5*v+4*w-q)*t*t+(3*v-3*w+q-u)*t**3)
+                             for u,v,w,q in zip(a,b,c,d)))
+    return out+[ctrl[-1]]
+def bezel(m,p,r,thick,axis=Y,n=40):
+    b=thick
+    lathe(m,p,[(r-b,-b*.45),(r,-b*.45),(r+b*.2,0),(r-b*.13,b*.45),
+               (r-b*.79,b*.45),(r-b,b*.20),(r-b,-b*.45)],n,axis)
+def write(path):
+    blob=bytearray()
+    doc={'asset':{'version':'2.0','generator':'The Fourteenth Seat / SeatInstruments'},
+         'scene':0,'scenes':[{'nodes':list(range(len(parts)))}],
+         'nodes':[],'materials':[],'meshes':[],'accessors':[],'bufferViews':[]}
+    def put(data,components,kind):
+        while len(blob)%4: blob.append(0)
+        start=len(blob)
+        fmt='<'+str(components)+('H' if kind==5123 else 'f')
+        for row in data: blob.extend(pack(fmt,*row))
+        i=len(doc['accessors'])
+        doc['bufferViews'].append(dict(buffer=0,byteOffset=start,byteLength=len(blob)-start))
+        acc=dict(bufferView=i,componentType=kind,count=len(data),type='VEC3' if components==3 else 'SCALAR')
+        if components==3:acc.update(min=list(map(min,zip(*data))),max=list(map(max,zip(*data))))
+        doc['accessors'].append(acc)
+        return i
+    colors={}
+    for name,(pos,surfaces) in parts.items():
+        primitives=[]
+        doc['nodes'].append(dict(name=name,translation=pos,mesh=len(doc['meshes'])))
+        doc['meshes'].append(dict(name=name,primitives=primitives))
+        for m,(_,v,ix) in surfaces.items():
+            if m not in colors:
+                colors[m]=len(colors)
+                hexval,metal=PALETTE[m]
+                tint=[round(((c/255+.055)/1.055)**2.4,6) if c>10 else c/3294.6 for c in bytes.fromhex(hexval)]
+                doc['materials'].append(dict(name=m,doubleSided=True,pbrMetallicRoughness=dict(baseColorFactor=tint+[1],
+                    metallicFactor=metal,roughnessFactor=.24 if metal>.4 else .52)))
+            assert max(ix)<65535 and len(ix)%3==0
+            primitives.append(dict(material=colors[m],attributes=dict(POSITION=put([p[:3] for p in v],3,5126),
+                    NORMAL=put([p[3:] for p in v],3,5126)),indices=put([(i,) for i in ix],1,5123)))
+    while len(blob)%4:blob.append(0)
+    doc['buffers']=[{'byteLength':len(blob)}]
+    js=json.dumps(doc,separators=(',',':')).encode('utf8');js+=b' '*(-len(js)%4)
+    path.write_bytes(pack('<4sIII4s',b'glTF',2,28+len(js)+len(blob),len(js),b'JSON')+js+pack('<I4s',len(blob),b'BIN\0')+blob)
+    print(path.name,len(parts),'nodes',sum(len(d[2])//3 for _,g in parts.values() for d in g.values()),'triangles',path.stat().st_size,'bytes')
+
+def radial(a):return (sin(a),0,cos(a))
+def orbit(p,r,a):return add(p,mul(radial(a),r))
+def scale_face(p,axis,r):
+    frame=basis(axis)
+    def at(a,h,t):return local(p,*frame,(r*h*sin(a),t,-r*h*cos(a)))
+    disc('Pewter',p,r,.021,36,axis,.004)
+    disc('Ivory',add(p,mul(axis,.011)),r*.91,.006,36,axis)
+    bezel('Gold',add(p,mul(axis,.014)),r,.008,axis)
+    for i in range(-10,11):
+        a=radians(i*12)
+        tube('Garnet' if i>6 else 'Ink',[at(a,.61 if i%5==0 else .70,.0155),at(a,.79,.0155)],.0013 if i%5==0 else .0008,5)
+    tube('Garnet',[at(-2.12,.24,.017),at(1.03,.71,.017)],.003,7)
+    disc('Gold',add(p,mul(axis,.019)),.007,.005,12,axis)
+
+def trolley(silver):
+    parts.clear()
+    node('Chassis')
+    # A low shoe with inset wheels, two nickel lips and a charcoal bumper.
+    for x in (-.27,.27):
+        for z in (-.18,.18):
+            disc('Rubber',(x,.042,z),.042,.045,14,X,.006)
+    lathe('Onyx',O,[(0,.031),(.41,.031),(.489,.047),(.497,.062),(.493,.079),(.461,.088),(0,.088)],48)
+    bezel('Nickel',(0,.058,0),.495,.009,n=48)
+    lathe('Pewter',O,[(.24,.078),(.34,.086),(.31,.105),(.29,.137)],40)
+    shell='Nickel' if silver else 'Midnight'
+    rr=.444;cy=.498
+    def globe(lo,hi,count):
+        return [(rr*cos(a),cy+rr*sin(a)) for a in (radians(lo+(hi-lo)*i/count) for i in range(count+1))]
+    lathe('Nickel',O,globe(-65,-8,7),36)
+    lathe(shell,O,globe(-1,90,10),36)
+    lathe('Onyx',O,[(.437,.431),(.449,.441),(.449,.489),(.445,.498)],48)
+    for y in (.438,.491):
+        bezel('Gold' if silver else 'Nickel',(0,y,0),.454,.012,n=48)
+    for i in range(48):
+        a=pi*i/24;v=radial(a);p=orbit((0,.465,0),.452,a)
+        if silver or i%2:
+            disc('Gold' if silver else 'Pewter',p,.017,.01,10,v,.002)
+            ball('Pearl' if silver else 'Crystal',add(p,mul(v,.005)),.014,10)
+        else:
+            # Bevel-set marquise inlays with individually cut facets.
+            x,y,z=basis(v)
+            def stone(width,height,lift):
+                return [local(p,x,y,z,q) for q in ((width,lift,0),(0,lift,-height),(-width,lift,0),(0,lift,height))]
+            band('Nickel',stone(.036,.019,-.003),stone(.031,.016,.005))
+            band('Pearl',stone(.031,.016,.005),stone(.021,.008,.010))
+            band('Crystal',stone(.021,.008,.010),[add(p,mul(v,.013))]*4)
+    # Angled twin steel push rails with a black grip.
+    for side in (-1,1):
+        z=.167*side
+        trace=[(.372,.484,z),(.438,.52,z),(.484,.591,z),(.519,.81,z),(.54,.911,z),(.575,.953,z),(.661,.962,z)]
+        tube('Nickel',curved(trace,5),.019,10)
+        ball('Nickel',trace[-1],.027)
+        disc('Gold',(.654,.962,z*.94),.028,.023,18,Z,.003)
+    disc('Rubber',(.655,.962,0),.028,.303,18,Z,.003)
+    for i in range(-5,6):disc('Onyx',(.655,.962,i*.024),.0287,.0035,18,Z)
+    # Softly rounded carrying fin. The vents are tangential to the sphere.
+    disc('Pewter',(0,.93,0),.112,.023,32,Y,.006)
+    disc('Nickel',(0,.945,0),.086,.02,28,Y,.005)
+    tube('Nickel',curved([(-.102,.923,0),(-.066,.969,0),(.003,.999,0),(.108,1.006,0)],5),[.038-i*.00165 for i in range(16)],12)
+    for i in range(3): box('Onyx',(-.085+i*.009,.944+i*.013,.036),(.048,.007,.008),.001,.003)
+    for i in range(4):
+        y=.354-.043*i;z=sqrt(rr**2-(y-cy)**2);width=.244-i*.018
+        path=[(x,y,sqrt(z*z-x*x)) for x in [width*(j/16-.5) for j in range(17)]]
+        tube('Pewter',[add(q,(0,-.006,.001)) for q in path],.012,8)
+        tube('Onyx',[add(q,(0,.001,.003)) for q in path],.010,8)
+    # Brush cassettes: conform the oval sockets to the curvature of the metal.
+    def mount(a,u,v,lift):
+        radius=rr+lift
+        return orbit((0,v,0),sqrt(radius**2-(v-cy)**2),a+u/.405)
+    for i,a in enumerate((.055,.437)):
+        def capsule(w,l):
+            edge=[]
+            for sign,start in [(1,-pi/2),(-1,pi/2)]:
+                for j in range(13):
+                    t=start+j*pi/12
+                    edge.append(mount(a,w*sin(t),.675+sign*.119+w*cos(t),l))
+                for j in range(1,12):
+                    edge.append(mount(a,w*sign,.675+sign*.119*(1-j/6),l))
+            return edge
+        band('Pewter',capsule(.079,.001),capsule(.076,.012))
+        band('Nickel',capsule(.076,.012),capsule(.067,.014))
+        band('Rubber',capsule(.067,.014),capsule(.063,.006))
+        # Conformal black lining, tessellated along its height.
+        for j in range(26):
+            lo=-.181+j*.362/26;hi=lo+.362/26
+            def strip(t):
+                w=sqrt(.064**2-max(0,abs(t)-.119)**2)
+                return [mount(a,w*(k/3-1),.675+t,.0065) for k in range(7)]
+            band('Coal',strip(lo),strip(hi),False)
+        peg=add(mount(a,0,.675,.035),mul(unit(add(Y,mul(radial(a),-.43))),.122))
+        tube('Bronze',[mount(a,0,.786,.004),peg],.007)
+        ball('Gold',peg,.012)
+    d=unit((-.44,.41,.8))
+    scale_face(add((0,cy,0),mul(d,.458)),d,.079)
+    disc('Pewter',add((0,cy,0),mul(d,.443)),.076,.034,24,d,.004)
+    # Corrugated suction hose from the bayonet fitting down into its shoe.
+    nozzle=unit((-.86,.26,.40))
+    inlet=add((0,cy,0),mul(nozzle,.437))
+    for t,r,m in [(.002,.092,'Pewter'),(.023,.088,'Nickel'),(.044,.077,'Gold'),(.063,.073,'Rubber')]:
+        disc(m,add(inlet,mul(nozzle,t)),r,.029,22,nozzle,.004)
+    path=curved([add(inlet,mul(nozzle,.057)),(-.545,.616,.265),(-.605,.493,.293),
+                 (-.615,.283,.30),(-.565,.171,.30),(-.485,.153,.29),(-.42,.208,.268),(-.394,.343,.243)],16)
+    tube('Rubber',path,[.057+.006*cos(i*pi/2) for i in range(len(path))],14)
+    joint=unit((.75,.50,-.46))
+    tube('Pewter',curved([path[-1],add(path[-1],(0,.031,0)),add(path[-1],mul(joint,.107))],5),.056,14)
+    disc('Pewter',path[-1],.07,.057,20,Y,.009)
+    disc('Nickel',add(path[-1],(0,.017,0)),.071,.013,20,Y,.002)
+    box('Onyx',(-.372,.10,.264),(.282,.109,.199),.022,.039)
+    box('Nickel',(-.372,.055,.264),(.304,.023,.217),.007,.047)
+    # Inset white work tag. Its changing inscription is supplied by the story.
+    box('Gold',(-.372,.110,.366),(.214,.009,.068),.002,.012,basis(Z))
+    box('Plate',(-.372,.110,.372),(.20,.005,.055),.001,.009,basis(Z))
+    # Hoof switch: 200 by 240 mm at the outer rim, common to both finishes.
+    p=(.185,.094,.417)
+    disc('Pewter',(.185,.079,.317),.031,.148,14,X,.005)
+    def shoe(w,l,y):
+        angles=[radians(-144+288*j/32) for j in range(33)] + [-pi/2,pi/2]
+        return [add(p,(w*sin(a),y,l*cos(a) if abs(a)<2.51 else -l)) for a in sorted(angles)]
+    edges=[shoe(.095,.117,-.009),shoe(.10,.12,-.003),shoe(.10,.12,.004),
+           shoe(.096,.117,.008),shoe(.074,.093,.008),shoe(.071,.09,.004),shoe(.071,.09,-.009)]
+    for i,(a,b) in enumerate(zip(edges,edges[1:])):band('Light gold' if i==2 else 'Gold',a,b,False)
+    for j in (0,-1):
+        for k in range(1,len(edges)-1): face('Bronze',edges[0][j],edges[k][j],edges[k+1][j])
+    lathe('Rubber',p,[(0,-.009),(.082,-.009),(.082,.002),(0,.002)],32,Y,1.23)
+    for z in (-.036,0,.036):box('Gold',add(p,(0,.003,z)),(.115,.003,.007))
+    for i,a in enumerate((.437,.055)):
+        node('Brush' if i==0 else 'Spare',mount(a,0,.675,.035))
+        x=radial(a+pi/2);front=radial(a)
+        # A diagonal hanger that follows the sloping brush well.
+        up=unit(add(Y,mul(front,-.43)));frame=(x,up,cross(x,up))
+        def at(u,v,z=0):return local(anchor,*frame,(u,v,z))
+        tube('Ivory',[at(0,-.085),at(0,.117)],.011,10)
+        bezel('Ivory',at(0,.122),.021,.009,frame[2],16)
+        box('Ivory',at(0,-.085),(.094,.024,.033),.004,.011,frame)
+        for k in range(-4,5):
+            box('Pearl',at(.009*k,-.122),(.0077,.055,.024),.001,.002,frame,1)
+    write(STORY/('OrbitalSilver.glb' if silver else 'Orbital.glb'))
+
+parts={}
+def press():
+    parts.clear()
+    node('Plinth')
+    # Satin-nickel steps around an ink-blue enamel body. Keys travel separately.
+    for y,w,h,d,r,m in [
+        (.010,.577,.020,.424,.071,'Coal'),(.024,.596,.014,.438,.075,'Gold'),
+        (.038,.590,.015,.432,.072,'Nickel'),(.061,.580,.036,.424,.068,'Midnight'),
+        (.079,.576,.007,.420,.067,'Gold'),(.089,.566,.015,.413,.064,'Onyx'),
+        (.098,.536,.008,.390,.059,'Pewter'),(.103,.526,.006,.380,.056,'Midnight')]:
+        box(m,(0,y,0),(w,h,d),min(.004,h*.32),r,steps=8)
+    # Recessed keyboard and stepped end cheeks.
+    for w,y,m in [(.468,.107,'Gold'),(.461,.109,'Coal')]:
+        box(m,(0,y,-.01),(w,.004,w-.307),.0015,.074,steps=9)
+    for side in (-1,1):
+        for j in range(4):
+            x=(.243+j*.008)*side
+            box('Nickel',(x,.107-j*.002,-.006),(.005,.009,.186-j*.021),.0015,.002)
+        for i in range(7):
+            x=(.245-i*.014)*side
+            l=.023+i*.009
+            box('Gold' if i in (0,6) else 'Slate',(x,.107,.133),(.007,.003,l),.001,.003)
+        for i in range(3):
+            x=side*(.157+i*.012)
+            box('Gold',(x,.1065,-.134),(.005,.002,.065-i*.012),.0006,.002)
+        for z in (-.142,.151):
+            disc('Bronze',(side*.223,.108,z),.008,.004,12)
+            disc('Light gold',(side*.223,.111,z),.005,.002,12)
+            box('Bronze',(side*.223,.112,z),(.007,.001,.0015),.0002,.0006)
+    # Tilting compass arc with a clear idle stop to the left of the three votes.
+    axis=unit((0,.70,.714))
+    p=(0,.107,-.117)
+    right,normal,down=basis(axis)
+    def dial(a,r,d):return local(p,right,normal,down,(r*sin(a),d,-r*cos(a)))
+    def arch(mat,r0,d0,r1,d1):
+        arcs=[[dial(radians(a),r,d) for a in range(90,-91,-3)] for r,d in ((r0,d0),(r1,d1))]
+        band(mat,*arcs,False)
+    arch('Onyx',0,-.028,.112,-.028)
+    arch('Nickel',.112,-.028,.112,.006)
+    arch('Gold',.112,.006,.106,.012)
+    arch('Onyx',.106,.012,.099,.012)
+    arch('Light gold',.099,.012,.096,.009)
+    arch('Ivory',.096,.009,0,.009)
+    for i in range(-15,16):
+        a=radians(i*5)
+        tube('Bronze' if i%5 else 'Ink',[dial(a,.068 if not i%5 else .076,.010),dial(a,.09,.010)],.0017 if i%5==0 else .0008,5)
+    for i in (-1,0,1):
+        ball('Ocean',dial(radians(i*50),.060,.011),.0045,10)
+    box('Gold',(0,.109,-.119),(.254,.022,.032),.005,.014)
+    for side in (-1,1):
+        for j in range(4):
+            x=side*(.114-j*.013)
+            box('Gold' if j==3 else 'Nickel',(x,.119+j*.003,-.138),(.012,.024+j*.009,.049),.003,.005)
+    # Roman I, II, III inlaid on equal stones. No colour implies a correct vote.
+    for i in range(3):
+        x=(i-1)*.15
+        disc('Pewter',(x,.115,-.009),.069,.013,36,Y,.004)
+        disc('Onyx',(x,.121,-.009),.060,.010,36)
+        bezel('Gold',(x,.124,-.009),.067,.006,n=36)
+    hub=(0,.107,.125)
+    disc('Bakelite',hub,.088,.015,48,Y,.004)
+    bezel('Gold',(0,.117,.125),.087,.005,n=48)
+    disc('Onyx',(0,.116,.125),.066,.016,40)
+    bezel('Nickel',(0,.124,.125),.066,.008,n=40)
+    for k in range(8):
+        a=radians(-116+232*k/7)
+        point=orbit((0,.118,.125),.076,a)
+        disc('Gold',point,.008,.005,12)
+    for x in (-.18,.18):
+        for i in range(3):
+            box('Gold' if i==0 else 'Nickel',(x,.050+i*.009,.212),(.122-.022*i,.003,.0035),.0008,.0015)
+    # Node pivots are the centres of travel for the 3 keys and the flywheel.
+    for i in range(3):
+        x=(i-1)*.15
+        node('Vote'+str(i),(x,.121,-.009))
+        def cap(m,r,y,h,b):disc(m,add(anchor,(0,y,0)),r,h,36,Y,b)
+        cap('Bronze',.048,.005,.027,.003)
+        cap('Nickel',.054,.017,.010,.002)
+        cap('Gold',.053,.023,.008,.003)
+        cap('Abyss',.048,.027,.006,.002)
+        cap('Ocean',.047,.031,.006,.002)
+        cap('Lapis',.043,.035,.005,.002)
+        bezel('Light gold',add(anchor,(0,.037,0)),.039,.0018,n=36)
+        for j in range(i+1):
+            box('Light gold',add(anchor,((j-i/2)*.015,.038,.000)),(.005,.002,.032),.0005,.001,steps=1)
+        for s in (-1,1):
+            box('Light gold',add(anchor,(0,.038,s*.016)),(.014+.015*i,.002,.003),.0005,.001,steps=1)
+    node('Index',dial(0,0,.016))
+    tube('Garnet',[dial(0,-.009,.016),dial(0,.085,.016)],[.005,.001],10)
+    disc('Gold',dial(0,0,.019),.015,.012,16,axis,.002)
+    disc('Garnet',dial(0,0,.026),.008,.007,14,axis,.002)
+    node('Seal',(0,.115,.125))
+    for y,r,h,m in [(0,.045,.032,'Pewter'),(.023,.046,.025,'Bronze'),(.037,.055,.011,'Gold'),
+                    (.044,.053,.009,'Merlot'),(.051,.051,.009,'Garnet'),(.056,.045,.005,'Crimson')]:
+        disc(m,add(anchor,(0,y,0)),r,h,32,Y,.0024)
+    bezel('Light gold',add(anchor,(0,.059,0)),.040,.002,n=32)
+    for a,b in [((-.027,-.011),(-.012,.011)),((-.012,-.011),(-.027,.011)),((-.003,-.011),(-.003,.011)),
+                ((.007,-.011),(.017,.011)),((.017,.011),(.027,-.011))]:
+        tube('Light gold',[add(anchor,(x,.060,z)) for x,z in (a,b)],.002,6)
+    for x,z in [(-.027,-.011),(-.012,-.011),(-.027,.011),(-.012,.011),(-.003,-.011),(-.003,.011),(.007,-.011),(.027,-.011)]:
+        box('Light gold',add(anchor,(x,.060,z)),(.008,.003,.003),.0004,.0008,steps=1)
+    for k in range(8):
+        node('Lamp'+str(k),orbit((0,.121,.125),.076,radians(-116+232*k/7)))
+        ball('Lapis',anchor,.0069,10)
+    write(STORY/'SeatPress.glb')
+
+if __name__=='__main__':
+    trolley(False)
+    trolley(True)
+    press()

@@ -15,7 +15,7 @@ public sealed partial class GalleryReader
     KeyCode signKey;
     float signTime;
     Rect signArea;
-    void CancelSigning(){signKey=KeyCode.None;signTime=0;}
+    void CancelSigning(){signKey=KeyCode.None;signTime=0;sealFromModel=false;}
     // A signature always needs a new press on this page, never an inherited key.
     void SelectOption(int index,KeyCode input){
         if(index<0||index>=story.Options.Count)return;
@@ -137,6 +137,10 @@ public sealed partial class GalleryReader
         }
         int len=journal?rows.Count:story.Options.Count;
         if(len<1)return;
+        if(atPress&&story.Id=="opinion"&&(Key(KeyCode.LeftArrow)||Key(KeyCode.RightArrow))){
+            int delta=Key(KeyCode.RightArrow)?1:-1;
+            cursorIndex=cursorIndex<0||cursorIndex>=3?(delta>0?0:2):(cursorIndex+delta+3)%3;
+        }
         if(Key(KeyCode.UpArrow)||Input.mouseScrollDelta.y>.1f){
             CancelSigning();cursorIndex=cursorIndex<0?len-1:(cursorIndex+len-1)%len;
         }
@@ -147,7 +151,7 @@ public sealed partial class GalleryReader
             Vector2 pos=Input.mousePosition;
             pos.y=Screen.height-pos.y;
             pos=(pos-new Vector2(Screen.width,Screen.height)*.5f)/DesignScale;
-            if(TickSigning(Input.GetKey(signKey),signKey!=KeyCode.Mouse0||signArea.Contains(pos),Time.unscaledTime))return;
+            if(TickSigning(Input.GetKey(signKey),signKey!=KeyCode.Mouse0||StillPressing(pos),Time.unscaledTime))return;
         }
         var input=Key(KeyCode.A)?KeyCode.A:Key(KeyCode.Return)?KeyCode.Return:
             Key(KeyCode.Space)?KeyCode.Space:journal&&Key(KeyCode.Y)?KeyCode.Y:KeyCode.None;
@@ -273,13 +277,13 @@ public sealed partial class GalleryReader
         float k=DesignScale;var mid=new Vector2(Screen.width*.5f,Screen.height*.5f);
         mouse=(ev.mousePosition-mid)/k;
         GUI.depth=-65;GUI.color=Color.white;
-        if(KeepView){
+        if(KeepView&&!atPress){
             try{PaintGesture(ev);}
             finally{GUI.matrix=m;GUI.depth=depth;GUI.color=c;}
             return;
         }
         GUI.matrix=Matrix4x4.TRS(mid,Quaternion.identity,new Vector3(k,k,1));
-        try{if(journal)PaintJournal();else PaintConversation();}
+        try{if(atPress)PaintPress();else if(journal)PaintJournal();else PaintConversation();}
         finally{GUI.matrix=m;GUI.depth=depth;GUI.color=c;}
     }
     // Leave the camera untouched while actors are communicating with gestures.

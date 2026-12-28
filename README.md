@@ -6,7 +6,7 @@
 
 ## 开始试玩
 
-当前试玩版为 1.23.2，沿用 1.22 的存档格式。
+当前试玩版为 1.24.0，沿用 1.22 的存档格式。
 
 使用 Unity 6000.6.6f1 打开包含 Assets、Packages 和 ProjectSettings 的文件夹。双击 Assets/Scenes/照片拱廊.unity，按 Play。游戏会先取得画廊中的两个原始角色模型，首次游玩从穹顶书库的珠帘附近开始。通过 Unity 菜单「慧骃国 → 观景电梯 → 构建四场景 Mac 试玩」可从源码构建 Apple Silicon 版本。保留已有场景列表即可。
 
@@ -16,7 +16,7 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 | --- | --- |
 | 走动、快走、观察 | ↑↓ 前进后退，←→ 左右平移，Shift 快走，鼠标观察。单击画面锁定视角 |
 | 交谈、阅读 | X 与角色交流或开始审议，Y 阅读书画、档案和通行牌 |
-| 对话与选项 | ↑↓ 选择，A 确认，B 返回。也可用数字键、回车或 Esc。第二案先选意见，在签名页长按 A 或按住签署行 0.8 秒 |
+| 对话与选项 | ↑↓ 选择，A 确认，B 返回。也可用数字键、回车或 Esc。第二案按蓝键选意见，核对后按住红色 XIV 或 A 键 0.8 秒封卷 |
 | 任务与方向 | J 短暂显示相对方向与直线距离。遇到墙请沿走廊绕行 |
 | 笔记 | Tab 打开，←→ 切换分类，↑↓ 选择，Y 查看或 A 确认，B 返回 |
 | 书画 | C 切换封面与内页，←→ 翻页，空格放大画作，L 切换书画语言。主线对白使用中文 |
@@ -25,6 +25,26 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 | 重看结局 | 三个结局都可直接回到圆桌重选，或留在原地补查。第二案签名仍然有效 |
 
 游戏在切换房间、记录证据和推进剧情时自动保存。加载后回到该房间的入口，按任务继续。未完成的谈话可重新进入。已有书画收藏与调查档案共用同一组书籍编号，读到第二页才计入。重开后会带回已读书籍关联的两份文献。启动参数 `-walk-only` 可单独查看原工程的自由漫游。
+
+## 1.24　审议压印机与西廊清洁车
+
+![第十四席的审议压印机](Verification/Instruments1240/Press.png)
+
+第二案在圆桌前按 X，入卷后选择「提交审议意见」。点蓝色实体键，或用 1、2、3 依次选择支持处罚、为耶胡辩护、保留意见。按键会下沉，指针随之偏转。初始没有预选立场，键盘也可用左右键选键、A 确认。
+
+读完陈述，继续核对附件。按住红色 XIV、签署行或 A 键 0.8 秒，八颗灯珠依次亮起，全部亮起才封卷。松手或把鼠标移出按键可以中止，B 可修改意见。签署后无法撤销，回到议事厅仍能看到上次按下的蓝键。
+
+[压印过程](Verification/Instruments1240/Holding.png) · [封卷后](Verification/Instruments1240/Sealed.png) · [压印机近景](Verification/Instruments1240/Detail.png)
+
+![Y-07 的球形清洁车](Verification/Instruments1240/Cart.png)
+
+在画廊西侧看向球形清洁车或底座上的白色名签，按 Y 查看工位。车上原本只有一把刷子。暂缓处罚、等待复查时，Y-07 回到工位，两把刷子并排挂在一起。其他处理决定保留各自的工位文字和名签。
+
+[双刷归位](Verification/Instruments1240/Return.png) · [深蓝银色近景](Verification/Instruments1240/Chassis.png) · [备用银色与珍珠涂装](Verification/Instruments1240/Silver.png)
+
+道具采用米为单位。Unity 直接读取 [SeatPress.glb](Assets/StreamingAssets/Story/SeatPress.glb) 和 [Orbital.glb](Assets/StreamingAssets/Story/Orbital.glb)。[OrbitalSilver.glb](Assets/StreamingAssets/Story/OrbitalSilver.glb) 可替换默认车身，两个版本都保留独立的刷子节点和宽 20、长 24 厘米的马蹄踏板。若需从参数重新生成模型，在工程根目录运行 `python3 Tools/SeatInstruments.py`。此操作会覆盖这三个 GLB 文件。
+
+[实机交互检查](Verification/Instruments1240/Instruments.log) · [路径检查](Verification/Instruments1240/Walk.log) · [剧情回归](Verification/Instruments1240/Routes.log)
 
 ## 1.23.2　马蹄踏板与双蹄托
 

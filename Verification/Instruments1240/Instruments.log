@@ -1,0 +1,50 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+PASS single brush at work
+PASS chassis collision
+PASS reach station
+PASS Y for trolley
+PASS station text
+image Cart
+image Chassis
+image Silver
+PASS post-verdict station 0
+PASS post-verdict station 1
+PASS post-verdict station 2
+PASS absent during hearing
+PASS chamber approach
+PASS desk focus
+PASS no preselected verdict
+image Press
+PASS separate hit area 0 (-483.43, -42.89)
+PASS mouse event on physical key 0
+PASS key stroke and needle 0
+PASS release does not sign 0
+PASS separate hit area 1 (-288.50, -42.89)
+PASS mouse event on physical key 1
+PASS key stroke and needle 1
+PASS defence depends on filed receipt
+PASS release does not sign 1
+PASS separate hit area 2 (-93.57, -42.89)
+PASS mouse event on physical key 2
+PASS key stroke and needle 2
+image Draft
+PASS release does not sign 2
+PASS walk camera restored at file
+image Ready
+image Defence
+image Sign
+PASS mouse event arms seal
+PASS projected seal (-313.92, 91.35)
+PASS dragging out cancels
+image Holding
+PASS seal commits filed defence
+image Sealed
+PASS all eight lamps lit
+PASS sealed key retained
+PASS release camera for witness
+image Detail
+PASS record survives reload
+PASS deferred station has two brushes and worker after reload
+image Return
+INSTRUMENTS COMPLETE

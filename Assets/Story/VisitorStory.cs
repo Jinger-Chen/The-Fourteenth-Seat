@@ -58,6 +58,7 @@ public sealed class VisitorStory
     public Action Changed;
     public Action<string> Collected;
     int draft=-1;
+    public int DraftIndex=>draft;
     public VisitorStory(StoryData data,VisitorSave save=null)
     {
         Data=data; Docs=data.docs.ToDictionary(d=>d.id); Nodes=data.nodes.ToDictionary(n=>n.id);

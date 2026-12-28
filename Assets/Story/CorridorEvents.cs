@@ -72,16 +72,14 @@ public sealed partial class GalleryReader
         CounterLabel("backOffice","arch ribbon notch countermark");
         drawing=Part(null,"折纸 · 两个人影",Vector3.zero,new Vector3(.23f,.006f,.16f),"FFFFFF");
         drawing.gameObject.SetActive(false);
-        var loc=At("station");cart=Group("西廊工具车",new Vector3(loc.x,0,loc.z),180);posts.Add(cart);
-        Part(cart,"背板",new Vector3(0,.72f,0),new Vector3(.7f,1.05f,.054f),"593F2C");
-        Part(cart,"托盘",new Vector3(0,.22f,.11f),new Vector3(.75f,.08f,.29f),"392923");
-        for(int i=-1;i<=1;i+=2){
-            Part(cart,"轮",new Vector3(.26f*i,.10f,.09f),new Vector3(.18f,.035f,.18f),"2B2324",PrimitiveType.Cylinder).localRotation=Quaternion.Euler(90,0,0);
-            Part(cart,"挂钩",new Vector3(.15f*i,.94f,.087f),new Vector3(.027f,.038f,.13f),"BA9852");
-        }
-        Part(cart,"工位名签",new Vector3(0,1.10f,.031f),new Vector3(.46f,.124f,.007f),"FFFFFF");
-        workSign=Inscribe(cart,new Vector3(0,1.10f,.038f),"volume notch track",.076f);
-        tool=Handle(-.15f);spare=Handle(.15f);
+        var loc=At("station");
+        cart=Group("西廊工具车",new Vector3(loc.x,0,loc.z));
+        posts.Add(cart);
+        InstrumentModel.Load(cart,CastFile("Orbital.glb"),owned);
+        ToolShadow(cart,new Vector3(0,.006f,0),1.57f,1.45f);
+        tool=cart.Find("Brush");spare=cart.Find("Spare");
+        // The white job tag is inset into the shoe below the hose.
+        workSign=Inscribe(cart,new Vector3(-.372f,.110f,-.376f),"volume notch track",.035f,true);
         workmate=Actor(yahooSource,"Y-07 · 西廊工位",new Vector3(-9.14f,0,22.53f),-78);
         DressYahoo(workmate,YahooForm.Yahoo07Idle);
         passer=Horse(Role.Traveller,"经过画廊的慧骃",new Vector3(-6.92f,0,21.16f),90);
@@ -102,10 +100,6 @@ public sealed partial class GalleryReader
         Part(panel,"许可牌",new Vector3(0,1.06f,0),new Vector3(.65f,.15f,.036f),"FFFFFF");
         gateSign=Inscribe(panel,new Vector3(0,label.y,.021f),"threshold hold countermark track",.093f);
         gateReverse=Inscribe(panel,new Vector3(0,label.y,-.021f),"threshold hold countermark track",.093f,true);
-    }
-    Transform Handle(float x){
-        var rod=Part(cart,"清洁工具",new Vector3(x,.61f,.112f),new Vector3(.024f,.64f,.027f),"B69961");
-        Part(rod,"刷头",new Vector3(0,-.43f,0),new Vector3(8.4f,.1f,2.6f),"BEAA7E");return rod;
     }
     void SyncCorridor(){
         if(!cart)return;

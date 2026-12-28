@@ -75,6 +75,11 @@ public sealed partial class GalleryReader
             }
             Vector3 d=p.pos-transform.position;
             // The supervisor stands behind the bar. Keep an approach from either side.
+            if(p.key=="station"&&workSign){
+                var tag=workSign.transform.position-transform.position;
+                if(tag.sqrMagnitude<=p.reach*p.reach&&Vector3.Dot(tag.normalized,transform.forward)>
+                    Vector3.Dot(d.normalized,transform.forward))d=tag;
+            }
             if(p.key=="gate" && gateManager){
                 var chest=gateManager.position+Vector3.up*p.y-transform.position;
                 if(chest.sqrMagnitude<=p.reach*p.reach &&
@@ -106,7 +111,7 @@ public sealed partial class GalleryReader
         foreach(var t in posts){
             if(!t||!t.gameObject.activeInHierarchy)continue;
             var p=new Vector2(t.position.x,t.position.z);
-            float radius=t==visitor?.42f:(t==attendant||t==gateManager)?.52f:.32f;
+            float radius=t==cart?.65f:t==visitor?.42f:(t==attendant||t==gateManager)?.52f:.32f;
             if((to-p).sqrMagnitude<radius*radius&&(to-p).sqrMagnitude<(from-p).sqrMagnitude)return true;
         }
         return false;
@@ -261,11 +266,12 @@ public sealed partial class GalleryReader
             At("y07").y*=YahooScale;
             slipInHand=Part(visitor,"折过的纸",new Vector3(-.36f,1.42f,.05f),new Vector3(.18f,.145f,.014f),"FFFFFF");
             slipInHand.localRotation=Quaternion.Euler(8,68,7);
-            seatPlate=BrassPlate("XIV",new Vector3(.66f,1.006f,-3.71f),177,.40f);
+            BuildPress();
+            seatPlate=BrassPlate("XIV",new Vector3(.77f,1.006f,-3.54f),177,.40f);
             Part(seatPlate,"底座",new Vector3(0,-.086f,0),new Vector3(.44f,.024f,.109f),"966732");
-            folder=Part(null,"署名档案",new Vector3(.16f,.914f,-3.74f),new Vector3(.36f,.017f,.245f),"FFFFFF");
+            folder=Part(null,"署名档案",new Vector3(.62f,.914f,-3.81f),new Vector3(.36f,.017f,.245f),"FFFFFF");
             Part(folder,"签署线",new Vector3(.1f,.54f,-.29f),new Vector3(.54f,.09f,.02f),"554438");
-            stamp=Part(null,"使者徽章",new Vector3(-.22f,.922f,-3.78f),new Vector3(.115f,.018f,.115f),"CAA059",PrimitiveType.Cylinder);
+            stamp=Part(null,"使者徽章",new Vector3(-.48f,.922f,-3.78f),new Vector3(.115f,.018f,.115f),"CAA059",PrimitiveType.Cylinder);
             var council=GameObject.Find("圆桌议员").transform;
             members=new Transform[council.childCount];seating=new Quaternion[members.Length];
             for(int i=0;i<members.Length;i++){
@@ -280,6 +286,7 @@ public sealed partial class GalleryReader
         if(southDoor)southDoor.gameObject.SetActive(story.Stage=="leave"||story.S.endingType==VisitorStory.Endings[2]);
         if(visitor){
             visitor.gameObject.SetActive(story.Stage=="hearing2"||story.Stage=="invest2"||story.Stage=="notice");
+            pressRoot.gameObject.SetActive(story.S.currentChapter>=2);
             seatPlate.gameObject.SetActive(story.S.currentChapter>=2);
             folder.gameObject.SetActive(story.S.currentChapter>=2);
             stamp.gameObject.SetActive(story.Stage=="leave"||story.Stage=="invite");
@@ -333,6 +340,7 @@ public sealed partial class GalleryReader
                  gesture=="point"?-6:gesture=="give"?39:limited?57:32,gesture=="give"?-4:0);
         }
         if(worker)StepCorridor(gesture);
+        if(pressRoot)StepPress();
         if(members!=null){
             string speaker=StoryOpen&&!journal?story.Who:"";
             string seat=speaker=="议事主持者"?"01":speaker=="港口管理者"?"05":speaker=="劳动管理者"?"09":speaker=="议事代表"?"03":"--";

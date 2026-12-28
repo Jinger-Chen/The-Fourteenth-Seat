@@ -107,13 +107,13 @@ public sealed partial class GalleryReader
         openedOn=Time.frameCount;
         cursorIndex=!journal&&story.Id=="opinion"?-1:0;
         lastPointer=Input.mousePosition;panelSince=Time.unscaledTime;
-        CancelSigning();
+        CancelSigning();FramePress();
     }
     void Talk(string key){
         story.Open(key);journal=false;BeginPanel();
     }
     void FinishPanel(){
-        CancelSigning();
+        CancelSigning();LeavePress();
         if(RestoreJournal())return;
         if(story.Stage=="end"&&journal){Talk("question");return;}
         story.Close();journal=false;Close();

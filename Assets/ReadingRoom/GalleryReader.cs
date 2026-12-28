@@ -199,10 +199,10 @@ public sealed partial class GalleryReader:MonoBehaviour {
        target<eye.fieldOfView?.17f:.12f,170f,Mathf.Min(Time.unscaledDeltaTime,.05f));
   if(target==natural&&Mathf.Abs(eye.fieldOfView-natural)<.03f)RestoreLens();
  }
- void OnDisable(){RestoreLens();if(Open)Close(false);}
+ void OnDisable(){LeavePress();RestoreLens();if(Open)Close(false);}
  void LateUpdate(){
   if(campaign&&!starting&&story!=null)StepScene();
-  UpdateFocus();FrameScreen();lens.enabled=(Open&&!KeepView) || (entry && entry.NoticeOpen);
+  UpdateFocus();FrameScreen();lens.enabled=(Open&&!KeepView&&!atPress) || (entry && entry.NoticeOpen);
   foreach(var s in shelf)if(s)s.Present(s==focus);
   if(mode==Mode.Page)portrait?.Step();
  }

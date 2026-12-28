@@ -37,7 +37,7 @@ def verify(room,config,start,extra):
     targets=places[room];assert len(set(t['key'] for t in targets))==len(targets)
     block=list(boxes()) if room=='arcade' else list(chairs()) if room=='chamber' else []
     discs={'arcade':[(-1.22,24.76,.52),(-9.14,22.53,.32),(16.96,33.32,.52)],'hall':[(.96,5.43,.52)],'chamber':[(0,-4.94,.42)]}[room]
-    discs.extend((p['x'],p['z'],.32) for p in targets if room=='arcade' and p['key']=='station')
+    discs.extend((p['x'],p['z'],.65) for p in targets if room=='arcade' and p['key']=='station')
     def free(x,z):
         if room=='arcade' and abs(x-16.2)<2.6 and abs(z-32.12)<.125:return False
         if any((x-a)**2+(z-b)**2<r*r for a,b,r in discs):return False
