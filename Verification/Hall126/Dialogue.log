@@ -1,0 +1,24 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+image Topics
+PASS offline by default
+image Entry
+PASS IME active
+image AskHost
+PASS host perspective
+PASS same choices, checkpoint and IME
+PASS no unseen count
+image Typing
+PASS three requests
+image AskClerk
+PASS contextual reply
+image Why
+PASS appeals
+image Follow
+PASS unchanged story
+PASS no voice for Y-07
+PASS no voice for Y-09
+PASS local service only
+PASS dialogue
+PASS hardware input and return
+PASS Esc returns to original node

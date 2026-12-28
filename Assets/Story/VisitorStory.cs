@@ -48,6 +48,8 @@ public sealed class VisitorStory
     public readonly Dictionary<string,StoryNode> Nodes;
     public readonly Dictionary<string,StoryQuest> Quests;
     public VisitorSave S {get;private set;}
+    // Display legacy wording in current terminology without modifying the signed original.
+    public string SignedText=>(S.signedCaseRecord??"").Replace("无人受伤","未造成伤亡").Replace("劳动人员调配登记","耶胡调配登记");
     public string Stage=>S.currentQuest;
     public StoryQuest Quest=>Quests[Stage];
     public string Id {get;private set;}="";
@@ -106,7 +108,7 @@ public sealed class VisitorStory
         get {
             if(Stage=="invest1"){
                 if(HasPortPair)return "两份记录已齐，可以在议事厅当场出示。";
-                if(Has("E02"))return "查阅靠马蹄桌那把椅子上的货物重量清单。";
+                if(Has("E02"))return "查阅靠蹄形桌那把椅子上的货物重量清单。";
                 if(Has("E03"))return "查阅靠珠帘那把椅子上的设备维修登记册。";
             }
             if(Stage=="invest2"||Stage=="challenge"){
@@ -195,7 +197,7 @@ public sealed class VisitorStory
     string Draft(bool sign)
     {
         if(draft<0)throw new InvalidOperationException("No opinion");
-        return "Y-07 未经许可离岗。运输通道发生险情，无人受伤。\n\n提交材料　"+ListNames(S.hearingExhibits)+
+        return "Y-07 未经许可离岗。运输通道发生险情，未造成伤亡。\n\n提交材料　"+ListNames(S.hearingExhibits)+
             "\n记录意见　"+Data.opinions[draft]+
             (sign?"\n处理结果　"+Data.outcomes[draft]:
                 (Has("E10")&&!S.hearingExhibits.Contains("E10")?"\n已读的探视回执未附入本案。":
@@ -243,7 +245,7 @@ public sealed class VisitorStory
         Apply(n.act);
         RefreshGallery();
         if(id=="sign")Body=Draft(false);
-        Body=Body.Replace("{file}",ListNames(S.hearingExhibits)).Replace("{signed}",S.signedCaseRecord)
+        Body=Body.Replace("{file}",ListNames(S.hearingExhibits)).Replace("{signed}",SignedText)
             .Replace("{outcome}",S.secondCaseOutcome).Replace("{petition}",Docs["N02"].body);
         Options.AddRange(n.choices.Where(x=>Allowed(x.when)));
         if(Options.Count==0)throw new InvalidOperationException("No transition from "+id);

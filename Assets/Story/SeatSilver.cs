@@ -11,10 +11,11 @@ public sealed partial class GalleryReader
         public Mesh mesh;
         public Vector3[] points,normals;
         public Vector2[] uv;
+        public int[] tableVertices;
         public Vector3 lastEye=new Vector3(0,-50,0);
     }
     readonly List<SilverSurface> silver=new List<SilverSurface>();
-    void SetSilver(){
+    Texture2D SilverWindows(){
         const int n=256;
         var map=new Texture2D(n,n,TextureFormat.RGBA32,false,true){
             name="银面 · 环形天窗",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear};
@@ -29,6 +30,47 @@ public sealed partial class GalleryReader
             pixels[y*n+x]=new Color(c,c,c,1);
         }
         map.SetPixels32(pixels);map.Apply(false,true);
+        return map;
+    }
+    void TrackSilver(MeshFilter filter,bool table=false){
+        var mesh=filter.sharedMesh;
+        mesh.MarkDynamic();
+        silver.Add(new SilverSurface{part=filter.transform,mesh=mesh,
+            tableVertices=table?TableVertices(mesh):null,
+            points=mesh.vertices,normals=mesh.normals,uv=mesh.uv.Length==mesh.vertexCount?mesh.uv:new Vector2[mesh.vertexCount]});
+    }
+    static int[] TableVertices(Mesh mesh){
+        var indices=new HashSet<int>();
+        for(int j=0;j<3;j++)indices.UnionWith(mesh.GetTriangles(j));
+        var result=new int[indices.Count];indices.CopyTo(result);return result;
+    }
+    void SilverTables(){
+        var map=SilverWindows();
+        // The base, fine trim, and top are slots 0-2 in all three tables.
+        // Meshes on the tea service tables already include the resized tread.
+        foreach(var f in FindObjectsByType<MeshFilter>()){
+            if(!f.name.StartsWith("圆几 · ",System.StringComparison.Ordinal))continue;
+            var r=f.GetComponent<MeshRenderer>();
+            var finish=r.sharedMaterials;
+            if(finish.Length<3)continue;
+            if(!owned.Contains(f.sharedMesh)){
+                f.sharedMesh=Instantiate(f.sharedMesh);
+                owned.Add(f.sharedMesh);
+            }
+            for(int j=0;j<3;j++){
+                var m=new Material(finish[j]){name="圆几 · 纯银 "+j,mainTexture=map};
+                float v=j==1?.85f:j==0?.62f:.70f;
+                m.SetVector("_Tint",new Vector4(v,1.12f*v,1.58f*v,1));
+                m.SetFloat("_Metal",.57f);
+                owned.Add(m);finish[j]=m;
+            }
+            r.sharedMaterials=finish;
+            TrackSilver(f,true);
+        }
+    }
+    void SetSilver(){
+        const int n=256;
+        var map=SilverWindows();
         // A narrow strip of light bounces off each shelf onto the base of the flutes.
         var bounce=new Texture2D(1,n,TextureFormat.RGBA32,false,true){
             name="银面 · 层间反光",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear};
@@ -71,9 +113,7 @@ public sealed partial class GalleryReader
                 if(t.name=="Case"||t==sealKey)m.mainTexture=map;
             }
             if(t.name=="Case"||t==sealKey){
-                var mesh=filter.sharedMesh;
-                mesh.MarkDynamic();
-                silver.Add(new SilverSurface{part=t,mesh=mesh,points=mesh.vertices,normals=mesh.normals,uv=new Vector2[mesh.vertexCount]});
+                TrackSilver(filter);
             }else{
                 var mesh=filter.sharedMesh;
                 var points=mesh.vertices;
@@ -88,9 +128,11 @@ public sealed partial class GalleryReader
     void ReflectSilver(){
         foreach(var s in silver){
             var view=s.part.InverseTransformPoint(eye.transform.position);
-            if((view-s.lastEye).sqrMagnitude<.000001f)continue;
+            if((view-s.lastEye).sqrMagnitude<.000001f||(view.sqrMagnitude>64&&s.lastEye.y!=-50))continue;
             s.lastEye=view;
-            for(int i=0;i<s.points.Length;i++){
+            int count=s.tableVertices?.Length??s.points.Length;
+            for(int j=0;j<count;j++){
+                int i=s.tableVertices==null?j:s.tableVertices[j];
                 var r=Vector3.Reflect((s.points[i]-view).normalized,s.normals[i]);
                 s.uv[i]=new Vector2(.5f+.5f*r.x,.5f+.5f*r.y);
             }

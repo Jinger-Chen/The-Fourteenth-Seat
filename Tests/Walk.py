@@ -14,6 +14,11 @@ assert {"clerk","backOffice","notice","passSign","station","gate"}<=arcade
 nodes={t["id"]:t for t in json.loads(P("Assets/StreamingAssets/Story/visitor.json").read_text())["nodes"]}
 assert "workRules" in nodes and any(c["to"]=="workRules" for c in nodes["clerkEarly"]["choices"])
 print("PASS no consultation sign or floor signs, clerk dialogue and cabinet retained")
+props=[p["key"] for p in places["hall"] if p.get("prop")]
+assert len(props)==len(set(props))==21 and all(nodes[k]["text"] for k in props)
+for file in ["Story/visitor.json","ReadingRoom/books.json","ReadingRoom/paintings.json"]:
+    assert not re.search("[人马]",P("Assets/StreamingAssets/"+file).read_text()),file
+print("PASS 21 unique exhibits and consistent terms")
 def boxes():
     text=P('Assets/Scenes/照片拱廊.unity').read_text()
     parts={m[1]:m[2] for m in re.finditer(r'--- !u!\d+ &(\d+)\n(.*?)(?=--- !u!|\Z)',text,re.S)}
@@ -36,7 +41,7 @@ def verify(room,config,start,extra):
     grid=array.array('h',raw);w=data['width'];o=data['origin'];s=data['step']
     targets=places[room];assert len(set(t['key'] for t in targets))==len(targets)
     block=list(boxes()) if room=='arcade' else list(chairs()) if room=='chamber' else []
-    discs={'arcade':[(-1.22,24.76,.52),(-9.14,22.53,.32),(16.96,33.32,.52)],'hall':[(.96,5.43,.52)],'chamber':[(0,-4.94,.42)]}[room]
+    discs={'arcade':[(-1.22,24.76,.52),(-9.14,22.53,.32),(16.96,33.32,.52)],'hall':[(.96,5.43,.52)],'chamber':[]}[room]
     discs.extend((p['x'],p['z'],.65) for p in targets if room=='arcade' and p['key']=='station')
     def free(x,z):
         if room=='arcade' and abs(x-16.2)<2.6 and abs(z-32.12)<.125:return False
@@ -70,7 +75,7 @@ def verify(room,config,start,extra):
         print('loft',len(upper),'reachable upper cells')
     for t in targets:
         x,y,z,r=t['x'],t['y'],t['z'],t['reach'];k=t['key']
-        if k in ('y07','y09'):y*=yahoo
+        if k=='y09':y*=yahoo
         if k=='clerk':
             x+=math.sin(math.radians(167))*.48*1.125
             z+=math.cos(math.radians(167))*.48*1.125

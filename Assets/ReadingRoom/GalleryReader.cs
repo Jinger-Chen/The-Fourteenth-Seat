@@ -128,7 +128,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
   shelf=FindObjectsByType<ShelfVolume>();
   SetOutBooks();
   if(Room==Hall){ConnectTableScreen();UpdateHallNameplates();FitHallPedals();}
-  if(Room==Arcade)FitGalleryPedals();
+  if(Room==Arcade){FitGalleryPedals();SilverTables();}
   foreach(var s in shelf)if(s.kind==ShelfVolume.Kind.Screen){
    s.screenPrint=BindingPlate;
    s.SelectRecord(s.bookId);
@@ -147,25 +147,44 @@ public sealed partial class GalleryReader:MonoBehaviour {
   EnterStory();
   Debug.Log("ReadingRoom "+gameObject.scene.name+" shelves "+shelf.Length+" data "+books.Length+" first "+books[0].id);
  }
- // The table TV uses the office computer mesh at a different scale. Attach
- // the same curved glass overlay before focus detection, also in existing builds.
+ // The two table computers share browsing behaviour, but only the silver
+ // cabinet shares its glass geometry with the three office machines.
  void ConnectTableScreen(){
-  var table=GameObject.Find("银色球形电视 · 马蹄桌 · 01");
-  if(!table || table.GetComponentInChildren<ShelfVolume>())return;
   var example=Array.Find(shelf,v=>v.kind==ShelfVolume.Kind.Screen&&v.order==0);
   var office=GameObject.Find("办公舱 · 白金箔球形电脑 · 01");
-  if(!example || !office){Debug.LogWarning("Missing office display template");return;}
-  Transform original=office.transform,target=table.transform;
-  Vector3 localCenter=original.InverseTransformPoint(example.Rest);
-  Quaternion localRotation=Quaternion.Inverse(original.rotation)*example.transform.rotation;
-  var screen=Instantiate(example,target.TransformPoint(localCenter),target.rotation*localRotation,target);
-  screen.name="Table_Reader";
-  screen.transform.localScale=Vector3.one*(example.transform.lossyScale.x/original.lossyScale.x);
-  screen.order=3;
-  screen.visit=Vector3.ProjectOnPlane(screen.Rest,Vector3.up)+screen.Outward*1.05f;
-  if(!screen.SelectRecord("BOOK_04"))Debug.LogWarning("Using default catalogue record");
-  Array.Resize(ref shelf,shelf.Length+1);
-  shelf[shelf.Length-1]=screen;
+  if(!example||!office){Debug.LogWarning("Missing office display template");return;}
+  var original=office.transform;
+  Attach("银色球形电视 · 马蹄桌 · 01",3,original.InverseTransformPoint(example.Rest),"BOOK_04");
+  Attach("黑漆球形电视 · 马蹄桌 · 02",4,new Vector3(0,.6144f,-.4579f),"BOOK_06");
+  void Attach(string name,int order,Vector3 center,string book){
+   var body=GameObject.Find(name);
+   if(!body||body.GetComponentInChildren<ShelfVolume>())return;
+   var target=body.transform;
+   var facing=Quaternion.Inverse(original.rotation)*example.transform.rotation;
+   var screen=Instantiate(example,target.TransformPoint(center),target.rotation*facing,target);
+   screen.name=order==3?"Table_Reader":"Black_Table_Reader";
+   screen.transform.localScale=Vector3.one*(example.transform.lossyScale.x/original.lossyScale.x);
+   if(order==4){
+    using var input=new System.IO.BinaryReader(System.IO.File.OpenRead(CastFile("BlackDisplay.bytes")));
+    if(input.ReadInt32()!=0x31545243)throw new System.IO.InvalidDataException("Black table screen");
+    var pts=new Vector3[input.ReadInt32()];var uv=new Vector2[pts.Length];
+    var faces=new int[input.ReadInt32()];
+    for(int i=0;i<pts.Length;i++){
+     pts[i]=new Vector3(input.ReadSingle(),input.ReadSingle(),input.ReadSingle());
+     uv[i]=new Vector2(input.ReadSingle(),input.ReadSingle());
+    }
+    for(int i=0;i<faces.Length;i++)faces[i]=input.ReadUInt16();
+    var mesh=new Mesh{name="黑漆球机 · 弧面目录",vertices=pts,uv=uv,triangles=faces};
+    mesh.RecalculateNormals();owned.Add(mesh);
+    screen.GetComponent<MeshFilter>().sharedMesh=mesh;
+    screen.transform.localScale=Vector3.one;
+   }
+   screen.order=order;
+   screen.visit=Vector3.ProjectOnPlane(screen.Rest,Vector3.up)+screen.Outward*1.05f;
+   screen.bookId=book;
+   Array.Resize(ref shelf,shelf.Length+1);
+   shelf[shelf.Length-1]=screen;
+  }
  }
  public bool HasBookPrompt=>!Open && (focus||artwork||atReceipt);
  // Screen framing uses the unzoomed lens for all thresholds, so changing FOV
@@ -199,11 +218,13 @@ public sealed partial class GalleryReader:MonoBehaviour {
        target<eye.fieldOfView?.17f:.12f,170f,Mathf.Min(Time.unscaledDeltaTime,.05f));
   if(target==natural&&Mathf.Abs(eye.fieldOfView-natural)<.03f)RestoreLens();
  }
- void OnDisable(){LeavePress();RestoreLens();if(Open)Close(false);}
+ void OnDisable(){EndQuestion();LeaveObject();ReturnToAisle();LeavePress();RestoreLens();if(Open)Close(false);}
  void LateUpdate(){
+  if(asking)PollQuestion();
   if(campaign&&!starting&&story!=null)StepScene();
-  UpdateFocus();FrameScreen();
-  lens.SplitView=atPress;
+  if(silver.Count!=0)ReflectSilver();
+  UpdateFocus();if(examining!=null)FrameObject();else FrameScreen();
+  lens.SplitView=atPress||examining!=null;
   lens.enabled=(Open&&!KeepView) || (entry && entry.NoticeOpen);
   foreach(var s in shelf)if(s)s.Present(s==focus);
   if(mode==Mode.Page)portrait?.Step();

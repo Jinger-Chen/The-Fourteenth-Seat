@@ -78,6 +78,7 @@ public sealed class LibraryWalker : MonoBehaviour
 
     public bool IsReady => ready;
     public float FloorHeight => floorHeight;
+    private float WalkingEye => reader ? reader.HearingSightline(groundPosition,ViewEyeHeight) : ViewEyeHeight;
     internal float ViewEyeHeight => galleryOpening == null ? eyeHeight : galleryOpening.CameraHeight;
     internal bool HudVisible { get => showHud; set => showHud = value; }
 
@@ -212,7 +213,7 @@ public sealed class LibraryWalker : MonoBehaviour
             destination = null;
         }
 
-        eye = Mathf.Lerp(eye, floorHeight + ViewEyeHeight, Mathf.Min(1f, dt * 13f));
+        eye = Mathf.Lerp(eye, floorHeight + WalkingEye, Mathf.Min(1f, dt * 13f));
         ApplyPose();
     }
 
@@ -330,7 +331,7 @@ public sealed class LibraryWalker : MonoBehaviour
 
         groundPosition = position;
         floorHeight = heights[cell] * .001f;
-        eye = floorHeight + ViewEyeHeight;
+        eye = floorHeight + WalkingEye;
         Vector3 direction = rotation * Vector3.forward;
         yaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
         pitch = -Mathf.Asin(Mathf.Clamp(direction.y, -1f, 1f)) * Mathf.Rad2Deg;
@@ -340,7 +341,7 @@ public sealed class LibraryWalker : MonoBehaviour
     }
 
     public bool ShowOffice(int index) => Visit(grid?.waypoints?.pod, index, "办公舱");
-    public bool ShowTable(int index) => Visit(grid?.waypoints?.table, index, "马蹄桌");
+    public bool ShowTable(int index) => Visit(grid?.waypoints?.table, index, "蹄形桌");
 
     public bool ShowCurtain()
     {
@@ -431,7 +432,7 @@ public sealed class LibraryWalker : MonoBehaviour
     {
         float time = Mathf.Min(deltaTime, 0.05f);
         Move(Vector2.ClampMagnitude(point - groundPosition, walkingSpeed * time));
-        eye = Mathf.Lerp(eye, floorHeight + ViewEyeHeight, Mathf.Min(1f, time * 13f));
+        eye = Mathf.Lerp(eye, floorHeight + WalkingEye, Mathf.Min(1f, time * 13f));
         ApplyPose();
         return (point - groundPosition).sqrMagnitude < 0.000004f;
     }

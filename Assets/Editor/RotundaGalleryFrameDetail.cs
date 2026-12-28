@@ -170,7 +170,7 @@ public static partial class RotundaAuthor
                 GalleryPicture picture = pictures[i];
                 Vector3 center = picture.Center;
                 Vector3 halfWidth = picture.Right * picture.Width, halfHeight = picture.Up * picture.Height;
-                AddQuad(picturePoints, pictureFaces[artwork[i]], center - halfWidth - halfHeight,
+                PearlArch.AddQuad(picturePoints, pictureFaces[artwork[i]], center - halfWidth - halfHeight,
                     center + halfWidth - halfHeight, center + halfWidth + halfHeight, center - halfWidth + halfHeight);
                 // The profile's right vector points left when viewed from the aisle.
                 pictureUv.AddRange(new[] { Vector2.right, Vector2.zero, Vector2.up, Vector2.one });
@@ -425,7 +425,7 @@ public static partial class RotundaAuthor
             for (int i = 0; i < outside.Length; ++i)
             {
                 int j = (i + 1) % outside.Length;
-                AddQuad(points, faces[material], At(outside[i], depthOut), At(outside[j], depthOut),
+                PearlArch.AddQuad(points, faces[material], At(outside[i], depthOut), At(outside[j], depthOut),
                         At(inside[j], depthIn), At(inside[i], depthIn));
             }
         }

@@ -21,7 +21,7 @@ public sealed partial class GalleryReader
     bool freshEvidence;
     string noticeLine;
     static void ResetStory(){
-        story=null;horseSource=yahooSource=null;arrived=false;saveError=null;
+        liftCase=-1;story=null;horseSource=yahooSource=null;arrived=false;saveError=null;
         campaign=!Tour&&!Environment.GetCommandLineArgs().Any(a=>a.EndsWith("-qa")||a.EndsWith("-film")||
             a=="-return-slip"||a=="-gallery-seats"||a=="-verify-walkthrough"||a=="-walk-only"||a=="-lift-look");
     }
@@ -86,9 +86,66 @@ public sealed partial class GalleryReader
         if(Room==Chamber&&story.Id=="final"&&story.Stage=="challenge")ReturnToVote();
         else if(story.Stage=="end")Talk("ending"+Array.IndexOf(VisitorStory.Endings,story.S.endingType));
     }
+    // The tabletop is outside the walkable grid. Only borrow the camera
+    // during the residency hearing, keeping the aisle location for the return.
+    bool onTable;
+    Vector3 aislePosition;
+    Quaternion aisleRotation;
+    void StandAtCentre(){
+        if(onTable)return;
+        onTable=true;aislePosition=transform.position;aisleRotation=transform.rotation;
+        transform.position=TableCentre+Vector3.up*walker.ViewEyeHeight;
+        transform.LookAt(new Vector3(0,1.34f,5.12f));
+    }
+    void ReturnToAisle(){
+        if(!onTable)return;
+        onTable=false;transform.SetPositionAndRotation(aislePosition,aisleRotation);
+    }
+    // View the actual shelf object from just inside the lip of its own shelf.
+    // No copy of the model, no evidence and no change to the walking grid.
+    VisitPoint examining;
+    Vector3 beforeLook;
+    Quaternion beforeTurn;
+    float beforeAngle,beforeClip;
+    void Examine(VisitPoint p){
+        RestoreLens();
+        examining=p;
+        beforeLook=transform.position;beforeTurn=transform.rotation;
+        beforeAngle=eye.fieldOfView;beforeClip=eye.nearClipPlane;
+        var inward=-Vector3.ProjectOnPlane(p.pos,Vector3.up).normalized;
+        float distance=.57f;
+        if(p.pos.y<1.1f){
+            inward=Vector3.ProjectOnPlane(beforeLook-p.pos,Vector3.up).normalized;
+            distance=p.bounds.extents.magnitude+.48f;
+        }
+        // The diagonal rib between adjacent bays cuts across a radial view.
+        bool corner=p.key.StartsWith("cups")||p.key.StartsWith("voice");
+        if(corner)inward=Quaternion.Euler(0,p.key.StartsWith("cups")?-9:7,0)*inward;
+        float rise=p.pos.y<1.1f?.39f:p.key.StartsWith("cups")?.19f:.044f;
+        transform.position=p.pos+inward*distance+Vector3.up*rise;
+        transform.LookAt(p.pos-(p.key.StartsWith("pot")?Vector3.up*.094f:Vector3.zero));
+        eye.nearClipPlane=corner?.389f:.015f;
+        FrameObject();
+        Talk(p.key);
+    }
+    void FrameObject(){
+        float size=Mathf.Max(.17f,examining.bounds.extents.magnitude*1.32f);
+        if(examining.key.StartsWith("pot")||examining.key.StartsWith("cups"))size=.26f;
+        float range=Vector3.Distance(transform.position,examining.pos);
+        eye.fieldOfView=2*Mathf.Rad2Deg*Mathf.Atan(size/range*Screen.height/(900*DesignScale));
+        eye.ResetProjectionMatrix();
+        var matrix=eye.projectionMatrix;
+        matrix.m02=655*DesignScale/Screen.width;
+        eye.projectionMatrix=matrix;
+    }
+    void LeaveObject(){
+        if(examining==null)return;
+        examining=null;
+        transform.SetPositionAndRotation(beforeLook,beforeTurn);
+        eye.nearClipPlane=beforeClip;eye.fieldOfView=beforeAngle;eye.ResetProjectionMatrix();
+    }
     void ReturnToVote(){
-        walker.TryPlace(new Vector3(0,1.62f,-4.94f),Quaternion.identity);
-        walker.FacePoint(new Vector3(0,1.34f,5.12f));
+        StandAtCentre();
         Talk("final");
     }
     void OnCollect(string key){
@@ -97,6 +154,8 @@ public sealed partial class GalleryReader
     }
     void ReleaseStory(){
         if(story!=null&&story.Collected==OnCollect)story.Collected=null;
+        foreach(var pair in skyPaint)if(pair.Key&&pair.Key.sharedMesh!=pair.Value)Destroy(pair.Key.sharedMesh);
+        skyPaint.Clear();
         if(motor)motor.Stop();
         if(pages)pages.Stop();
         foreach(var obj in owned)if(obj)Destroy(obj);
@@ -113,7 +172,7 @@ public sealed partial class GalleryReader
         story.Open(key);journal=false;BeginPanel();
     }
     void FinishPanel(){
-        CancelSigning();LeavePress();
+        EndQuestion();CancelSigning();LeavePress();LeaveObject();ReturnToAisle();
         if(RestoreJournal())return;
         if(story.Stage=="end"&&journal){Talk("question");return;}
         story.Close();journal=false;Close();
@@ -142,6 +201,7 @@ public sealed partial class GalleryReader
             story.S.lastRoom=Hall;SaveStory();FinishPanel();arrived=false;Transfer(Hall);return;
         }
         if(prev!=story.Stage||action=="permit")SyncStops();
+        if(onTable&&story.Stage!="hearing3"&&story.Stage!="challenge")ReturnToAisle();
 
         if(story.Id==""){
             FinishPanel();
@@ -151,27 +211,29 @@ public sealed partial class GalleryReader
         BeginPanel();
     }
     void UseStop(VisitPoint p){
+        if(!string.IsNullOrEmpty(p.prop)){Examine(p);return;}
         switch(p.key){
             case "host":Talk(story.Host(Room==Hall));break;
             case "desk":
                 if(story.Council=="hearing2"||story.Stage=="invest2"){
                     walker.TryPlace(new Vector3(1.11f,1.62f,-5.68f),Quaternion.identity);
-                    walker.FacePoint(new Vector3(.16f,1.20f*YahooScale,-4.78f));
+                    walker.FacePoint(At("y07").pos);
+                }else if(story.Council=="hearing3"||story.Council=="challenge"){
+                    StandAtCentre();
                 }else if(story.Council!="table"){
                     walker.TryPlace(new Vector3(0,1.62f,-4.94f),Quaternion.identity);
                     walker.FacePoint(new Vector3(0,1.34f,5.12f));
                 }
                 Talk(story.Council);break;
             case "y07":
-                if(Vector3.Distance(transform.position,p.pos)<1.27f||transform.position.z< -6.77f)
-                    walker.TryPlace(new Vector3(1.11f,1.62f,-5.68f),Quaternion.identity);
-                walker.FacePoint(new Vector3(0,1.17f*YahooScale,-4.94f));Talk(story.Has("E06")?"wait":"paper");break;
+                walker.FacePoint(p.pos);
+                Talk(story.Has("E06")?"wait":"paper");break;
             case "y09":walker.FacePoint(new Vector3(-2.18f,1.18f*YahooScale,22.14f));Talk(story.Stage=="stay"?"lastShift":"cleaner");break;
             case "clerk":Talk(story.IsLabor?"clerk":"clerkEarly");break;
             case "station":Talk(story.StationNode);break;
             case "gate":Talk(story.GateNode);break;
             case "passSign":Talk(story.PassSign);break;
-            case "exit":Talk(story.Stage=="leave"?"exit":"dome");break;
+            case "exit":Talk("exit");break;
             case "notice":ReadDocument(story.IsLabor?"E07":"E01");break;
             default:
                 if(story.Docs.ContainsKey(p.key))ReadDocument(p.key);

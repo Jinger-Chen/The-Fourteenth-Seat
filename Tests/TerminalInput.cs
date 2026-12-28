@@ -36,7 +36,7 @@ public sealed partial class GalleryReader {
         yield return null;yield return null;
         if(Room!=Hall)yield break;
         taskUntil=0;noticeUntil=0;
-        if(shelf.Length!=4)throw new Exception("Missing screen");
+        if(shelf.Length!=5)throw new Exception("Missing screen");
         foreach(var s in shelf){
             if(!Visit(s.order)||focus!=s)throw new Exception("focus "+s.name);
             string initial=s.bookId;

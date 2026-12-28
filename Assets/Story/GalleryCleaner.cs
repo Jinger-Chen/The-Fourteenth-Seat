@@ -178,11 +178,39 @@ public sealed partial class GalleryReader
         MoveCleaner(false,false,0,0);
     }
 
+    // Duplicate the same canister, fittings, grip and shoe used by Y-09.
+    // The hose is generated once in the parked position, not shared with the moving hand.
+    Transform ParkCleaner(Vector3 floor){
+        var sled=Instantiate(canister,canister.parent);
+        sled.name="西廊工位 · 公共清洁装置";
+        Vector3 delta=floor+Vector3.up*.002f-canister.position;
+        sled.position=canister.position+delta;
+        var shoe=Instantiate(nozzle,nozzle.parent);
+        var grip=Instantiate(wand,wand.parent);
+        grip.position=shoe.position=parkedJoint+delta;
+        grip.up=AtHeight(parkedOffset).normalized;
+        shoe.rotation=Quaternion.Euler(0,-11,0);
+        var pipe=new Mesh{name="西廊 · 收拢的软管"};owned.Add(pipe);
+        new CorrugatedHose(pipe).Route(hoseOutlet.position,-canister.right,
+            parkedJoint+grip.up*(WandLength+.082f),grip.up);
+        var loop=Group("西廊 · 软管",delta);
+        loop.gameObject.AddComponent<MeshFilter>().sharedMesh=pipe;
+        var renderer=loop.gameObject.AddComponent<MeshRenderer>();
+        renderer.sharedMaterial=canister.GetComponent<MeshRenderer>().sharedMaterials[2];
+        renderer.shadowCastingMode=ShadowCastingMode.Off;
+        foreach(var item in new[]{shoe,grip,loop})item.SetParent(sled,true);
+        return sled;
+    }
     // Only the stationary sled blocks walking. Let the player step over the hose.
-    float SledDistanceSq(Vector2 p){
-        Vector3 local=canister.InverseTransformPoint(new Vector3(p.x,0,p.y));
-        float dx=local.x-Mathf.Clamp(local.x,-.295f,.295f),dz=local.z-.068f;
-        return dx*dx+dz*dz;
+    static bool BlocksSled(Transform sled,Vector2 from,Vector2 to){
+        if(!sled)return false;
+        float DistanceSq(Vector2 p){
+            Vector3 local=sled.InverseTransformPoint(new Vector3(p.x,0,p.y));
+            float dx=local.x-Mathf.Clamp(local.x,-.295f,.295f),dz=local.z-.068f;
+            return dx*dx+dz*dz;
+        }
+        float d=DistanceSq(to);
+        return d<.32f*.32f&&d<DistanceSq(from);
     }
     static Vector3 AtHeight(Vector3 horizontal){
         horizontal.y=Mathf.Sqrt(Mathf.Max(0,WandLength*WandLength-horizontal.sqrMagnitude));

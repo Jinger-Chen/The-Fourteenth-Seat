@@ -1,0 +1,28 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+focus Office_3 BOOK_01 at (1.84, 0.80, -5.28) d=1.048582 lens 56 to 26.35934
+PASS Office_3 nine monochrome records, wrap, pointer, reverse, read, back and lens reset
+focus Office_2 BOOK_03 at (-5.44, 0.80, 1.04) d=1.02894 lens 56 to 26.83231
+PASS Office_2 nine monochrome records, wrap, pointer, reverse, read, back and lens reset
+focus Office_1 BOOK_09 at (3.60, 0.80, 4.16) d=1.018319 lens 56 to 27.10152
+image office
+PASS Office_1 nine monochrome records, wrap, pointer, reverse, read, back and lens reset
+focus Table_Reader BOOK_04 at (-1.81, 0.80, 4.62) d=1.152649 lens 56 to 32.8321
+image silver
+image BOOK_04-record
+image BOOK_05-record
+image BOOK_06-record
+image BOOK_07-record
+image BOOK_08-record
+image BOOK_09-record
+image BOOK_01-record
+image BOOK_02-record
+image BOOK_03-record
+image table-next
+image table-reading
+PASS Table_Reader nine monochrome records, wrap, pointer, reverse, read, back and lens reset
+focus Black_Table_Reader BOOK_06 at (-3.01, 0.80, -3.72) d=1.126095 lens 56 to 24.36317
+image black
+image black-reading
+PASS Black_Table_Reader nine monochrome records, wrap, pointer, reverse, read, back and lens reset
+PASS all five terminals

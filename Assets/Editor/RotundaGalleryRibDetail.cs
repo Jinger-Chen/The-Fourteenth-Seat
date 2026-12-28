@@ -145,7 +145,7 @@ public static partial class RotundaAuthor
             for (int i = 1; i < profile.Length; ++i)
             {
                 int material = i >= 3 && i <= 6 ? 1 : 0;
-                AddQuad(vertices, faces[material], At(a, profile[i - 1]), At(b, profile[i - 1]),
+                PearlArch.AddQuad(vertices, faces[material], At(a, profile[i - 1]), At(b, profile[i - 1]),
                     At(b, profile[i]), At(a, profile[i]));
             }
         }

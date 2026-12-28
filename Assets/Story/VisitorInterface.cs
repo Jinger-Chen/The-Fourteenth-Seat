@@ -105,10 +105,10 @@ public sealed partial class GalleryReader
     string RowText(string key){
         switch(key){
             case "task":return story.Task+"\n\n"+Room+"　"+Inventory+"\n\n"+Assistance()+(saveError!=null?"\n"+saveError:"");
-            case "controls":return "方向键　行走　　 Shift　快走\n鼠标　观察　　 单击　锁定视角\nX　交谈　　 Y　阅读与查看\nA　确认选项　　 B　返回　　 E　过门\nTab　档案　　 J　任务与方向\n\n电梯口 E 观景，F 直达。舱内看向空处长按 E 跳过。L 切换书画语言。审议时上下选层、左右旋转。按住马蹄印或 A 签署，提交后自动保存。";
+            case "controls":return "方向键　行走　　 Shift　快走\n鼠标　观察　　 单击　锁定视角\nX　交谈　　 Y　阅读与查看\nQ　自由提问　　 回车　发送　　 Esc　返回\nA　确认选项　　 B　返回　　 E　过门\nTab　档案　　 J　任务与方向\n\n电梯口 E 观景，F 直达。舱内看向空处长按 E 跳过。L 切换书画语言。审议时上下选层、左右旋转。按住蹄印或 A 签署，提交后自动保存。";
             case "restart":return "从穹顶大厅开始新的一次访问。确认前不会清空当前进度。";
             case "ending":return "重看最后的字幕，或回到居留审议。";
-            case "signed":return story.S.signedCaseRecord;
+            case "signed":return story.SignedText;
         }
         if(story.Docs.TryGetValue(key,out var d))return story.DocText(key);
         if(catalog.TryGetValue(key,out var b))return b.zh.credit+"\n"+b.zh.zone+"\n\n"+b.zh.pages[0].text;
@@ -127,7 +127,8 @@ public sealed partial class GalleryReader
         if(k=="task"||k=="controls"||k=="signed")FinishPanel();
     }
     void HandlePanel(){
-        if(openedOn==Time.frameCount||LockedBeat)return;
+        if(openedOn==Time.frameCount||LockedBeat||asking)return;
+        if(CanQuestion&&Key(KeyCode.Q)){BeginQuestion();return;}
         if(Key(KeyCode.B)||Key(KeyCode.Escape)||Key(KeyCode.Tab)){
             BackPanel();return;
         }
@@ -168,25 +169,25 @@ public sealed partial class GalleryReader
         if(k=="end")return "在行程中重看结局，可以返回最后的选择。";
         if(Room==Chamber){
             if(k=="invite"||k=="notice"||k=="stay"||k=="leave"||k=="welcome"||k=="dock")return "背对圆桌，乘电梯回画廊。";
-            if(k=="invest1"&&!(story.Has("E02")&&story.Has("E03"))||k=="weight"&&!story.Has("E03"))return "乘电梯回画廊。沿主廊走，留意两把斑马纹扶手椅上的白书。";
-            if(k=="invest2"&&!story.Has("E07"))return "可以先看向 Y-07，再乘电梯回画廊。公示架在珠帘附近。";
+            if(k=="invest1"&&!(story.Has("E02")&&story.Has("E03"))||k=="weight"&&!story.Has("E03"))return "乘电梯回画廊。沿主廊走，留意两把黑白条纹扶手椅上的白书。";
+            if(k=="invest2"&&!story.Has("E07"))return "可以先抬头看向桌心的 Y-07，再乘电梯回画廊。公示架在珠帘附近。";
             return "走向圆桌，面向桌面按 "+StopKey(At("desk"))+"。"+
-                (k=="invest2"?"往后退一步，可以在记录席和 Y-07 之间切换视线。":"");
+                (k=="invest2"?"抬头看桌心的 Y-07，低头看桌沿的审议器。":"");
         }
-        if(Room==Hall)return k=="leave"?"从珠帘向大厅对侧直走，靠近南端。":k=="welcome"||k=="dock"||k=="notice"?"主人马在珠帘右侧。":"主廊在珠帘另一侧。";
+        if(Room==Hall)return k=="leave"?"从珠帘向大厅对侧直走，靠近南端。":k=="welcome"||k=="dock"||k=="notice"?"慧骃屋主在珠帘右侧。":"主廊在珠帘另一侧。";
         if(k=="invest2"||k=="challenge"){
             if(story.Has("E10"))return "回执已收录 · "+story.ExhibitStatus("E10")+"。";
             if(story.WestLead=="E10")return "回执放在写字柜前的踏垫上方。";
-            if(story.WestLead=="clerk")return "向写字柜旁穿绿色外套的灰马按 X，询问调配情况。";
-            if(story.WestLead=="E09")return "看写字柜旁的斑马纹扶手椅，对着白书按 Y。";
-            return "主廊两把斑马纹椅对面是西廊。那里有人在清洁。";
+            if(story.WestLead=="clerk")return "向写字柜旁穿绿色外套的灰色慧骃按 X，询问调配情况。";
+            if(story.WestLead=="E09")return "看写字柜旁的黑白条纹扶手椅，对着白书按 Y。";
+            return "主廊两把黑白条纹椅对面是西廊。那里有位耶胡在清扫。";
         }
         if((k=="invest1"&&!story.HasPortPair)||(k=="weight"&&!story.Has("E03")))
-            return "主廊两把斑马纹扶手椅上各有一本白书。靠近后按 Y。";
-        if(k=="stay")return "从电梯往珠帘走，在两把斑马纹椅前右转。";
-        if(k=="invite")return "从电梯往珠帘方向走，留意戴侦探帽、系蓝领带的主人马。";
+            return "主廊两把黑白条纹扶手椅上各有一本白书。靠近后按 Y。";
+        if(k=="stay")return "从电梯往珠帘走，在两把黑白条纹椅前右转。";
+        if(k=="invite")return "从电梯往珠帘方向走，留意戴侦探帽、系蓝领带的慧骃屋主。";
         if(k=="notice"||k=="leave"||k=="welcome"||k=="dock")return "沿主廊走到珠帘，穿过去就是穹顶大厅。";
-        return "电梯和珠帘位于主廊两端，马蹄桌在两把斑马纹椅的北侧。";
+        return "电梯和珠帘位于主廊两端，蹄形桌在两把黑白条纹椅的北侧。";
     }
     string Direction(){
         var k=story.Stage;string dest=null;
@@ -232,12 +233,12 @@ public sealed partial class GalleryReader
         if(Time.unscaledTime<taskUntil&&story.Stage!="end"){
             string task=story.Task;
             if(Room==Arcade&&story.Stage=="invest2"&&!story.Has("E07"))task="在珠帘旁的公示架按 Y，查阅离岗公示。";
-            if(Room==Hall&&story.Stage=="leave")task="到书库南端的金色门牌前，按 X 确认离开。";
+            if(Room==Hall&&story.Stage=="leave")task="到书库南端的银色门牌前，按 X 确认离开。";
             if(Room==Chamber&&story.Stage=="weight"&&story.Has("E03"))task="清单已在手里，按 X 出示货物重量清单。";
             if(Room==Chamber&&story.Stage=="invest1"&&story.HasPortPair)task="在桌前按 X，分别出示维修登记册和重量清单。";
             else if(Room==Chamber&&story.Stage=="invest2"&&story.Has("E07"))task="按 X 进入第十四席，选择要入卷的材料。也可以继续调查。";
             else if(Room==Chamber&&story.Stage=="hearing1")task="走向圆桌，按 X 听取港口管理者的陈述。";
-            else if(Room==Chamber&&story.Stage=="hearing3")task="到圆桌前，站在 Y-07 先前站过的位置。";
+            else if(Room==Chamber&&story.Stage=="hearing3")task="靠近桌沿按 X，站到 Y-07 先前所在的桌面中央。";
             WalkLine(task,55*k,23);
             WalkLine(Direction(),92*k,20);
         }
@@ -269,7 +270,7 @@ public sealed partial class GalleryReader
         var m=GUI.matrix;GUI.matrix=Matrix4x4.identity;GUI.Label(r,text,style);GUI.matrix=m;
     }
     void PaintPanel(){
-        var ev=Event.current;if(ev.type!=EventType.MouseDown&&ev.type!=EventType.Repaint)return;
+        var ev=Event.current;if(!asking&&ev.type!=EventType.MouseDown&&ev.type!=EventType.Repaint)return;
         var m=GUI.matrix;var c=GUI.color;var depth=GUI.depth;
         float k=DesignScale;var mid=new Vector2(Screen.width*.5f,Screen.height*.5f);
         mouse=(ev.mousePosition-mid)/k;
@@ -280,7 +281,7 @@ public sealed partial class GalleryReader
             return;
         }
         GUI.matrix=Matrix4x4.TRS(mid,Quaternion.identity,new Vector3(k,k,1));
-        try{if(atPress)PaintPress();else if(journal)PaintJournal();else PaintConversation();}
+        try{if(asking)PaintQuestion();else if(atPress)PaintPress();else if(journal)PaintJournal();else PaintConversation();}
         finally{GUI.matrix=m;GUI.depth=depth;GUI.color=c;}
     }
     // Leave the camera untouched while actors are communicating with gestures.
@@ -344,19 +345,23 @@ public sealed partial class GalleryReader
         bool viewSlip=story.Id=="@E10"&&receipt;
         bool viewSketch=story.Id=="@E06";
         bool loft=story.Id.StartsWith("@L");
-        bool side=viewSlip||viewSketch||loft;
+        bool side=viewSlip||viewSketch||loft||examining!=null;
+        if(examining!=null){
+            float topEdge=-Screen.height*.5f/DesignScale,right=Screen.width*.5f/DesignScale;
+            lens.DrawGlass(new R(0,topEdge,right,-2*topEdge),.5f);
+        }
         bool doc=loft||story.Id.StartsWith("@E")||story.Id.StartsWith("@N")||story.Id=="archive"||story.Id=="sign"||story.Id=="petition";
         int n=story.Options.Count;
-        int size=doc?25:ending?37:30;
-        float w=side?615:doc?885:978;
-        float textHeight=Mathf.Clamp(Measure(story.Body,w,size),70,doc?420:184);
+        int size=doc||examining!=null?25:ending?37:30;
+        float w=examining!=null?562:side?615:doc?885:978;
+        float textHeight=Mathf.Clamp(Measure(story.Body,w,size),70,doc||examining!=null?420:184);
         float row=n>5?46:58;
         float header=60;
         float space=35;
         bool evidence=story.Id=="@fault"||story.Id=="@weight";
         float total=header+textHeight+space+n*row+(evidence&&n>1?155:0);
         float top=-total*.5f-18;
-        float x=side?15:-w*.5f;
+        float x=examining!=null?64:side?15:-w*.5f;
         if(viewSlip&&Event.current.type==EventType.Repaint)
             receipt.DrawWriting(new R(-645,-186,594,396));
         if(viewSketch&&Event.current.type==EventType.Repaint)Sketch();
@@ -405,6 +410,10 @@ public sealed partial class GalleryReader
             string help=story.Id=="opinion"&&cursorIndex<0?"上下键选择或点击选项　　 A　确认　　 B　返回":
                 story.Id=="sign"?"上下键　选择　　 长按签署　　 B　修改意见":"上下键　选择　　　 A　确认　　　 B　返回";
             Write(help,x,FooterY,w,20,false,A.MiddleCenter);
+            if(CanQuestion){
+                Write("Q　自由提问",310,FooterY,179,21,false,A.MiddleRight);
+                if(Click(new R(317,FooterY-28,179,56))){BeginQuestion();return;}
+            }
             if(Click(new R(x+w*.5f+77,FooterY-28,190,56)))BackPanel();
         }
     }

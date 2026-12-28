@@ -8,7 +8,8 @@ public sealed partial class GalleryReader
 {
     #pragma warning disable CS0649 // Deserialized from places.json
     [Serializable] sealed class VisitPoint {
-        public string key,label;
+        public string key,label,prop;
+        [NonSerialized] public Bounds bounds;
         public float x,y,z,reach;
         public Vector3 pos=>new Vector3(x,y,z);
     }
@@ -22,14 +23,22 @@ public sealed partial class GalleryReader
     readonly Dictionary<string,GameObject> displays=new Dictionary<string,GameObject>();
     readonly Dictionary<string,Material> finishes=new Dictionary<string,Material>();
     Transform attendant,worker,visitor,slipInHand,stamp,folder,seatPlate,southDoor;
+    static readonly Vector3 TableCentre=new Vector3(0,.901f,0);
     Vector3 workerBase;
     Mesh poseMesh;
     Vector3[] restPose,pose;
     float headAngle,armAngle,turnAngle;
     Transform[] members;
     Quaternion[] seating;
+    // Only raise the approach to a live hearing. The regular low camera
+    // otherwise lines the witness up exactly behind the three silver rings.
+    internal float HearingSightline(Vector2 where,float basis){
+        if(!visitor||!visitor.gameObject.activeInHierarchy)return basis;
+        return Mathf.Lerp(basis,Mathf.Max(basis,1.55f),Mathf.SmoothStep(0,1,Mathf.InverseLerp(8.6f,6.1f,where.magnitude)));
+    }
     bool CanUse(string key){
         switch(key){
+            case "exit":return story.Stage=="leave";
             case "notice":return story.IsLabor||story.PortFiles;
             case "E02":case "E03":case "E04":return story.PortFiles;
             case "E09":case "E10":return story.IsLabor;
@@ -75,11 +84,6 @@ public sealed partial class GalleryReader
             }
             Vector3 d=p.pos-transform.position;
             // The supervisor stands behind the bar. Keep an approach from either side.
-            if(p.key=="station"&&workSign){
-                var tag=workSign.transform.position-transform.position;
-                if(tag.sqrMagnitude<=p.reach*p.reach&&Vector3.Dot(tag.normalized,transform.forward)>
-                    Vector3.Dot(d.normalized,transform.forward))d=tag;
-            }
             if(p.key=="gate" && gateManager){
                 var chest=gateManager.position+Vector3.up*p.y-transform.position;
                 if(chest.sqrMagnitude<=p.reach*p.reach &&
@@ -88,8 +92,11 @@ public sealed partial class GalleryReader
             }
             if(d.sqrMagnitude>p.reach*p.reach||d.sqrMagnitude<.02f)continue;
             var a=Vector3.Dot(d.normalized,transform.forward);
-            if(p.key=="y07"&&story.Stage=="invest2"&&d.magnitude<2.28f)a+=.025f;
-            if(p.key=="desk"&&story.Stage=="invest2"&&story.Has("E07")&&d.magnitude>2.36f)a+=.032f;
+            if(!string.IsNullOrEmpty(p.prop) && (a<.977f||walker.FloorHeight>.25f))continue;
+            // At this distance the sight lines to the witness and the press
+            // are very close. Do not bias the press past a direct hit on Y-07.
+            if(p.key=="y07"&&(a<.987f||transform.forward.y<.012f))continue;
+
             if(a<=best)continue;
             best=a;point=p;
         }
@@ -104,14 +111,11 @@ public sealed partial class GalleryReader
             }
             return true;
         }
-        if(canister){
-            float nearSled=SledDistanceSq(to);
-            if(nearSled<.32f*.32f&&nearSled<SledDistanceSq(from))return true;
-        }
+        if(BlocksSled(canister,from,to)||BlocksSled(cart,from,to))return true;
         foreach(var t in posts){
             if(!t||!t.gameObject.activeInHierarchy)continue;
             var p=new Vector2(t.position.x,t.position.z);
-            float radius=t==cart?.65f:t==visitor?.42f:(t==attendant||t==gateManager)?.52f:.32f;
+            float radius=t==visitor?.42f:(t==attendant||t==gateManager)?.52f:.32f;
             if((to-p).sqrMagnitude<radius*radius&&(to-p).sqrMagnitude<(from-p).sqrMagnitude)return true;
         }
         return false;
@@ -202,16 +206,13 @@ public sealed partial class GalleryReader
         var hit=row.TransformPoint(new Vector3(middle,.14f,0));
         p.x=hit.x;p.y=hit.y;p.z=hit.z;
     }
-    // Both plates face the approach. They add no collision or interaction target.
-    Transform BrassPlate(string title,Vector3 center,float yaw,float width){
+    // One silver inset on the exit, attached to its door leaf group.
+    Transform SilverPlate(string title,Vector3 center,float yaw,float width){
         var root=Group(title,center,yaw);
-        Part(root,"包边",Vector3.zero,new Vector3(width,width*.39f,.035f),"EAC17C");
-        Part(root,"底釉",new Vector3(0,0,.019f),new Vector3(width*.954f,width*.346f,.007f),"182832");
-        for(int i=-1;i<=1;i+=2){
-            var pin=Part(root,"铜钉",new Vector3(i*width*.396f,0,.024f),new Vector3(width*.032f,width*.032f,.005f),"F4CD85");
-            pin.localRotation=Quaternion.Euler(0,0,45);
-        }
-        PrintOn(root,title,new Vector3(0,0,.027f),width*.64f,width*.189f).color=new Color(1f,.88f,.65f);
+        var face=Part(root,"银面",Vector3.zero,new Vector3(width,width*.34f,.02f),"BCC6D0");
+        var m=new Material(face.GetComponent<MeshRenderer>().sharedMaterial){mainTexture=SilverWindows()};
+        owned.Add(m);m.SetFloat("_Metal",.54f);face.GetComponent<MeshRenderer>().sharedMaterial=m;
+        PrintOn(root,title,new Vector3(0,0,.011f),width*.64f,width*.186f).color=new Color(.07f,.095f,.14f);
         return root;
     }
     void BuildSouthDoor(Vector3 center){
@@ -232,10 +233,20 @@ public sealed partial class GalleryReader
         stops=Room==Hall?list.hall:Room==Arcade?list.arcade:list.chamber;
         foreach(var g in list.writing)letterforms[g.id]=g.segments;
         if(Room==Hall){
-            foreach(var p in stops)if(story.IsLoft(p.key))LoftCopy(p);
+            foreach(var p in stops){
+                if(story.IsLoft(p.key))LoftCopy(p);
+                if(string.IsNullOrEmpty(p.prop))continue;
+                var go=GameObject.Find(p.prop);
+                var surface=go?go.GetComponent<MeshRenderer>():null;
+                if(go&&(!surface||!surface.enabled))surface=Array.Find(go.GetComponentsInChildren<MeshRenderer>(),r=>r.enabled);
+                if(!surface){p.reach=0;continue;}
+                p.bounds=surface.bounds;
+                var centre=p.bounds.center;
+                p.x=centre.x;p.y=centre.y;p.z=centre.z;
+            }
             var exit=At("exit");
             BuildSouthDoor(exit.pos);
-            BrassPlate("南 门",exit.pos+Vector3.forward*.046f,0,.56f);
+            SilverPlate("南 门",exit.pos+Vector3.forward*.046f,0,.56f).SetParent(southDoor,true);
             attendant=Horse(Role.Host,"主人马",new Vector3(.96f,.003f,5.43f),204);
         }else if(Room==Arcade){
             var horse=GameObject.Find("橄榄西装马 · 静置角色");
@@ -261,14 +272,16 @@ public sealed partial class GalleryReader
             BuildCleaner();
             PrepareCorridor();
         }else if(Room==Chamber){
-            visitor=Actor(yahooSource,"Y-07",new Vector3(0,0,-4.94f),90);
+            visitor=Actor(yahooSource,"Y-07",TableCentre,-90);
             DressYahoo(visitor,YahooForm.Yahoo07Action);
-            At("y07").y*=YahooScale;
+            FloorShade(visitor,Vector3.zero,.74f,.52f);
+            At("y07").y=TableCentre.y+1.24f*YahooScale;
             slipInHand=Part(visitor,"折过的纸",new Vector3(-.36f,1.42f,.05f),new Vector3(.18f,.145f,.014f),"FFFFFF");
             slipInHand.localRotation=Quaternion.Euler(8,68,7);
             BuildPress();
-            seatPlate=BrassPlate("XIV",new Vector3(.77f,1.006f,-3.54f),177,.40f);
-            Part(seatPlate,"底座",new Vector3(0,-.086f,0),new Vector3(.44f,.024f,.109f),"966732");
+            // Inlay the seat number directly in the 58 mm reveal on the south rim.
+            seatPlate=Group("第十四席 · 桌沿银字",new Vector3(0,.834f,-4.166f),180);
+            PrintOn(seatPlate,"XIV",Vector3.zero,.164f,.057f).color=new Color(.83f,.88f,.94f);
             folder=Part(null,"署名档案",new Vector3(.62f,.914f,-3.81f),new Vector3(.36f,.017f,.245f),"FFFFFF");
             Part(folder,"签署线",new Vector3(.1f,.54f,-.29f),new Vector3(.54f,.09f,.02f),"554438");
             stamp=Part(null,"使者徽章",new Vector3(-.48f,.922f,-3.78f),new Vector3(.115f,.018f,.115f),"CAA059",PrimitiveType.Cylinder);
@@ -281,6 +294,7 @@ public sealed partial class GalleryReader
         SyncStops();
     }
     void SyncStops(){
+        SyncLight();
         foreach(var pair in displays)pair.Value.SetActive(CanUse(pair.Key));
         if(Room==Arcade)SyncCorridor();
         if(southDoor)southDoor.gameObject.SetActive(story.Stage=="leave"||story.S.endingType==VisitorStory.Endings[2]);
@@ -331,10 +345,9 @@ public sealed partial class GalleryReader
             bool defer=story.S.verdict==1;
             bool limited=story.Stage=="notice"&&!defer;
             slipInHand.gameObject.SetActive(!story.Has("E06")&&story.Stage!="notice");
-            float yaw=gesture=="point"?245:gesture=="empty"?161:gesture=="give"?Mathf.Atan2(transform.position.z+4.94f,-transform.position.x)*Mathf.Rad2Deg-19:limited?125:90;
-            var place=new Vector3(0,0,-4.94f);
-            if(limited)place.z-=.235f*Mathf.Sin(Mathf.Clamp01((Time.unscaledTime-panelSince)/1.65f)*Mathf.PI);
-            visitor.position=place;
+            float face=Mathf.Atan2(transform.position.z,-transform.position.x)*Mathf.Rad2Deg;
+            float yaw=gesture=="point"?-115:gesture=="empty"?-36:gesture=="give"?face-19:limited?-55:face;
+            visitor.position=TableCentre;
             visitor.rotation=Quaternion.Slerp(visitor.rotation,Quaternion.Euler(0,yaw,0),Time.unscaledDeltaTime*4);
             Pose(gesture=="give"||gesture=="point"||defer?0:limited?22:15,
                  gesture=="point"?-6:gesture=="give"?39:limited?57:32,gesture=="give"?-4:0);
@@ -343,11 +356,11 @@ public sealed partial class GalleryReader
         if(pressRoot)StepPress();
         if(members!=null){
             string speaker=StoryOpen&&!journal?story.Who:"";
-            string seat=speaker=="议事主持者"?"01":speaker=="港口管理者"?"05":speaker=="劳动管理者"?"09":speaker=="议事代表"?"03":"--";
+            string seat=speaker=="议事主持者"?"01":speaker=="港口管理者"?"05":speaker=="劳动管理者"?"09":speaker=="反对居留的律师"?"03":"--";
             for(int i=0;i<members.Length;i++){
                 var target=seating[i];
                 if(members[i].name.StartsWith(seat,StringComparison.Ordinal)){
-                    Vector3 look=transform.position-members[i].position;look.y=0;
+                    Vector3 look=(visitor.gameObject.activeSelf?visitor.position:transform.position)-members[i].position;look.y=0;
                     if(look.sqrMagnitude>.01f)target=Quaternion.RotateTowards(target,Quaternion.LookRotation(look),12);
                 }
                 members[i].rotation=Quaternion.Slerp(members[i].rotation,target,Time.unscaledDeltaTime*4);

@@ -78,7 +78,7 @@ public sealed partial class GalleryReader {
             if(!Read())throw new Exception("read art");
             Back();
             if(!receipt || receipt.GetComponent<MeshRenderer>().sharedMaterials[17]!=BookCloth())throw new Exception("receipt paper");
-            if(!gateSign||!gateReverse||!workSign)throw new Exception("signs");
+            if(!gateSign||!gateReverse||!cart)throw new Exception("signs");
             Record("PASS "+labels.Length+" white labels, art visit, receipt and signs");
             if(BookCloth().GetVector("_Tint")!=Vector4.one)throw new Exception("tint");
             var sheet=GameObject.Find("公示单");

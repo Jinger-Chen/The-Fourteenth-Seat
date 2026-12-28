@@ -36,7 +36,7 @@ public sealed partial class GalleryReader {
         yield return null;yield return null;
         if(Room!=Hall)yield break;
         taskUntil=0;noticeUntil=0;
-        if(shelf.Length!=4)throw new Exception("Missing screen");
+        if(shelf.Length!=5)throw new Exception("Missing screen");
         float natural=eye.fieldOfView;
         foreach(var s in shelf){
             if(!Visit(s.order)||focus!=s)throw new Exception("focus "+s.name);
@@ -58,6 +58,7 @@ public sealed partial class GalleryReader {
             float z=eye.fieldOfView;
             Record("focus "+s.name+" "+initial+" at "+transform.position+" d="+Vector3.Distance(s.Rest,transform.position)+" lens "+natural+" to "+z);
             if(s.order==3)yield return Shot("silver");
+            if(s.order==4)yield return Shot("black");
             if(s.order==0)yield return Shot("office");
             var unique=new HashSet<string>();
             var props=new MaterialPropertyBlock();
@@ -75,6 +76,7 @@ public sealed partial class GalleryReader {
             if(!Browse(-1)||s.bookId!=initial)throw new Exception("reverse");
             if(!ReadAt(new Vector2(Screen.width/2f,Screen.height/2f),false)||current.id!=initial)throw new Exception("open");
             if(s.order==3)yield return Shot("table-reading");
+            if(s.order==4)yield return Shot("black-reading");
             Back();UpdateFocus();
             if(!BrowsingScreen||s.bookId!=initial)throw new Exception("back");
             walker.FacePoint(transform.position+transform.right*2);
@@ -82,7 +84,7 @@ public sealed partial class GalleryReader {
             if(Math.Abs(eye.fieldOfView-natural)>.1f)throw new Exception("lens not restored");
             Record("PASS "+s.name+" nine monochrome records, wrap, pointer, reverse, read, back and lens reset");
         }
-        Record("PASS all four terminals");
+        Record("PASS all five terminals");
         Application.Quit();
     }
 }

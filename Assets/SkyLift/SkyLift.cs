@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 using static UnityEngine.Mathf;
 
 [DisallowMultipleComponent]
-public sealed class SkyLift:MonoBehaviour {
+public sealed partial class SkyLift:MonoBehaviour {
  public const string SceneName="观景电梯";
  [Header("行程 · 单程秒数")]
  [Range(10,90)]public float seconds=27;
@@ -129,7 +129,7 @@ public sealed class SkyLift:MonoBehaviour {
   preparing=requested;requested=false;up=destination=="议事厅";
   qa=Has("-opening-qa");routeTest=Has("-furniture-qa");
   LibraryDoor.IsTransitioning=true;
-  view.GetComponent<GalleryBloom>().SetLook(1.04f,.15f,1.31f);
+  LightCabin();
 
   place=new Vector2(0,-1.785f);pitch=-4;
   Pose(up?1:0,0);
@@ -148,6 +148,7 @@ public sealed class SkyLift:MonoBehaviour {
   if(!focus&&!preparing&&!leaving&&Application.isPlaying)Release();
  }
  void OnDestroy(){
+  ReleaseCabinLight();
   if(!leaving && Cursor.lockState==CursorLockMode.Locked)Release();
   SceneManager.sceneLoaded-=Dock;
  }

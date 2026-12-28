@@ -45,6 +45,37 @@ public sealed class LibraryDoor : MonoBehaviour
         spansCorridor = closesCorridor;
     }
 
+    // Upgrade the wider gallery arch in already published scenes. Rebuilt
+    // scenes use PearlArch at authoring time and allocate no runtime meshes.
+    private System.Collections.Generic.List<Mesh> replacements;
+    private void Awake()
+    {
+        if (!spansCorridor || IsPanelDoor || strands==null || strands.Length!=45) return;
+        replacements=new System.Collections.Generic.List<Mesh>();
+        Material Finish(string label)=>transform.Find(label).GetComponent<MeshRenderer>().sharedMaterial;
+        void Replace(Transform element,Mesh mesh)
+        {
+            replacements.Add(mesh);
+            element.GetComponent<MeshFilter>().sharedMesh=mesh;
+        }
+        PearlArch.Frame(true,Finish("连续圆拱门框"),Finish("外圈旧银凸条"),Finish("内圈香槟金细条"),
+                        Finish("拱口内侧暗面"),Finish("帘后银灰弧边"),
+                        (name,mesh,finish)=>Replace(transform.Find(name),mesh));
+        for(int i=0;i<strands.Length;i++){
+            if(i>=PearlArch.Count){strands[i].gameObject.SetActive(false);continue;}
+            Replace(strands[i],PearlArch.Strand(i,out var position));
+            strands[i].localPosition=position;
+        }
+        System.Array.Resize(ref strands,PearlArch.Count);
+        transform.Find("拱门门槛").localScale=new Vector3(PearlArch.SillWidth,.026f,.32f);
+        walkHalfWidth=PearlArch.SillWidth*.5f-.19f;
+    }
+
+    private void OnDestroy()
+    {
+        if(replacements!=null)foreach(var mesh in replacements)Destroy(mesh);
+    }
+
     public bool CanEnter(LibraryWalker walker)
     {
         if (IsTransitioning || walker == null || !walker.IsReady)

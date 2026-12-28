@@ -72,43 +72,34 @@ public sealed partial class GalleryReader {
         if(Room==Hall){SceneManager.LoadScene(Arcade);yield break;}
         if(Room==Arcade){
             if(stage==1){
-                Require(spare.gameObject.activeSelf&&workmate.gameObject.activeSelf&&story.StationNode=="stationReview","deferred station has two brushes and worker after reload");
+                Require(cart&&workmate.gameObject.activeSelf&&story.StationNode=="stationReview","deferred station has canister and worker after reload");
                 walker.TryPlace(new Vector3(-9.91f,1.62f,20.91f),Quaternion.identity);walker.FacePoint(cart.position+Vector3.up*.60f);
                 yield return Shot("Return");
                 Record("INSTRUMENTS COMPLETE");
                 Application.Quit();yield break;
             }
             story.S.currentChapter=1;story.S.verdict=-1;story.RefreshGallery();SyncStops();
-            Require(tool.gameObject.activeSelf&&!spare.gameObject.activeSelf&&workmate.gameObject.activeSelf,"single brush at work");
-            Require(StoryBlocks(new Vector2(-10,21.9f),new Vector2(-10,22.23f),0),"chassis collision");
+            Require(cart&&workmate.gameObject.activeSelf&&cart.GetComponent<MeshFilter>().sharedMesh==canister.GetComponent<MeshFilter>().sharedMesh,"same canister on both shifts");
+            Require(StoryBlocks(new Vector2(-10,21.9f),new Vector2(-10,22.69f),0),"chassis collision");
             Require(walker.TryPlace(new Vector3(-9.85f,1.62f,21.5f),Quaternion.identity),"reach station");
             walker.FacePoint(At("station").pos);UpdateFocus();
-            Require(point?.key=="station"&&StopKey(point)==KeyCode.Y,"Y for trolley");
+            Require(point?.key=="station"&&StopKey(point)==KeyCode.Y,"Y for west vacuum");
             UseStop(point);Require(story.Id=="stationBusy","station text");FinishPanel();
             taskUntil=noticeUntil=0;
-            walker.TryPlace(new Vector3(-9.8f,1.62f,20.86f),Quaternion.identity);
-            walker.FacePoint(cart.position+new Vector3(.19f,.62f,0));
+            walker.TryPlace(new Vector3(-9.8f,1.04f,20.86f),Quaternion.identity);
+            walker.FacePoint(cart.position+new Vector3(.05f,.49f,0));
             yield return Shot("Cart");
             walker.enabled=false;
-            transform.position=cart.position+new Vector3(-.41f,.75f,-1.82f);
-            transform.LookAt(cart.position+new Vector3(.025f,.53f,0));eye.fieldOfView=42;
+            transform.position=cart.position+new Vector3(-.41f,.73f,-1.82f);
+            transform.LookAt(cart.position+new Vector3(.025f,.55f,0));eye.fieldOfView=42;
             yield return Shot("Chassis");
-            var alternate=Group("备用银色涂装",cart.position);
-            InstrumentModel.Load(alternate,CastFile("OrbitalSilver.glb"),owned);
-            alternate.Find("Spare").gameObject.SetActive(false);
-            cart.Find("Chassis").gameObject.SetActive(false);
-            tool.gameObject.SetActive(false);
-            yield return Shot("Silver");
-            alternate.gameObject.SetActive(false);
-            cart.Find("Chassis").gameObject.SetActive(true);
-            tool.gameObject.SetActive(true);
             foreach(int state in new[]{0,1,2}){
                 story.S.verdict=state;story.RefreshGallery();SyncStops();
-                Require(spare.gameObject.activeSelf==(state==1)&&workmate.gameObject.activeSelf==(state==1),"post-verdict station "+state);
+                Require(cart.gameObject.activeSelf&&workmate.gameObject.activeSelf==(state==1),"post-verdict station "+state);
             }
             story.S.verdict=-1;story.S.currentChapter=2;story.S.currentQuest="invest2";
             story.RefreshGallery();SyncStops();
-            Require(!workmate.gameObject.activeSelf&&!spare.gameObject.activeSelf,"absent during hearing");
+            Require(!workmate.gameObject.activeSelf&&cart.gameObject.activeSelf,"absent during hearing");
             foreach(string k in new[]{"E07","E10","E06","E08","E09"})story.Collect(k);
             SceneManager.LoadScene(Chamber);yield break;
         }

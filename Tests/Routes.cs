@@ -234,6 +234,25 @@ class Routes {
   }
   Console.WriteLine("PASS "+runs+" combinations of 81 evidence histories, 3 opinions, 3 replies and 3 endings.");
  }
+ static void Conversation(){
+  v=new VisitorStory(data);v.Open("topics");
+  string subject="";
+  string Ask(string text)=>VisitorQuestions.Answer(v,text,ref subject);
+  Check(Ask("沙漏里装了什么").Contains("微粒珍珠"),"pearl");
+  Check(!Ask("Y-07 申请几次").Contains("三次"),"unseen case");
+  Start();v.Open("clerk");
+  Check(!Ask("Y-07申请探视几次").Contains("三次"),"unseen slip");
+  v.Collect("E10");
+  string saved=JsonSerializer.Serialize(v.S,opt);
+  Check(Ask("他申请过多少次探视？").Contains("三次"),"known visits");
+  Check(Ask("为什么？").Contains("必需"),"follow-up");
+  Check(Ask("他想探视谁？").Contains("Y-12"),"companion");
+  Check(Ask("那他还能向谁申诉？").Contains("未设置"),"appeal");
+  Check(Ask("为什么我却可以申辩？").Contains("撤销"),"contrast");
+  Check(v.Id=="clerk"&&JsonSerializer.Serialize(v.S,opt)==saved,"question must not update save");
+  foreach(string id in new[]{"cleaner","paper","archive","proposal","sign","glass0"})Check(!VisitorQuestions.CanAsk(v.Nodes[id].who),"ineligible "+id);
+  Console.WriteLine("PASS side conversation, visible evidence, follow-up and no save changes.");
+ }
  static void Main(){
   data=JsonSerializer.Deserialize<StoryData>(File.ReadAllText("Assets/StreamingAssets/Story/visitor.json"),opt);
   v=new VisitorStory(data);
@@ -245,6 +264,7 @@ class Routes {
   }
   Check(v.S.loftRead.Count==3,"unique notes");
   Console.WriteLine("PASS loft notes in reverse order, revisit, old save, reload, no evidence.");
+  Conversation();
   int count=0;
   for(int i=0;i<3;i++)for(int e=0;e<3;e++)for(int k=0;k<4;k++)for(int r=0;r<3;r++){Run(i,e,k,r);count++;}
   Minimum();Attachments();Corridor();Review();RotaryFiling();

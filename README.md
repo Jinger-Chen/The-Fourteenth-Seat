@@ -6,22 +6,25 @@
 
 ## 设计文档
 
+- [三次入厅的故事与四场景配色](Docs/ThreeHearings.md)　两份 Figma 原稿、六张参考页和同机位的游戏画面。
+- [自由提问](Docs/Dialogue.md)　试玩问法、本地案卷、可选的本机模型及对话边界。
 - [游戏 UI 说明](Docs/UI.md)　对照实机截图，查看哪些时候只显示白字、哪些时候使用磨砂，以及阅读、翻译、选项和签署的操作规则。
 - [设计反馈与实物参考](Docs/Feedback.md)　按主题查找已确认的修改、待看图的方案、走查结果和五件馆藏实物。
 
 ## 开始试玩
 
-Unity 源码与 Mac 试玩包已更新至 1.25.0，沿用 1.22 的存档格式。
+Unity 源码与 Mac 试玩包已更新至 1.26.0，沿用 1.22 的存档格式。
 
 使用 Unity 6000.6.6f1 打开包含 Assets、Packages 和 ProjectSettings 的文件夹。双击 Assets/Scenes/照片拱廊.unity，按 Play。游戏会先取得画廊中的两个原始角色模型，首次游玩从穹顶书库的珠帘附近开始。通过 Unity 菜单「慧骃国 → 观景电梯 → 构建四场景 Mac 试玩」可从源码构建 Apple Silicon 版本。保留已有场景列表即可。
 
-Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了原工程已有的 Unity 6000.6.6f1 Apple Silicon 播放器、场景和资源，装入新编译的脚本程序集与剧情数据，使用本地临时签名，未经 Apple 公证。首次启动到大厅后，朝主人马按 X。问完感兴趣的话题，选择四处看看，再交谈一次，才会接到港口事故通知。
+Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了原工程已有的 Unity 6000.6.6f1 Apple Silicon 播放器、场景和资源，装入新编译的脚本程序集与剧情数据，使用本地临时签名，未经 Apple 公证。首次启动到大厅后，朝慧骃屋主按 X。问完感兴趣的话题，选择四处看看，再交谈一次，才会接到港口事故通知。
 
 | 操作 | 按键 |
 | --- | --- |
 | 走动、快走、观察 | ↑↓ 前进后退，←→ 左右平移，Shift 快走，鼠标观察。单击画面锁定视角 |
 | 交谈、阅读 | X 与角色交流或开始审议，Y 阅读书画、档案和通行牌 |
 | 对话与选项 | ↑↓ 选择，A 确认，B 返回。也可用数字键、回车或 Esc |
+| 自由提问 | 在可交谈的慧骃发言时按 Q，回车提问，Esc 返回。保留原来的选项和焦点 |
 | 第二案审议 | 拖动转环或使用滚轮。键盘 ↑↓ 选层，←→ 旋转。按住顶部马蹄印 0.8 秒签署，松手取消 |
 | 任务与方向 | J 短暂显示相对方向与直线距离。遇到墙请沿走廊绕行 |
 | 笔记 | Tab 打开，←→ 切换分类，↑↓ 选择，Y 查看或 A 确认，B 返回 |
@@ -31,6 +34,20 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 | 重看结局 | 三个结局都可直接回到圆桌重选，或留在原地补查。第二案签名仍然有效 |
 
 游戏在切换房间、记录证据和推进剧情时自动保存。加载后回到该房间的入口，按任务继续。未完成的谈话可重新进入。已有书画收藏与调查档案共用同一组书籍编号，读到第二页才计入。重开后会带回已读书籍关联的两份文献。启动参数 `-walk-only` 可单独查看原工程的自由漫游。
+
+## 1.26.0　回到同一张圆桌
+
+| 港口复核 · 受益者 | 耶胡离岗 · 记录者 | 居留审议 · 被审议者 |
+| --- | --- | --- |
+| ![冷白圆厅](Verification/Hall126/Chamber0.png) | ![冷薄荷圆厅](Verification/Hall126/Chamber1.png) | ![冰蓝圆厅](Verification/Hall126/Chamber2.png) |
+
+[书库、画廊、电梯和议事厅](Docs/ThreeHearings.md)的光色随案件变化。第二次从桌边看见 [Y-07](Verification/Hall126/Sight.png)，第三次格列佛[站上同一处桌心](Verification/Hall126/Residency.png)。反对居留的律师按原签名追问。第十四席的编号改成桌沿上的银色字符。
+
+向登记员[自由提问](Verification/Hall126/AskClerk.png)，再[追问复核渠道](Verification/Hall126/Follow.png)。默认使用本地案卷，模型服务需自行配置。自由提问不改变封卷内容。
+
+[两侧珠帘](Verification/Hall126/Dome.png)统一为同一套 27 串银珠。书库里的 21 件物品可以按 Y 细看，包含[微粒珍珠沙漏](Verification/Hall126/glass0Text.png)和[地球仪](Verification/Hall126/globeSEText.png)。五台终端都可阅读。[银色圆几](Verification/Hall126/SilverWest.png)、[筒式清洁机](Verification/Hall126/Cart.png)、[电梯吊灯](Verification/Hall126/Cabin.png)、[黑色终端](Verification/Hall126/black.png)与[借书条](Verification/Hall126/Slip.png)均已更新。
+
+[场景](Verification/Hall126/Hall.log) · [审议与签署](Verification/Hall126/Instruments.log) · [终端](Verification/Hall126/Terminals.log) · [对话](Verification/Hall126/Dialogue.log) · [剧情组合](Verification/Hall126/Routes.log) · [可达性](Verification/Hall126/Walk.log)
 
 ## 1.25.0　转动三层审议器，按下马蹄印
 

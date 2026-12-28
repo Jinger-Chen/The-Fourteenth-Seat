@@ -72,9 +72,6 @@ public sealed partial class GalleryReader
         // Lens shift keeps the index column vertical in the left half of the screen.
         transform.SetPositionAndRotation(pressRoot.position+new Vector3(0,.735f,-1.6f),
             Quaternion.LookRotation(new Vector3(0,-.618f,1.6f)));
-        // Clip the foreground witness only in this view. The closest point
-        // on the instrument is more than 1.3 m from this camera plane.
-        eye.nearClipPlane=1.12f;
         FitPressView();
     }
     void FitPressView(){
@@ -101,7 +98,6 @@ public sealed partial class GalleryReader
         }
         var down=sealRest-Vector3.up*(.013f*SealProgress);
         sealKey.localPosition=Vector3.MoveTowards(sealKey.localPosition,down,dt*.09f);
-        ReflectSilver();
     }
 
     Vector2 PressPoint(Vector3 local){
@@ -238,7 +234,7 @@ public sealed partial class GalleryReader
         if(Click(new R(x,254,185,50))){ReviewRings(false);return;}
         if(Click(new R(x+185,254,w-185,50))){BackPanel();return;}
         Write("上下选层　　左右旋转　　或拖动转环",x,FooterY,w,20,false,A.MiddleCenter);
-        Write(ringVote<0?"转动上层选择意见":"按住顶部马蹄印 0.8 秒签署",-625,FooterY,690,22,false,A.MiddleCenter);
+        Write(ringVote<0?"转动上层选择意见":"按住顶部蹄印 0.8 秒签署",-625,FooterY,690,22,false,A.MiddleCenter);
     }
     void PaintPress(){
         bool choosing=story.Id=="opinion", signing=story.Id=="sign", sealedCase=story.S.verdict>=0;
@@ -281,7 +277,7 @@ public sealed partial class GalleryReader
         }
         if(signing&&signKey!=KeyCode.None&&ev.type==EventType.Repaint)
             GUI.DrawTexture(new R(x,FooterY-30,w*SealProgress,2),Texture2D.whiteTexture);
-        string help=signing?(signKey==KeyCode.None?"按住 A 或马蹄印 0.8 秒签署　松开取消":"正在签署　松开取消"):
+        string help=signing?(signKey==KeyCode.None?"按住 A 或蹄印 0.8 秒签署　松开取消":"正在签署　松开取消"):
             sealedCase?"已存入笔记的「署名档案」":"B　修改意见";
         Write(help,x,FooterY,w,20,false,A.MiddleCenter);
     }

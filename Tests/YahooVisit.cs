@@ -85,7 +85,7 @@ public sealed partial class GalleryReader {
         if(Room==Chamber){
             story.S.currentChapter=2;story.S.currentQuest="invest2";SyncStops();
             CheckForm(visitor,YahooForm.Yahoo07Action);
-            View(new Vector3(.68f,1.47f,-3.85f),visitor.position+new Vector3(0,1.32f,.16f),55);
+            View(new Vector3(.68f,1.47f,-4.96f),visitor.position+new Vector3(0,.82f,0),26);
             yield return new WaitForSecondsRealtime(1.1f);
             if(!visitor.gameObject.activeInHierarchy||!slipInHand.gameObject.activeInHierarchy||armAngle<10)throw new Exception("paper");
             yield return Shot("paper");

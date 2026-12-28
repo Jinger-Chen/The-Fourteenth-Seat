@@ -75,3 +75,22 @@ for title, children in controls.items():
             a,b,c = triangles[i:i+3]
             result += struct.pack('<3H',a,c,b)
 Path('Assets/StreamingAssets/Story/HoofControls.bytes').write_bytes(result)
+
+# The black tabletop model has a deeper curved screen under a separate smoked
+# outer shell. Keep its actual face, independent of the player's static batches.
+black = nodes['黑漆球形电视 · 马蹄桌 · 02']
+screen, = [p for p in library['meshes'][black['mesh']]['primitives']
+           if library['materials'][p['material']]['name'].startswith('烟蓝灰玻璃')]
+points = values(screen['attributes']['POSITION'])
+normals = values(screen['attributes']['NORMAL'])
+indices = [i for i, in values(screen['indices'])]
+assert len(points) == len(normals) == 769 and max(indices) < len(points)
+result = bytearray(struct.pack('<4sII', b'CRT1', len(points), len(indices)))
+for (x,y,z),(nx,ny,nz) in zip(points,normals):
+    # Local +Z faces the reader. Match the horizontal flip of the existing monitor.
+    result += struct.pack('<5f', -x-.002*nx, y-.6144+.002*ny, z-.4579+.002*nz,
+                          .5+x/.624, .5+(y-.6144)/.476)
+for i in range(0,len(indices),3):
+    a,b,c = indices[i:i+3]
+    result += struct.pack('<3H',a,c,b)
+Path('Assets/StreamingAssets/Story/BlackDisplay.bytes').write_bytes(result)
