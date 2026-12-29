@@ -287,10 +287,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
   box.Expand(.025f);
   var local=new Ray(obj.InverseTransformPoint(ray.origin),obj.InverseTransformVector(ray.direction));
   if(!box.IntersectRay(local))return false;
-  if(focus.kind==ShelfVolume.Kind.Screen&&Mathf.Abs(local.direction.z)>.01f){
-   Vector3 hit=local.GetPoint(-local.origin.z/local.direction.z);
-   if(Mathf.Abs(hit.x)>.09f&&Mathf.Abs(hit.y)<.068f)return Browse(hit.x>0?-1:1);
-  }
+  // The entire photo opens the story. Only the visible footer arrows browse.
   return Read();
  }
  public bool Browse(int direction){

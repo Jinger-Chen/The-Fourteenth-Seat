@@ -1,0 +1,84 @@
+{
+  "reports": [
+    {
+      "id": "NEWS_01",
+      "photo": "City2",
+      "zh": {
+        "section": "城务",
+        "headline": "今晚，西岸先亮灯",
+        "caption": "从升降舱望向西岸，尖塔之间还留着一线晚霞。",
+        "body": "昨晚六点，东岸的街灯全亮了，西岸却还有一刻钟的日光。\n\n今天起，灯塔各自测量街面的亮度。西岸新楼投下的阴影比预计来得早，那一排街灯倒先亮了。"
+      },
+      "en": {
+        "section": "City",
+        "headline": "The west bank lights up first",
+        "caption": "A last streak of daylight between the towers, seen from the lift.",
+        "body": "At six yesterday, lamps lit up the east bank. Across the river there was still a quarter hour of sun.\n\nToday each tower took its own reading at street level. A new building cast an early shadow, and the west bank lit up first."
+      }
+    },
+    {
+      "id": "NEWS_02",
+      "photo": "Roof",
+      "zh": {
+        "section": "科学",
+        "headline": "穹顶下，墨迹少褪了一半",
+        "caption": "书库上层回廊。新换的玻璃沿着穹顶排成一圈。",
+        "body": "去年春天，修书师用同一瓶墨水抄了两张字帖，一张放在旧玻璃下，一张放在新玻璃下。\n\n今天取回字帖时，新玻璃下的墨迹只褪了另一张的一半。两张字帖都留在窗边，供读者自己比对。"
+      },
+      "en": {
+        "section": "Science",
+        "headline": "Ink fades half as fast",
+        "caption": "From the upper gallery, a ring of new glass above the library.",
+        "body": "Last spring a conservator copied the same passage twice from a single inkwell. One sheet went under the old glass, the other under a new pane.\n\nToday the new pane showed half the fading. Both sheets remain by the window for readers to compare."
+      }
+    },
+    {
+      "id": "NEWS_03",
+      "photo": "Desk",
+      "zh": {
+        "section": "通信",
+        "headline": "口信可以留下原声了",
+        "caption": "书库办公舱。放下珠帘后，舱内便可以录音。",
+        "body": "过去，远方寄来的口信要由值班的慧骃念给收信者听。本周起，收信者能在舱里听到熟悉的声音，想听几遍都行。\n\n耶胡的口信仍送到工区，由领班在换班时统一转述。"
+      },
+      "en": {
+        "section": "Post",
+        "headline": "A voice from home",
+        "caption": "The recording booth in the library, with its beaded curtain.",
+        "body": "A Houyhnhnm clerk used to read each message aloud. This week, recipients can hear a familiar voice in a private booth and play it as often as they like.\n\nMessages for Yahoos still go to the work area. A supervisor gives a summary at shift change."
+      }
+    },
+    {
+      "id": "NEWS_04",
+      "photo": "Art",
+      "zh": {
+        "section": "艺文",
+        "headline": "闭馆铃后，再开一小时",
+        "caption": "入夜的画廊，靠近弯道的壁灯已经调暗。",
+        "body": "画廊昨晚试开夜场。馆方把最后一盏灯留给了白天在厅里值勤的耶胡。\n\n闭馆一小时后，参观簿上只添了两行字。西廊的清洁班刚好在这时收工。下周起，夜场将推迟半小时。"
+      },
+      "en": {
+        "section": "Arts",
+        "headline": "An hour after the bell",
+        "caption": "The lights dim at the bend in the gallery.",
+        "body": "The gallery stayed open an extra hour last night for Yahoos who work there by day.\n\nOnly two lines were added to the guest book. The west wing cleaners were finishing just as the lights went out. Next week the evening hour will start thirty minutes later."
+      }
+    },
+    {
+      "id": "NEWS_05",
+      "photo": "Station",
+      "zh": {
+        "section": "现场",
+        "headline": "清洁机停下的九分钟",
+        "caption": "西廊换班前，一名耶胡把清洁机停在画框下。",
+        "body": "昨日，西廊的清洁机有九分钟没转动。工务处派来修理师，试了三次，机器都能正常启动。\n\n当班的耶胡指了指画框上沿。那里的灰只能用布擦。今天起，班表上多了一栏，叫“擦拭画框”。"
+      },
+      "en": {
+        "section": "Field notes",
+        "headline": "Nine minutes of silence",
+        "caption": "A Yahoo with a cleaning machine in the west wing before shift change.",
+        "body": "The west wing vacuum stood idle for nine minutes yesterday. A mechanic tried the switch three times. It worked every time.\n\nThe Yahoo on duty pointed to the tops of the frames. Only a cloth could reach the dust. Today the roster has a new entry, “Wiping frames.”"
+      }
+    }
+  ]
+}

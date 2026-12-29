@@ -49,21 +49,23 @@ public sealed partial class GalleryReader {
                 yield return Shot("table-catalogue");
             }
             var unique=new HashSet<string>();
-            for(int i=0;i<5;i++){
+            for(int i=0;i<ReportCount;i++){
                 unique.Add(s.newsId);
                 if(!Browse(1))throw new Exception("browse");
             }
-            if(unique.Count!=5||initial!=s.newsId)throw new Exception("wrap");
-            var arrow=eye.WorldToScreenPoint(s.transform.TransformPoint(new Vector3(-.121f,0,0)));
+            if(unique.Count!=ReportCount||initial!=s.newsId)throw new Exception("wrap");
+            var arrow=PromptArea.center+new Vector2(225*DesignScale,0);
             if(!ReadAt(arrow,false)||Open||s.newsId==initial)throw new Exception("arrow");
             if(!Browse(-1)||s.newsId!=initial)throw new Exception("reverse");
             if(!ReadAt(new Vector2(Screen.width/2f,Screen.height/2f),false)||ReportId!=initial)throw new Exception("open");
             Back();UpdateFocus();
-            Record("PASS "+s.name+" five photo reports, wrap, pointer, reverse, read and back");
+            Record("PASS "+s.name+" "+ReportCount+" photo reports, wrap, pointer, reverse, read and back");
         }
         if(!Visit(3))throw new Exception("table");
         Record("ready "+FocusId);
-        while(FocusId=="NEWS_04"&&!Open)yield return null;
+        var home=FocusId;
+        string next=reports[(Array.FindIndex(reports,r=>r.id==home)+1)%ReportCount].id;
+        while(FocusId==home&&!Open)yield return null;
         Record("Right -> "+FocusId);
         yield return Shot("table-next");
         while(!Open)yield return null;
@@ -72,7 +74,7 @@ public sealed partial class GalleryReader {
         while(Open)yield return null;
         yield return null;
         Record("B -> "+FocusId);
-        if(!BrowsingScreen||FocusId!="NEWS_05")throw new Exception("return");
+        if(!BrowsingScreen||FocusId!=next)throw new Exception("return");
         Record("PASS table keyboard");
         Application.Quit();
     }

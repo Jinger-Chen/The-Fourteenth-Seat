@@ -1,0 +1,33 @@
+Unity 6000.6.6f1
+runtime Metal 1120x700
+focus Office_3 NEWS_08 at (1.84, 0.80, -5.28) d=1.048582 lens 56 to 26.35479
+image NEWS_08
+image NEWS_08EN
+PASS Office_3 GUI photo zoom, return, next, previous, close
+PASS Office_3 3 photo reports, wrap, pointer, reverse, read, back and lens reset
+focus Office_2 NEWS_07 at (-5.44, 0.80, 1.04) d=1.02894 lens 56 to 26.8326
+image NEWS_07
+image NEWS_07EN
+PASS Office_2 GUI photo zoom, return, next, previous, close
+PASS Office_2 3 photo reports, wrap, pointer, reverse, read, back and lens reset
+focus Office_1 NEWS_06 at (3.60, 0.80, 4.16) d=1.018319 lens 56 to 27.10168
+image office
+image NEWS_06
+image NEWS_06EN
+PASS Office_1 GUI photo zoom, return, next, previous, close
+PASS Office_1 3 photo reports, wrap, pointer, reverse, read, back and lens reset
+focus Table_Reader NEWS_06 at (-1.81, 0.80, 4.62) d=1.152649 lens 56 to 32.83223
+image silver
+image NEWS_06-record
+image NEWS_07-record
+image NEWS_08-record
+image table-next
+PASS Table_Reader GUI photo zoom, return, next, previous, close
+PASS Table_Reader 3 photo reports, wrap, pointer, reverse, read, back and lens reset
+focus Black_Table_Reader NEWS_07 at (-3.01, 0.80, -3.72) d=1.126095 lens 56 to 24.36289
+image black
+image enlarged
+image black-reading
+PASS Black_Table_Reader GUI photo zoom, return, next, previous, close
+PASS Black_Table_Reader 3 photo reports, wrap, pointer, reverse, read, back and lens reset
+PASS all five terminals, every image clickable, books and evidence unchanged

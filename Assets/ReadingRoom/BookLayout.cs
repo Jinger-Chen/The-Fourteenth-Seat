@@ -187,7 +187,7 @@ public sealed partial class GalleryReader {
  void DrawCue(Texture sign,float y,float k){
   if(BrowsingScreen){
    Write("[←]",-270,y,90,24,true,A.MiddleCenter);
-   Write(Local("[Y]   查看画报","[Y]   Photo news"),-117,y,234,Mathf.RoundToInt(24*k),true,A.MiddleCenter);
+   Write(Local("点击照片或按 Y 阅读","Click photo or press Y"),-150,y,300,Mathf.RoundToInt(24*k),true,A.MiddleCenter);
    Write("[→]",180,y,90,24,true,A.MiddleCenter);
    return;
   }

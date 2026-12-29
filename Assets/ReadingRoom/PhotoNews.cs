@@ -11,6 +11,7 @@ public sealed partial class GalleryReader {
   public string id="",photo="";
   public NewsText zh=null,en=null;
   [NonSerialized] public Texture2D image;
+  [NonSerialized] public RenderTexture preview;
  }
  [Serializable] sealed class NewsText {
   public string section="",headline="",caption="",body="";
@@ -19,32 +20,58 @@ public sealed partial class GalleryReader {
  DispatchPhoto[] reports;
  int reportIndex;
  bool photoZoom;
+ internal int ReportCount=>reports?.Length??0;
  internal bool InNews=>mode==Mode.News;
  internal string ReportId=>InNews?reports[reportIndex].id:null;
  void ConnectNews(){
   if(!Array.Exists(shelf,v=>v.kind==ShelfVolume.Kind.Screen))return;
   string folder=Path.Combine(Application.streamingAssetsPath,"ReadingRoom","News");
   reports=JsonUtility.FromJson<Wire>(File.ReadAllText(Path.Combine(folder,"dispatches.json"))).reports;
+  if(ReportCount==0)throw new InvalidDataException("Empty photo issue");
   var ids=new System.Collections.Generic.HashSet<string>();
   foreach(var report in reports){
    if(!ids.Add(report.id)||!report.id.StartsWith("NEWS_",StringComparison.Ordinal)||
       report.zh==null||report.en==null||!report.zh.Complete||!report.en.Complete)
     throw new InvalidDataException("News "+report.id);
-   var image=new Texture2D(2,2,TextureFormat.RGB24,true,false){name=report.id+"_screen",
+   var image=new Texture2D(2,2,TextureFormat.RGB24,true,false){name=report.id+"_photo",
     wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Trilinear};
    owned.Add(image);
    if(!image.LoadImage(File.ReadAllBytes(Path.Combine(folder,report.photo+".png")),true))
     throw new InvalidDataException(report.photo);
    report.image=image;
+   report.preview=ScreenPreview(report);
   }
   foreach(var device in shelf)if(device.kind==ShelfVolume.Kind.Screen){
-   if(device.order<0||device.order>=reports.Length)throw new InvalidDataException(device.name);
-   SelectNews(device,device.order);
+   if(device.order<0)throw new InvalidDataException(device.name);
+   // An issue can have fewer stories than there are physical screens.
+   SelectNews(device,device.order%ReportCount);
   }
+ }
+ // Keep the full composition on the rounded 4:3 glass. Reuse one small
+ // preview per photo across the five screens, never resample the article.
+ RenderTexture ScreenPreview(DispatchPhoto article){
+  const int w=768,h=576;
+  var frame=new RenderTexture(w,h,0,RenderTextureFormat.ARGB32){
+   name=article.id+"_screen",useMipMap=true,filterMode=FilterMode.Trilinear,wrapMode=TextureWrapMode.Clamp
+  };
+  owned.Add(frame);
+  var prior=RenderTexture.active;
+  GL.PushMatrix();
+  try{
+   RenderTexture.active=frame;
+   GL.Clear(false,true,new Color(.005f,.008f,.014f));
+   GL.LoadPixelMatrix(0,w,h,0);
+   var bounds=FitPicture(article.image,new R(0,0,1,1),w*.5f,h*.5f,h,w);
+   Graphics.DrawTexture(bounds,article.image);
+  }finally{
+   GL.PopMatrix();
+   RenderTexture.active=prior;
+  }
+  return frame;
  }
  void SelectNews(ShelfVolume device,int index){
   var article=reports[index];
-  device.DisplayPhoto(article.id,article.image);
+  device.DisplayPhoto(article.id,article.preview);
  }
  bool BrowseNews(ShelfVolume target,int offset){
   int index=Array.FindIndex(reports,r=>r.id==target.newsId);
@@ -64,17 +91,18 @@ public sealed partial class GalleryReader {
  void PaintNews(){
   var report=reports[reportIndex];
   var text=English?report.en:report.zh;
-  var picture=photoZoom?new R(-560,-390,1120,700):new R(-632,-213,704,440);
-  if(Event.current.type==EventType.Repaint)GUI.DrawTexture(picture,report.image,ScaleMode.ScaleToFit);
+  var ink=new R(0,0,1,1);
+  var picture=photoZoom?FitPicture(report.image,ink,0,-40,700,1264):FitPicture(report.image,ink,-280,-10,440,704);
+  if(Event.current.type==EventType.Repaint)GUI.DrawTextureWithTexCoords(picture,PrintImage(report.image),ink,false);
   if(Click(picture)){photoZoom=!photoZoom;return;}
   if(!photoZoom){
    Write(Local("慧骃国画报","The Houyhnhnm Illustrated"),-632,-305,660,43,true);
    Write(text.section+"       "+(reportIndex+1).ToString("00")+"  /  "+reports.Length.ToString("00"),
           124,-302,498,23,false,A.MiddleRight);
    if(Event.current.type==EventType.Repaint)GUI.DrawTexture(new R(-632,-257,1254,1.5f),Texture2D.whiteTexture);
-   Write(text.headline,122,-176,504,37,true);
-   Paragraph(text.body,122,-89,504,338,English?24:26);
-   Write(text.caption,-632,264,704,21);
+   Write(text.headline,122,-190,504,37,true);
+   Paragraph(text.body,122,-116,504,420,English?24:26);
+   Write(text.caption,-632,picture.yMax+40,704,21);
   }
   if(Command(0,Local("上一则","Previous"))||Command(1,Local("下一则","Next")))return;
   if(Command(2,photoZoom?Local("缩小","Reduce"):Local("放大","Enlarge")))return;

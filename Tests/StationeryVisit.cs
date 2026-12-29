@@ -89,14 +89,14 @@ public sealed partial class GalleryReader {
             if(s.order==0)yield return Shot("office");
             var unique=new HashSet<string>();
             var props=new MaterialPropertyBlock();
-            for(int i=0;i<5;i++){
+            for(int i=0;i<ReportCount;i++){
                 s.GetComponent<MeshRenderer>().GetPropertyBlock(props);
                 if(props.GetTexture("_MainTex")?.name!=s.newsId+"_screen")throw new Exception("wrong art "+s.name);
                 unique.Add(s.newsId);
                 if(!Browse(1))throw new Exception("browse");
             }
-            if(unique.Count!=5||initial!=s.newsId)throw new Exception("wrap");
-            var arrow=eye.WorldToScreenPoint(s.transform.TransformPoint(new Vector3(-.121f,0,0)));
+            if(unique.Count!=ReportCount||initial!=s.newsId)throw new Exception("wrap");
+            var arrow=PromptArea.center+new Vector2(225*DesignScale,0);
             if(!ReadAt(arrow,false)||Open||s.newsId==initial)throw new Exception("arrow");
             if(s.order==3)yield return Shot("table-next");
             if(!Browse(-1)||s.newsId!=initial)throw new Exception("reverse");
@@ -108,7 +108,7 @@ public sealed partial class GalleryReader {
             walker.FacePoint(transform.position+transform.right*2);
             yield return new WaitForSecondsRealtime(.9f);
             if(Math.Abs(eye.fieldOfView-natural)>.1f)throw new Exception("lens not restored");
-            Record("PASS "+s.name+" five photo reports, wrap, pointer, reverse, read, back and lens reset");
+            Record("PASS "+s.name+" "+ReportCount+" photo reports, wrap, pointer, reverse, read, back and lens reset");
         }
         walker.ResetToEntrance();
         if(!walker.TryPlanUpperWalk(out var route))throw new Exception("no path");

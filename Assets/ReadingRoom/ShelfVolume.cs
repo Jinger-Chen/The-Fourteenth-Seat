@@ -48,7 +48,7 @@ public sealed class ShelfVolume : MonoBehaviour {
   label.SetFloat("_Focus",eased);binding.SetPropertyBlock(label);
  }
  public string newsId {get;private set;}
- internal void DisplayPhoto(string id,Texture2D photo){
+ internal void DisplayPhoto(string id,Texture photo){
   if(kind!=Kind.Screen)throw new InvalidOperationException("Photo requires a terminal");
   bookId=null;newsId=id;
   label.SetTexture("_MainTex",photo);binding.SetPropertyBlock(label);

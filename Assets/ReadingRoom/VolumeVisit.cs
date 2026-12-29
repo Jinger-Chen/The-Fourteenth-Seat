@@ -202,15 +202,17 @@ public sealed partial class VolumeVisit:MonoBehaviour {
    string original=reader.FocusId;
    yield return Snap("terminal-"+office);
    var unique=new System.Collections.Generic.HashSet<string>();
-   for(int i=0;i<5;i++){
+   for(int i=0;i<reader.ReportCount;i++){
     unique.Add(screen.newsId);Check(reader.Browse(1),"scroll");
    }
-   Check(unique.Count==5 && original==screen.newsId,"catalog wrap");
+   Check(unique.Count==reader.ReportCount && original==screen.newsId,"catalog wrap");
    Vector2 offset=new Vector2(225*GalleryReader.DesignScale,0);
    Check(reader.ReadAt(GalleryReader.PromptArea.center+offset,false)&&reader.FocusId!=original&&!reader.Open,"next title");
    Check(reader.ReadAt(GalleryReader.PromptArea.center-offset,false)&&reader.FocusId==original&&!reader.Open,"previous title");
-   var arrow=reader.GetComponent<Camera>().WorldToScreenPoint(screen.transform.TransformPoint(new Vector3(-.121f,0,0)));
-   Check(reader.ReadAt(arrow,false)&&!reader.Open&&reader.FocusId!=original,"screen arrow");
+   var edge=reader.GetComponent<Camera>().WorldToScreenPoint(screen.transform.TransformPoint(new Vector3(-.121f,0,0)));
+   Check(reader.ReadAt(edge,false)&&reader.ReportId==original,"photo edge opens story");
+   reader.Back();reader.UpdateFocus();
+   Check(reader.Browse(1),"next report");
    if(office==0)yield return Snap("terminal-next");
    Check(reader.Browse(-1)&&reader.FocusId==original,"backward");
    Check(reader.ReadAt(new Vector2(Screen.width/2f,Screen.height/2f),false)&&reader.ReportId==original,"glass pick");
@@ -218,7 +220,7 @@ public sealed partial class VolumeVisit:MonoBehaviour {
    reader.Turn(1);reader.Back();reader.UpdateFocus();
    Check(state.readBooks.Count==9&&state.evidence.Count==2,"no duplicate");
   }
-  Debug.Log("DESKS PASS 2 paper, 5 screens, 5 photos per screen");
+  Debug.Log("DESKS PASS 2 paper, 5 screens, "+reader.ReportCount+" photos per screen");
   yield return SwitchRoom(true);
   reader=FindAnyObjectByType<GalleryReader>();
   Check(reader && reader.Interaction && reader.Interaction.kind==ShelfVolume.Kind.Desk && reader.FocusId=="BOOK_02","tour to writing table");
