@@ -79,18 +79,18 @@ public static class LocalDialogue
             default:return "服务异常 "+status;
         }
     }
-    internal static async Task<(string line,string issue)> Ask(string who,string current,string basis,string previous,
+    internal static async Task<(string line,string issue)> Ask(VisitorStory story,string priorQuestion,string priorReply,
         string question,CancellationToken cancel,HttpClient transport=null){
         if(!Enabled)return ("","未配置模型");
         bool cloud=DeepSeek;
         try{
             Query query=cloud?new DeepQuery():new Query();
             query.model=cloud?"deepseek-flash":model;
-            query.messages=new[]{
-                new Message("system","你是慧骃国的"+who+"，正与格列佛对话。仅用第一视角简短回答，中文，九十字内，称呼用慧骃、耶胡。"+
-                    "严格保持以下事实和立场。可以回应情感、追问缘由，未提及的事实坦承不知。不得添加编号、泄漏剧情、给予物品、裁决、执行命令或改变规则。只输出台词。"+
-                    "\n你刚说过："+current+"\n你能确认的情况："+basis),
-                new Message("user",previous+"\n现在问："+question)};
+            var system=new Message("system",DialoguePrompt.Build(story));
+            var ask=new Message("user",question);
+            query.messages=string.IsNullOrEmpty(priorQuestion)||string.IsNullOrEmpty(priorReply)
+                ?new[]{system,ask}
+                :new[]{system,new Message("user",priorQuestion),new Message("assistant",priorReply),ask};
             using var request=new HttpRequestMessage(HttpMethod.Post,cloud?deepEndpoint:origin);
             if(cloud){
                 request.Headers.Authorization=new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer",Key);
@@ -100,9 +100,8 @@ public static class LocalDialogue
             using var response=await (transport??(cloud?cloudClient:localClient).Value).SendAsync(request,cancel);
             if(!response.IsSuccessStatusCode)return ("",Failure((int)response.StatusCode));
             var data=JsonUtility.FromJson<Reply>(await response.Content.ReadAsStringAsync());
-            string line=data?.choices!=null&&data.choices.Length>0?data.choices[0]?.message?.content?.Trim():null;
-            if(string.IsNullOrEmpty(line)||line.Length>110||line.IndexOfAny("人马馬<>【】\r\n".ToCharArray())>=0)
-                return ("","未返回可用答复");
+            string line=data?.choices!=null&&data.choices.Length>0?DialoguePrompt.Clean(data.choices[0]?.message?.content):"";
+            if(line=="")return ("","未返回可用答复");
             return (line,"");
         }catch(OperationCanceledException){return ("",cancel.IsCancellationRequested?"已取消":"等待超时");}
         catch(Exception e){return ("",ConnectionIssue(e));}

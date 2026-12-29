@@ -26,6 +26,31 @@ public static class VisitorQuestions
             default:return "请告诉我，您希望委员会重新核对哪一项事实？";
         }
     }
+    // An opinion about staying is not a ruling. Only describe decisions already made.
+    static string Stay(VisitorStory v){
+        if(v.S.hasResidentBadge)return "您的居民徽章已经发放。";
+        if(v.BadgeReturned)return "您已经交回了徽章。我记得那是您自己的决定。";
+        if(v.S.endingType==VisitorStory.Endings[1])return "您的建议已经记下了。委员会还没有作出决定。";
+        switch(v.Who){
+            case "慧骃屋主":
+                if(v.S.currentChapter==3)return "我倒希望您留下。只是我能请您来家里住，却做不了主，让您在这里有一个自己的家。";
+                if(v.S.firstCaseResolved)return "我希望您留下。上回您指出我们错了，我才发觉，有些事我已经太久没问过为什么了。";
+                return "我还以为您愿意一直住在我家。您说的留下，是想在这里也有个自己的家吗？";
+            case "港口管理者":
+                return v.S.firstCaseResolved||v.Submitted("E03")?"要是还有谁拿超载的事为难您，请他来找我。那张清单我亲自核对过。":"先把这批货称清楚。连设备为什么停下都还没弄明白，我凭什么说您不能留下？";
+            case "登记员":return "您听到的原话是访期快到了，还是申请被驳回了？这两件事，我可得分开记。";
+            case "劳动管理者":return "我不反对您留下。我倒想知道，明天通道上缺个替班的，您肯来搭把手吗？";
+            case "议事主持者":return v.S.residencyReviewStarted?"刚才您听到的是反对意见。您还没说完，我们也还没作决定。":"今天并没有审议您的居留资格。您是从哪一句听出我们要您走的？";
+            case "反对居留的律师":
+                switch(v.S.verdict){
+                    case 0:return "您希望我们先听懂您的理由。您签字支持限制 Y-07 的行动时，有把握自己也听懂了他吗？";
+                    case 1:return "我记得您替 Y-07 说过的话。那天替他清扫的几位，您又替他们想过多少？";
+                    case 2:return "那天您保留了意见，委员会还是限制了他的行动。若您留下，下次还肯把决定交给别的席位吗？";
+                }
+                break;
+        }
+        return "您的居留申请还没有结论。";
+    }
     // The previous subject belongs to this conversation only, never the next speaker.
     public static string Answer(VisitorStory v,string input,ref string subject){
         string who=v.Who;
@@ -45,9 +70,19 @@ public static class VisitorQuestions
         if(Has("哪里","哪儿","什么地方")&&Has("这里","这是","我在"))return "您在慧骃国。"+(host?"这里是我的书库。穿过珠帘，便是画廊。":Voice(who));
         if(Has("我也是","我是耶胡","把我当","像耶胡","我算","我到底","我和耶胡","我跟耶胡"))
             return host?"我起初确实这么想。可若另一位耶胡也这样问我，我能听懂吗？":"您的身份是外来访客。您问的是登记时填的身份，还是我们如何看待您？";
-        if(who=="反对居留的律师"&&v.S.verdict>=0&&Has("凭什么","为什么","反对","野蛮","冷漠","感性","质疑","不理智","不理性"))
-            return v.Nodes["branch"+v.S.verdict].text;
-        if(Has("居留","留下","留在","定居","住在"))return v.S.hasResidentBadge?"您的居民徽章已经发放。":v.Nodes["reside"].text;
+        if(host&&Has("想念我","想我吗","舍得我","舍不得我","喜欢我","喜欢您","在意我"))
+            return v.S.currentChapter>=2?"您不在的时候，我读到有趣的地方，总想着等您回来，听听您会怎么说。":"我还想听听您说海那边的事。您刚来，怎么就谈起分别了？";
+        if(host&&Has("想念","思念","惦记")&&Has("耶胡","同伴"))return "我知道它们会找水，也会找个暖和的地方。至于为什么偏偏要找到那一位……我还真没仔细想过。";
+        if(who=="反对居留的律师"&&Has("怎么选","怎么做都","无论","反正都"))return "这倒问住我了。我若想不出哪一种回答能让我改主意，又何必请您来答辩？";
+        if(Has("居留","留下","我能留","留在这里","留在这儿","定居","住在","不让我留")&&!Has("留下的记录","留下的证据","留下的材料"))return Stay(v);
+        if(who=="反对居留的律师"&&v.S.verdict>=0){
+            if(Has("回执","申请","探视")&&v.Has("E10")){
+                if(v.S.signedExhibits.Contains("E10"))return "回执确实附在原件里。这一点我承认。三次都被驳回，当时您认为他还有什么路可走？";
+                int found=v.S.foundIn[v.S.collectedEvidence.IndexOf("E10")];
+                return found>=3?"签字以后，您才找到这张回执。如今读过了，您还会写下同样的意见吗？":"您当时读过这张回执，却没有把它附上。我想听听您的理由。";
+            }
+            if(Has("凭什么","为什么","反对","野蛮","冷漠","感性","质疑","不理性"))return Stay(v);
+        }
         if(Has("通行","东廊","东侧","过去吗","徽章"))return v.CanPass?"您的通行资格已经核准，请进。":v.S.eastAccess=="suspended"?v.Nodes["hold"].text:v.S.hasEnvoyBadge?"请向东侧的劳动管理者出示使者徽章。":"通行资格要经过核验。您可以先去问问屋主。";
         if(Has("去哪里","怎么走","电梯","议事厅在哪","怎么去"))return "沿画廊的主廊走到尽头。那部电梯通向议事厅。";
         if(Has("十四席","14席","XIV","记录席","桌子中央","桌上","桌面"))return v.S.residencyReviewStarted?
@@ -68,6 +103,9 @@ public static class VisitorQuestions
             return v.PortFiles?"请把维修登记册和重量清单带来。先看报修是哪天，再看那批货究竟有多重。":"港口的设备由港口管理者经手。您想核对哪一笔记录？";
         }
         if(v.IsLabor||v.S.currentChapter>=2){
+            if(labor&&Has("替班","换班","轮班","接替"))return "先让我看看谁能接手那一段。只要车经过时路上有照应，我愿意同您商量探视的时间。";
+            if(labor&&Has("只是想见","只是想找","只是想去看"))return "我知道。可那辆车停下来的时候，站在车前的耶胡也有自己的朋友。";
+            if(clerk&&v.Has("E10")&&Has("听懂了吗","听明白了吗","他懂了吗"))return "我原以为他听懂了。可是第二天，他又来了。";
             bool appeal=Has("申诉","申述","复核","复审","重审","上诉","向谁","不服","救济","别的办法","其他办法","其他途径");
             bool visits=Has("申请","探视","回执","看望","见他","去看","几次","拒绝","驳回","没批","不批","不让","批准","手势","想见","代录","同意");
             if(appeal||visits||follow&&prior=="visit"){

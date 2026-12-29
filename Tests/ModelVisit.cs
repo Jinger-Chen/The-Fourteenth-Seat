@@ -50,25 +50,28 @@ public sealed partial class GalleryReader {
             for(int i=0;i<bytes.Length;){int n=stream.Read(bytes,i,bytes.Length-i);if(n<=0)throw new EndOfStreamException();i+=n;}
             string body=System.Text.Encoding.UTF8.GetString(bytes);
             if(header.ToLowerInvariant().Contains("authorization:")||!header.StartsWith("POST /v1/chat/completions ")||!body.Contains("沙漏")||!body.Contains("慧骃屋主")||body.Contains("Y-12"))throw new Exception("unexpected context");
-            byte[] data=System.Text.Encoding.UTF8.GetBytes("{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"您看漏口，那是微粒珍珠。\"}}]}");
+            byte[] data=System.Text.Encoding.UTF8.GetBytes("{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"慧骃，您看漏口，那是微粒珍珠。\"}}]}");
             byte[] start=System.Text.Encoding.UTF8.GetBytes("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: "+data.Length+"\r\n\r\n");
             stream.Write(start,0,start.Length);stream.Write(data,0,data.Length);
         }
     }
     // No socket is opened for the cloud test, even when the request is invalid.
     sealed class FakeDeepSeek:HttpMessageHandler {
-        public bool valid;
+        public bool valid,roleHistory;
         public int status=200,delayMs,calls;
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage req,System.Threading.CancellationToken token){
             calls++;
             if(delayMs>0)await Task.Delay(delayMs,token);
             string payload=await req.Content.ReadAsStringAsync();
+            roleHistory=payload.Contains("\"role\":\"assistant\",\"content\":\"先前的回答\"")&&
+                payload.Contains("\"role\":\"user\",\"content\":\"刚才的问题\"")&&
+                payload.Contains("一下午")&&!payload.Contains("你能确认的情况")&&!payload.Contains("称呼用慧骃、耶胡");
             valid=req.Method==HttpMethod.Post&&req.RequestUri.AbsoluteUri=="https://api.deepseek.com/chat/completions"&&
                 req.Headers.Authorization?.ToString()=="Bearer mock-only"&&!payload.Contains("mock-only")&&
                 payload.Contains("\"model\":\"deepseek-flash\"")&&payload.Contains("\"thinking\":{\"type\":\"disabled\"}")&&
                 payload.Contains("沙漏")&&payload.Contains("慧骃屋主")&&!payload.Contains("Y-12");
             return new HttpResponseMessage((System.Net.HttpStatusCode)status){
-                Content=new StringContent(status==200?"{\"choices\":[{\"message\":{\"content\":\"漏口只能容下一颗珍珠。\"}}]}":"mock-only")};
+                Content=new StringContent(status==200?"{\"choices\":[{\"message\":{\"content\":\"慧骃，漏口只能容下一颗珍珠。\"}}]}":"mock-only")};
         }
     }
     IEnumerator ProbeRun(){
@@ -111,8 +114,9 @@ public sealed partial class GalleryReader {
             Require(transport.Timeout.TotalSeconds==60,"60s DeepSeek timeout");
             foreach(int code in new[]{200,401,402,429}){
                 fake.status=code;fake.valid=false;
-                var result=LocalDialogue.Ask(story.Who,story.Body,"微粒珍珠","","沙漏里是什么？",default,transport);
+                var result=LocalDialogue.Ask(story,"刚才的问题","先前的回答","沙漏里是什么？",default,transport);
                 while(!result.IsCompleted)yield return null;
+                Require(fake.roleHistory,"host prompt and separate previous user and assistant messages");
                 Require(fake.valid,"fixed HTTPS endpoint, authorization, no key in body, model and context");
                 Require(result.IsCompletedSuccessfully,"mock request completed");
                 var (line,issue)=result.Result;
@@ -127,7 +131,7 @@ public sealed partial class GalleryReader {
             reply="本地案卷";
             cancelAnswer=new System.Threading.CancellationTokenSource();
             questionSentAt=Time.realtimeSinceStartup;
-            pendingAnswer=LocalDialogue.Ask(story.Who,story.Body,"微粒珍珠","",lastQuestion,cancelAnswer.Token,slow);
+            pendingAnswer=LocalDialogue.Ask(story,"","",lastQuestion,cancelAnswer.Token,slow);
             while(pendingAnswer!=null&&Time.realtimeSinceStartup-questionSentAt<12.1f)yield return null;
             Require(pendingAnswer!=null,"still waiting after the old 12s limit");
             yield return Shot("Waiting");
@@ -135,7 +139,7 @@ public sealed partial class GalleryReader {
             Require(reply=="漏口只能容下一颗珍珠。"&&source=="DeepSeek"&&fake.calls==sent+1,"13s response shown once without retry");
             yield return Shot("Reply");
             using(var stop=new System.Threading.CancellationTokenSource()){
-                var cancelled=LocalDialogue.Ask(story.Who,story.Body,"","","沙漏",stop.Token,slow);
+                var cancelled=LocalDialogue.Ask(story,"","","沙漏",stop.Token,slow);
                 stop.Cancel();
                 while(!cancelled.IsCompleted)yield return null;
                 Require(cancelled.Result.issue=="已取消","manual cancellation is not timeout");
@@ -143,13 +147,29 @@ public sealed partial class GalleryReader {
         }
         using(var timeout=LocalDialogue.CreateClient(true,new FakeDeepSeek{delayMs=500})){
             timeout.Timeout=TimeSpan.FromMilliseconds(100);
-            var failed=LocalDialogue.Ask(story.Who,story.Body,"","","沙漏",default,timeout);
+            var failed=LocalDialogue.Ask(story,"","","沙漏",default,timeout);
             while(!failed.IsCompleted)yield return null;
             Require(failed.Result.issue=="等待超时","simulated network timeout");
         }
         EndQuestion();
         Environment.SetEnvironmentVariable("DEEPSEEK_API_KEY",null);
         Require(!LocalDialogue.Enabled,"no cloud or implicit loopback fallback without key");
+        FinishPanel();
+        var keys=new[]{"topics","hearing1","clerk","risk","membership","recall"};
+        var unique=new HashSet<string>();
+        for(int i=0;i<keys.Length;i++){
+            story.S.currentChapter=i==0?0:i==1?1:i<4?2:3;
+            story.S.currentQuest=i==0?"welcome":i==1?"hearing1":i<4?"invest2":"hearing3";
+            story.S.firstCaseResolved=i>=2;
+            if(i==4){story.S.residencyReviewStarted=true;story.S.verdict=1;story.S.signedExhibits.Add("E07");}
+            Talk(keys[i]);BeginQuestion();Require(asking&&lastQuestion==""&&reply=="","clean start "+keys[i]);
+            var save=JsonUtility.ToJson(story.S);
+            questionInput="哦？你觉得我为什么不能留下来";SubmitQuestion();
+            Require(source=="本地案卷"&&unique.Add(reply)&&reply.Length>10&&DialoguePrompt.Clean(reply)==reply,"offline "+keys[i]);
+            yield return Shot("Role"+i);
+            EndQuestion();Require(JsonUtility.ToJson(story.S)==save,"no save changes "+keys[i]);
+            FinishPanel();
+        }
         Record("MODEL FIXTURE COMPLETE");Application.Quit();
     }
 }

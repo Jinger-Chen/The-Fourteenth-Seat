@@ -34,7 +34,7 @@ public sealed partial class GalleryReader
     }
     void SubmitQuestion(){
         if(!asking||pendingAnswer!=null||string.IsNullOrWhiteSpace(questionInput))return;
-        var previous=lastQuestion==""?"":"上次问："+lastQuestion+"\n上次答："+reply;
+        string priorQuestion=lastQuestion,priorReply=reply;
         lastQuestion=questionInput.Trim().Replace("\n"," ").Replace("\r"," ");
         questionInput="";focusInput=true;
         reply=VisitorQuestions.Answer(story,lastQuestion,ref subject);
@@ -42,7 +42,7 @@ public sealed partial class GalleryReader
         source=LocalDialogue.Source;
         questionSentAt=Time.realtimeSinceStartup;
         cancelAnswer=new CancellationTokenSource();
-        pendingAnswer=LocalDialogue.Ask(story.Who,story.Body,reply,previous,lastQuestion,cancelAnswer.Token);
+        pendingAnswer=LocalDialogue.Ask(story,priorQuestion,priorReply,lastQuestion,cancelAnswer.Token);
     }
     void PollQuestion(){
         if(pendingAnswer==null||!pendingAnswer.IsCompleted)return;

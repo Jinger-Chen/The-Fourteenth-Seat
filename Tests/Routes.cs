@@ -68,6 +68,11 @@ class Routes {
    Check(v.S.signedCaseRecord==snapshot&&!v.S.signedExhibits.Contains("E10"),"late receipt");
    v.Open(v.Council);
   }
+  string counsel=DialoguePrompt.Build(v);
+  Check(counsel.Contains(new[]{"他支持处罚。","他为 Y-07 辩护。","他保留意见。"}[opinion]),"one signed opinion");
+  string[] timings={"尚未查阅探视回执","当时已附回执","签署后才找到回执","签署前已读回执"};
+  Check(counsel.Contains(timings[slip])&&timings.Count(t=>counsel.Contains(t))==1,"only actual receipt history");
+  Check(counsel.Contains("三次申请")==v.Has("E10"),"no unseen count");
   if(v.Has("E10"))Go("contrast","ability","proof","silence","doubt","continue","challenge");
   else Go("language","listening","continue","challenge");
   Check(!v.Options.Any(x=>x.to=="code"),"unread code");
@@ -262,6 +267,40 @@ class Routes {
   foreach(string id in new[]{"cleaner","paper","archive","proposal","sign","glass0"})Check(!VisitorQuestions.CanAsk(v.Nodes[id].who),"ineligible "+id);
   Console.WriteLine("PASS side conversation, visible evidence, follow-up and no save changes.");
  }
+ static void Speakers(){
+  string[] ids={"topics","hearing1","clerk","risk","membership","recall"};
+  string[] traits={"一下午","断口","手势和翻到哪一页","急性子","深信不疑","优雅、冷静"};
+  var answers=new HashSet<string>();
+  const string q="哦？你觉得我为什么不能留下来";
+  for(int i=0;i<ids.Length;i++){
+   v=new VisitorStory(data);
+   if(i>=1){v.S.currentChapter=i==1?1:i<4?2:3;v.S.currentQuest=i==1?"hearing1":i<4?"invest2":"hearing3";}
+   if(i>=2)v.S.firstCaseResolved=true;
+   if(i>=4){v.S.residencyReviewStarted=true;v.S.verdict=1;v.S.signedExhibits.Add("E07");}
+   v.Open(ids[i]);
+   var state=JsonSerializer.Serialize(v.S,opt);
+   var system=DialoguePrompt.Build(v);
+   string subject="";
+   var line=VisitorQuestions.Answer(v,q,ref subject);
+   Check(VisitorQuestions.CanAsk(v.Who)&&system.Contains(traits[i])&&traits.Count(t=>system.Contains(t))==1,"one character");
+   Check(system.Contains("绝不用作呼语")&&!system.Contains("称呼用慧骃、耶胡")&&!system.Contains("你能确认的情况"),"no conflicting address rule");
+   Check(answers.Add(line)&&DialoguePrompt.Clean(line)==line&&line!=v.Nodes["reside"].text&&!system.Contains(line),"independent answer "+v.Who);
+   Check(state==JsonSerializer.Serialize(v.S,opt),"read only");
+   if(i==0)Check(!system.Contains("Y-07")&&!system.Contains("Y-12")&&!system.Contains("离岗")&&!system.Contains("六月十二日"),"no spoilers");
+   if(i==1){
+    Check(!system.Contains("四百六十")&&!system.Contains("六月十二日"),"port undiscovered");
+    v.Collect("E02");system=DialoguePrompt.Build(v);
+    Check(system.Contains("六月十二日")&&!system.Contains("四百六十"),"repair without weight");
+    v.Collect("E03");Check(DialoguePrompt.Build(v).Contains("四百六十"),"weight discovered");
+   }
+  }
+  foreach(var prefix in new[]{"慧骃，","耶胡, ","慧骃屋主：慧骃，","【慧骃屋主】","耶胡先生，","慧骃："})
+   Check(DialoguePrompt.Clean(prefix+"我想听听您怎么说。")=="我想听听您怎么说。","strip "+prefix);
+  foreach(var line in new[]{"慧骃国的图上没有英格兰。","耶胡也会惦念同伴。","慧骃也有看错的时候。","我问过那名耶胡，他没回答。"})
+   Check(DialoguePrompt.Clean(line)==line,"preserve subject");
+  Check(DialoguePrompt.Clean("慧骃，")==""&&DialoguePrompt.Clean("“慧骃，我记得。”")=="我记得。","empty and quoted");
+  Console.WriteLine("PASS six distinct voices on the same residency question, greeting cleanup, phase and evidence isolation.");
+ }
  static void Main(){
   data=JsonSerializer.Deserialize<StoryData>(File.ReadAllText("Assets/StreamingAssets/Story/visitor.json"),opt);
   v=new VisitorStory(data);
@@ -273,7 +312,7 @@ class Routes {
   }
   Check(v.S.loftRead.Count==3,"unique notes");
   Console.WriteLine("PASS loft notes in reverse order, revisit, old save, reload, no evidence.");
-  Conversation();
+  Conversation();Speakers();
   int count=0;
   for(int i=0;i<3;i++)for(int e=0;e<3;e++)for(int k=0;k<4;k++)for(int r=0;r<3;r++){Run(i,e,k,r);count++;}
   Minimum();Attachments();Corridor();Review();RotaryFiling();
