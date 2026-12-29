@@ -42,7 +42,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
  }
  ReadingLog log=>ReadingLog.State;
  internal BookPortrait portrait;
- void OnDestroy(){ReleaseStory();propPortrait?.Dispose();portrait?.Dispose();ReleaseProof();}
+ void OnDestroy(){if(shade)Destroy(shade);ReleaseStory();propPortrait?.Dispose();portrait?.Dispose();ReleaseProof();}
  void OnApplicationFocus(bool focused){if(!focused){portrait?.Cancel();CancelSigning();dragRing=-1;}}
  public void Setup(LibraryWalker source,Font f){
   walker=source;entry=GetComponent<GalleryEntry>();

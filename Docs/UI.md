@@ -1,6 +1,6 @@
 # 《慧骃国：第十四席》游戏 UI 说明
 
-[返回项目](../README.md) · [设计反馈与实物参考](Feedback.md) · 对应 Unity 源码 1.27.6
+[返回项目](../README.md) · [设计反馈与实物参考](Feedback.md) · 对应 Unity 源码 1.28.0
 
 **看动作时，画面保持清晰，只留必要的白字。停下来读内容时，用磨砂玻璃和纯白文字。** 金属、珠宝和装饰纹样留给场景里的实物。
 
@@ -8,6 +8,22 @@
 | --- | --- |
 | ![Y-09 指路时，画面下方只有白字操作提示](../Verification/04-point.png) | ![案卷在模糊的议事厅背景上显示白字和选项](../Verification/Rotary125/File.png) |
 | 先让玩家看见手指向哪里，动作结束再提示下一步。 | 先读问题，再看材料。短白线标明当前选项，底部显示按键。 |
+
+## 新版界面实拍
+
+标题下的三颗菱形银珠取自书库珠帘的大小节奏。白字保留原有字体，阅读时画面上下缘略微压暗，行走和手势场景保留原照明。
+
+| 自由提问 | 近看道具 | 电脑画报 |
+| --- | --- | --- |
+| ![屋主追问](../Verification/UI128/Follow.png) | ![阅览灯](../Verification/UI128/readingLight1.png) | ![考古](../Verification/UI128/Report1.png) |
+| [悬停](../Verification/UI128/Rollover.png) · [已填入](../Verification/UI128/Draft.png) | [白书内页](../Verification/UI128/Spread.png) | [悬停照片](../Verification/UI128/PhotoHover.png) |
+
+| 调查笔记 | 审议器 | 署名档案 |
+| --- | --- | --- |
+| ![离岗证物](../Verification/UI128/Evidence.png) | ![五份附件](../Verification/UI128/I.Full.png) | ![署名原件](../Verification/UI128/I.SignedNote.png) |
+| [操作指南](../Verification/UI128/Controls.png) | [签署中](../Verification/UI128/I.Holding.png) | [1280 × 720 的居留审议](../Verification/UI128/Compact.png) |
+
+截图来自 Unity 独立测试存档。悬停截图使用固定位置的指针回放。[等待](../Verification/UI128/M.Waiting.png)和[超时](../Verification/UI128/Timeout.png)展示模拟请求状态。测试覆盖了[交谈与阅读](../Verification/UI128/InterfaceVisit.log)、[模拟接口](../Verification/UI128/ModelVisit.log)、[审议器](../Verification/UI128/InstrumentsVisit.log)和[剧情路线](../Verification/UI128/Routes.log)。
 
 ## 指针与键盘反馈
 
@@ -23,16 +39,16 @@
 | 看递纸、指路、让路 | 保留镜头和手势。不加地名条，不用字幕再描述一次动作。 | [递纸](../Verification/03-paper.png) |
 | 正式交谈、出示证据 | 背景磨砂，依次显示说话人、正文、选项。用短白线和轻微缩进表示焦点。 | [质询](../Verification/02-choices.png) |
 | 通行标记与回执 | 看向银栏立柱上的四个慧骃字，按 Y 读通行状态。立柱两面均可读。按 X 与劳动管理者交谈。 | [银栏与刻字](../Verification/Seat127/GateDetail.png) · [回执](../Verification/05-slip.png) |
-| 查笔记、翻旧案 | 分类置顶，左侧选条目，右侧读内容。区分已读、原案已提交和事后补查。退出详情时保留分类与选中行。 | [署名档案](../Verification/08-notebook.png) |
+| 查笔记、翻旧案 | 分类置顶，左侧选条目，右侧读内容。区分已读、原案已提交和事后补查。退出详情时保留分类与选中行。 | [署名档案](../Verification/UI128/I.SignedNote.png) |
 | 操作电脑 | 点击曲面屏上的照片或按 Y 展开图文报道，保留磨砂底和白字。 | [黑色电脑](../Verification/News1276/black.png) · [报道](../Verification/News1276/NEWS_07.png) |
 
 ## 自由提问和道具近看
 
 | 自由提问 | 道具近看 |
 | --- | --- |
-| ![登记员回复](../Verification/Hall126/AskClerk.png) | ![阅览灯](../Verification/Dome1277/readingLight1.png) |
+| ![问题草稿](../Verification/UI128/Draft.png) | ![阅览灯](../Verification/UI128/readingLight1.png) |
 
-[交谈底部的 Q](../Verification/Hall126/Topics.png)进入提问。输入线、说话者与答复沿用磨砂白字，右上角显示「本地案卷」「本机模型」或「DeepSeek」。等待模型时，右上角显示已等秒数，底部提供 Esc 取消。调用失败时显示本地答复和原因。输入中文时可选字，回车提交，Esc 回到原选项。输入期间屏蔽动作和数字快捷键。退出后不在存档里保留提问。详见[自由提问](Dialogue.md)。
+[交谈底部的 Q](../Verification/UI128/Rollover.png)进入提问。输入线、说话者与答复沿用磨砂白字，右上角显示「本地案卷」「本机模型」或「DeepSeek」。点示例只填入草稿，回车提交。等待时，答复区显示计时，Esc 取消并恢复草稿和上一轮对话。调用失败时显示本地答复和原因，可点击「编辑原问题」。输入中文时可选字。退出提问按 Esc。输入期间屏蔽动作和数字快捷键。退出后不在存档里保留提问。详见[自由提问](Dialogue.md)。
 
 看向白色道具按 Y。整个房间沿用书籍界面的磨砂效果，左侧单独显示清晰的原场景模型，右侧显示格列佛的观察。合上时保留原来的站位与视角。看向地球仪、沙漏和水壶时，提示优先跟随视线碰到的部件。
 
@@ -41,6 +57,8 @@
 [场景光色](ThreeHearings.md)随案件变化。文字、线索与签署操作的含义始终相同，不能用颜色暗示哪种意见正确。
 
 ## 慧骃国画报
+
+顶栏可直接选择航运、考古和光学。切换后机身照片同步更新，指向正文配图时，照片下沿展开白线。
 
 画报照片模拟旧彩印的暖白纸色和细颗粒。颗粒固定在照片上，翻篇和放大时保持稳定。文字、书画与场景保留原色。
 
@@ -58,7 +76,7 @@
 
 ## 第二案的审议页
 
-![左侧保留金属转环的清晰视野，右侧显示选择、陈述和一同提交的材料](../Verification/Seat127/Ready.png)
+![左侧保留金属转环的清晰视野，右侧显示选择、陈述和一同提交的材料](../Verification/UI128/I.Full.png)
 
 转环正面的竖刻线对准当前慧骃字。右侧短线标出当前操作层，白色下划线随指针移动。回到材料清单时恢复整屏磨砂。
 
@@ -71,8 +89,8 @@
 
 - **鼠标**　左右拖动任意一层，或将指针放到转环上滚动。拖动中跨到相邻层，仍只操作最先按住的那一层。也可点击右侧的左右箭头。
 - **键盘**　↑↓ 选层，←→ 旋转，1、2、3 可直接选立场。按 A 阅读陈述，再按 A 核对附件，重新按住 A 才会签署。B 返回修改。
-- **签署**　[尚未选择立场](../Verification/Seat127/Press.png)时不能签署。选好后可直接按住蹄印，或先打开[核对页](../Verification/Seat127/Sign.png)。[长按中](../Verification/Seat127/Holding.png)可取消，[签署后](../Verification/Seat127/Sealed.png)可从笔记的「署名档案」回看。
-- **材料齐全时**　[五份材料](../Verification/Seat127/Full.png)逐行列出，提交前可在[核对页](../Verification/Seat127/FullSign.png)查看。
+- **签署**　[尚未选择立场](../Verification/Seat127/Press.png)时不能签署。选好后可直接按住蹄印，或先打开[核对页](../Verification/Seat127/Sign.png)。[长按中](../Verification/UI128/I.Holding.png)可取消，[签署后](../Verification/Seat127/Sealed.png)可从笔记的「署名档案」回看。
+- **材料齐全时**　[五份材料](../Verification/UI128/I.Full.png)分两列列出，提交前可在[核对页](../Verification/Seat127/FullSign.png)查看。
 
 ## 排版和按键
 
@@ -80,9 +98,9 @@
 
 | 用途 | 常用设计字号 | 摆放 |
 | --- | --- | --- |
-| 案卷标题、说话人 | 35、24 | 正文上方，与正文左对齐 |
+| 案卷标题、说话人 | 36、30 | 正文上方，与正文左对齐 |
 | 对话、档案正文 | 30、25 | 长签署清单用 22，优先让玩家看全附件和撤回条件 |
-| 选项、按键说明 | 25、20 | 选项通常每行 58，底部提示距下缘 87 |
+| 选项、按键说明 | 25、22 | 选项通常每行 58，底部提示距下缘 87 |
 | 任务、近处交互 | 23、27 | 任务短暂出现，近处提示用「Y　阅读」一类短语 |
 
 | 情境 | 常用按键 |

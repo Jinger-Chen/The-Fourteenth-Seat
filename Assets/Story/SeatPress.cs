@@ -205,21 +205,28 @@ public sealed partial class GalleryReader
     static R DialRow(int i)=>new R(panelX,-254+i*68,panelW,64);
     void PaintRings(){
         const float x=panelX,w=panelW;
-        Write("离岗事件　审议意见",x,-318,w,39,true);
+        Write("离岗事件",x,-331,w-138,39,true);
+        Caption("选择意见",x+w-128,-327,128,21,A.MiddleRight);
+        ChapterRule(x,-281,w);
         string document=story.Has(Exhibit)?story.Docs[Exhibit].title:"还没找到　"+(exhibit+1)+" / "+exhibitIds.Length;
         string inclusion=exhibit==0?"必须附上":!story.Has(Exhibit)?"尚未取得":Included?"附上这份材料":"不附上";
         for(int i=0;i<3;i++){
             var row=DialRow(i);float cy=row.center.y;
             bool active=i==activeRing;
-            if(active)ChoiceMark(x,cy);
+            if(active||row.Contains(mouse)||HitDrum(mouse)==i){
+                Ink(new R(row.x-12,row.y+3,row.width+24,row.height-6),active?.085f:.04f);
+                Bead(x-25,cy,active?7:5,active?1:.6f);
+            }
             Write(ringNames[i],x,cy,112,22,active);
-            Write("←",x+122,cy,36,23,true,A.MiddleCenter);
-            Write("→",x+w-36,cy,36,23,true,A.MiddleCenter);
+            bool movable=i!=1||exhibit!=0&&story.Has(Exhibit);
+            if(movable)Write("←",x+122,cy,36,23,true,A.MiddleCenter);
+            if(movable)Write("→",x+w-36,cy,36,23,true,A.MiddleCenter);
             string val=i==2?document:i==1?inclusion:ringVote<0?"请选择":story.Data.opinions[ringVote];
             Write(val,x+159,cy,w-197,24,active,A.MiddleCenter);
             Underline(130+i,row,x+159,w-197,cy+24,active||HitDrum(mouse)==i);
             if(Click(row)){
-                if(mouse.x<x+159&&mouse.x>=x+112)TurnRing(i,-1);
+                if(!movable)activeRing=i;
+                else if(mouse.x<x+159&&mouse.x>=x+112)TurnRing(i,-1);
                 else if(mouse.x>x+w-42)TurnRing(i,1);
                 else activeRing=i;
                 return;
@@ -227,17 +234,24 @@ public sealed partial class GalleryReader
         }
         string note=ringVote<0?story.Body:story.Nodes[story.Options[ringVote].to].text;
         if(Time.unscaledTime<tipUntil)note=pressTip;
-        Paragraph(note,x,-22,w,102,22);
-        Copy("一同提交　"+story.ListNames(story.S.hearingExhibits).Replace("、","\n　　　　　"),new R(x,76,w,126),19);
-        string warn=story.Has("E10")&&!story.S.hearingExhibits.Contains("E10")?"尚未附上探视回执。":
-            story.S.hearingExhibits.Count==1?"目前只附了离岗记录。":"";
-        Write(warn+"签署后不可撤回。",x,213,w,20);
-        Write("A　核对签署",x,279,184,22,true);
-        Write("B　返回材料清单",x+209,279,w-209,22,true);
-        Underline(137,new R(x,254,185,50),x,136,302);
-        Underline(138,new R(x+185,254,w-185,50),x+208,190,302);
-        if(Click(new R(x,254,185,50))){ReviewRings(false);return;}
-        if(Click(new R(x+185,254,w-185,50))){BackPanel();return;}
+        Paragraph(note,x,-16,w,105,22);
+        Rule(x,82,w);
+        var exhibits=story.S.hearingExhibits;
+        Caption("随附材料",x,115,200,21);
+        Caption(exhibits.Count+"  /  "+exhibitIds.Length,x+w-120,115,120,21,A.MiddleRight);
+        for(int j=0;j<exhibits.Count;j++){
+            float left=x+(j%2)*241,cy=151+(j/2)*30;
+            Bead(left+5,cy,4,.7f);
+            Write(story.Docs[exhibits[j]].title,left+19,cy,204,20);
+        }
+        string warn=story.Has("E10")&&!story.S.hearingExhibits.Contains("E10")?"未附探视回执。":"";
+        Caption(warn+"签署后不能修改。",x,250,w,20);
+        Write("A　核对意见",x,295,184,22,true);
+        Write("B　返回材料清单",x+209,295,w-209,22,true);
+        Underline(137,new R(x,273,185,50),x,136,316);
+        Underline(138,new R(x+185,273,w-185,50),x+208,190,316);
+        if(Click(new R(x,273,185,50))){ReviewRings(false);return;}
+        if(Click(new R(x+185,273,w-185,50))){BackPanel();return;}
         Write("上下选层　　左右旋转　　或拖动转环",x,FooterY,w,20,false,A.MiddleCenter);
         Underline(139,R.zero,-411,262,FooterY+21,OnSeal(mouse),ringVote>=0);
         Write(ringVote<0?"转动上层选择意见":"按住顶部蹄印 0.8 秒签署",-625,FooterY,690,22,false,A.MiddleCenter);
@@ -272,7 +286,8 @@ public sealed partial class GalleryReader
         const float step=58;
         int count=story.Options.Count;
         float start=-(66+body+36+step*count)*.5f-14;
-        Write(title,x,start+16,w,35,true);
+        Write(title,x,start+12,w,35,true);
+        ChapterRule(x,start+49,w);
         Copy(text,new R(x,start+66,w,body),size);
         float first=start+66+body+36;
         for(int i=0;i<count;i++){
@@ -280,7 +295,8 @@ public sealed partial class GalleryReader
             bool active=cursorIndex==i;
             if(signing&&i==0)signArea=row;
             if(Click(row)){SelectOption(i,KeyCode.Mouse0);return;}
-            if(active)ChoiceMark(x,row.center.y);
+            if(active)Bead(x-22,row.center.y,7,1);
+            if(active||row.Contains(mouse))Ink(new R(row.x-8,row.y+3,row.width+16,row.height-6),active?.085f:.04f);
             if(count>1)Write((i+1).ToString("00"),x,row.center.y,50,20,active);
             string label=story.Options[i].label;
             if(!signing&&!sealedCase&&label=="继续")label="核对材料并签署";
@@ -288,9 +304,12 @@ public sealed partial class GalleryReader
             Copy(label,new R(x+indent,row.y,w-indent,step),25);
             Underline(140+i,row,x+indent,Mathf.Min(w-indent,label.Length*25),row.yMax-4,active);
         }
-        if(signing&&signKey!=KeyCode.None&&ev.type==EventType.Repaint)
-            GUI.DrawTexture(new R(x,FooterY-30,w*SealProgress,2),Texture2D.whiteTexture);
-        string help=signing?(signKey==KeyCode.None?"按住 A 或蹄印 0.8 秒签署　松开取消":"正在签署　松开取消"):
+        if(signing){
+            Rule(x,FooterY-33,w);
+            Ink(new R(x,FooterY-34,w*SealProgress,3),1);
+            if(signKey!=KeyCode.None)Bead(x+w*SealProgress,FooterY-33,7,1);
+        }
+        string help=signing?(signKey==KeyCode.None?"按住 A 或蹄印 0.8 秒签署　松开取消":"正在签署　"+Mathf.FloorToInt(SealProgress*100)+"%　松开取消"):
             sealedCase?"已存入笔记的「署名档案」":"B　修改意见";
         Write(help,x,FooterY,w,20,false,A.MiddleCenter);
     }

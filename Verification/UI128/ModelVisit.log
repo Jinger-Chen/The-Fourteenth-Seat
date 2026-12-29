@@ -1,0 +1,59 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+PASS loopback enabled
+PASS Chinese chat wire / fixture response only
+PASS fallback after service stops
+PASS cancel and erase
+PASS explicit DeepSeek selected over configured loopback
+PASS only DeepSeek uses configured HTTPS proxy
+PASS no redirects or cookies
+PASS 12s local timeout
+PASS 60s DeepSeek timeout
+PASS host prompt and separate previous user and assistant messages
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 200
+PASS host prompt and separate previous user and assistant messages
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 401
+PASS host prompt and separate previous user and assistant messages
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 402
+PASS host prompt and separate previous user and assistant messages
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 429
+PASS still waiting after the old 12s limit
+image Waiting
+PASS 13s response shown once without retry
+image Reply
+PASS manual cancellation is not timeout
+PASS simulated network timeout
+PASS no cloud or implicit loopback fallback without key
+PASS clean start topics
+PASS offline topics
+image Role0
+PASS no save changes topics
+PASS clean start hearing1
+PASS offline hearing1
+image Role1
+PASS no save changes hearing1
+PASS clean start clerk
+PASS offline clerk
+image Role2
+PASS no save changes clerk
+PASS clean start risk
+PASS offline risk
+image Role3
+PASS no save changes risk
+PASS clean start membership
+PASS offline membership
+image Role4
+PASS no save changes membership
+PASS clean start recall
+PASS offline recall
+image Role5
+PASS no save changes recall
+MODEL FIXTURE COMPLETE

@@ -116,6 +116,7 @@ public sealed partial class GalleryReader {
    const float x=-22,w=592;
    Write(Location(inspected),x,-250,w,22);
    Write(PrintTitle(inspected),x,-183,w,47,true);
+   ChapterRule(x,-132,w);
    Paragraph(Caption(inspected),x,-89,w,143,English?29:30);
    Paragraph(Local(inspected.detail,inspected.detailEn),x,69,w,212,English?28:29);
   }

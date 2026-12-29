@@ -7,6 +7,15 @@ using A=UnityEngine.TextAnchor;
 public sealed partial class GalleryReader {
  readonly Dictionary<int,GUIStyle> faces=new Dictionary<int,GUIStyle>();
  Vector2 mouse;
+ bool hoverEnabled;
+ // A replay can feed a pointer without moving the system cursor. The hook is
+ // compiled out when no replay is linked into the player.
+ partial void ReplayPointer(ref Vector2 point,ref bool focused);
+ void ReadPointer(Event ev,Vector2 center,float scale){
+  mouse=(ev.mousePosition-center)/scale;
+  hoverEnabled=Cursor.lockState!=CursorLockMode.Locked&&Application.isFocused;
+  ReplayPointer(ref mouse,ref hoverEnabled);
+ }
  float measuredScale;
  // Lay out in design units, but rasterize at the actual pixel size. Scaling the
  // font atlas with GUI.matrix would soften the thin strokes on small screens.
@@ -43,7 +52,7 @@ public sealed partial class GalleryReader {
   if(Event.current.type!=EventType.Repaint)return;
   strokes.TryGetValue(key,out var state);
   if(Time.frameCount-state.frame>1)state.amount=0;
-  bool hot=enabled&&Cursor.lockState!=CursorLockMode.Locked&&hit.Contains(mouse)&&Application.isFocused;
+  bool hot=enabled&&hoverEnabled&&hit.Contains(mouse);
   float goal=!enabled?0:hot?1:selected?.56f:0;
   if(state.frame!=Time.frameCount)state.amount=Mathf.MoveTowards(state.amount,goal,
    Mathf.Min(Time.unscaledDeltaTime,.05f)*(goal>state.amount?6.5f:9));
@@ -67,11 +76,11 @@ public sealed partial class GalleryReader {
  static readonly HashSet<string> Paired=new HashSet<string>(("慧骃 耶胡 理性 个体 争议 审视 原因 判断 文明 错误 位置 时间 维持 生活 研究 艺术 "+
   "建筑 社会 公共 劳动 管理 记录 设施 工作 许可 职责 保障 情感 诉求 适应 能力 审议 证据 访客 事件 画像 绘画 历史 观察 食物 行为 "+
   "制度 调配 意义 登记 窗口 申请 居留 承担 参与 审核 教育 指标 图书").Split(' '));
- void Compose(string paragraph,GUIStyle f,float width,List<string> lines){
+ void Compose(string paragraph,GUIStyle f,float width,List<string> lines,bool english){
   // Each possible break is marked once. Keep case references and punctuation together.
   var cuts=new List<int>{0};
   for(int i=0;i<paragraph.Length;){
-   if(English){
+   if(english){
     while(i<paragraph.Length&&paragraph[i]!=' ')i++;
    }else{
     if(paragraph[i]<128&&char.IsLetterOrDigit(paragraph[i])){
@@ -80,7 +89,7 @@ public sealed partial class GalleryReader {
     while(i<paragraph.Length&&"、，。！？：；）》”".IndexOf(paragraph[i])>=0)i++;
    }
    while(i<paragraph.Length && paragraph[i]==' ')i++;
-   if(English||i>=paragraph.Length||!Paired.Contains(paragraph.Substring(i-1,2)))cuts.Add(i);
+   if(english||i>=paragraph.Length||!Paired.Contains(paragraph.Substring(i-1,2)))cuts.Add(i);
   }
   var cost=new float[cuts.Count];var next=new int[cuts.Count];
   for(int i=cuts.Count-2;i>=0;i--){
@@ -93,7 +102,7 @@ public sealed partial class GalleryReader {
     // A solo word or two trailing characters should not be left on the last line.
     float score=cost[j]+1.8f+(1-used)*(1-used)*(last?.51f:1);
     if(last&&i>0&&used<.30f)score+=.84f;
-    if(!last&&!English&&"的和与及或在于对向将把被（《“".IndexOf(candidate[candidate.Length-1])>=0)score+=.08f;
+    if(!last&&!english&&"的和与及或在于对向将把被（《“".IndexOf(candidate[candidate.Length-1])>=0)score+=.08f;
     if(!last&&"。，；：,.".IndexOf(candidate[candidate.Length-1])>=0)score-=.053f;
     if(score<best){best=score;next[i]=j;}
    }
@@ -103,14 +112,15 @@ public sealed partial class GalleryReader {
  }
  void Paragraph(string text,float x,float y,float width,float maxHeight,int size){
   if(Event.current.type!=EventType.Repaint)return;
-  var key=(text,English,(int)width,(int)maxHeight,size);
+  bool english=English&&!GalleryType.HasHan(text);
+  var key=(text,english,(int)width,(int)maxHeight,size);
   if(!layoutCache.TryGetValue(key,out var layout)){
    var lines=new List<string>();
    for(;;){
     lines.Clear();int gaps=0;
     foreach(string p in text.Split('\n')){
      if(string.IsNullOrWhiteSpace(p)){lines.Add(null);gaps++;}
-     else Compose(p,Face(size),width,lines);
+     else Compose(p,Face(size,false,A.MiddleLeft,!english),width,lines,english);
     }
     if((lines.Count-.42f*gaps)*size*1.48f<=maxHeight||size<=20)break;
     size--;
@@ -124,6 +134,7 @@ public sealed partial class GalleryReader {
   }
  }
  void OnGUI(){
+  if(measuredScale!=DesignScale){measuredScale=DesignScale;layoutCache.Clear();faces.Clear();}
   if(campaign&&!LibraryDoor.IsTransitioning&&walker&&!starting&&story!=null){
    if(StoryOpen){PaintPanel();return;}
    if(!Open){PaintWalk();if(point!=null)return;}
@@ -133,11 +144,11 @@ public sealed partial class GalleryReader {
   if(ev.type!=EventType.Repaint&&ev.type!=EventType.MouseDown&&ev.type!=EventType.MouseDrag&&ev.type!=EventType.MouseUp)return;
   var matrix=GUI.matrix;var depth=GUI.depth;var color=GUI.color;
   float scale=DesignScale;
-  if(measuredScale!=scale){measuredScale=scale;layoutCache.Clear();faces.Clear();}
   var center=new Vector2(Screen.width/2f,Screen.height/2f);
-  mouse=(ev.mousePosition-center)/scale;
+  ReadPointer(ev,center,scale);
   GUI.depth=-60;GUI.color=Color.white;
   GUI.matrix=Matrix4x4.TRS(center,Quaternion.identity,new Vector3(scale,scale,1));
+  if(Open)PageShade();
   if(!Open)Cue();else if(InNews)PaintNews();else if(mode==Mode.Receipt)ReceiptView();else if(Inspecting)PictureView();else if(mode==Mode.Page)Spread();else Journal();
   GUI.matrix=matrix;GUI.depth=depth;GUI.color=color;
  }
@@ -213,10 +224,11 @@ public sealed partial class GalleryReader {
   }
   var p=Pages(current)[page];
   const float x=43,width=592;
-  Write(Credit(current),x,-233,455,22);
-  Write((page+1)+"  /  2",x+472,-233,120,22,false,A.MiddleRight);
+  Caption(Credit(current),x,-238,455,22);
+  Write((page+1)+"  /  2",x+472,-238,120,22,false,A.MiddleRight);
   Write(Title(current),x,-170,width,47,true);
-  Write(p.heading,x,-78,width,English?29:31,true);
+  ChapterRule(x,-117,width);
+  Write(p.heading,x,-68,width,English?29:31,true);
   Paragraph(p.text,x,-14,width,295,English?29:30);
   string bindingHint=portrait.Cover?Local("[C]　展开书页","[C]   Open book"):Local("[C]　查看封面","[C]   View cover");
   if(log.Has(current.evidence))bindingHint+=Local("　　 已存入调查笔记","      Evidence saved");

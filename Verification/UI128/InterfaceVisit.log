@@ -1,0 +1,70 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+PASS no external service
+image Task
+image Controls
+PASS reading controls keeps journal open
+PASS next category
+image Empty
+PASS previous category
+PASS journal back
+image Topics
+image Rollover
+PASS pointer over Q expands underline without opening
+PASS underline retracts
+PASS ask footer
+image Entry
+PASS suggestion only fills input
+image Draft
+PASS only submit sends
+image Reply
+image Waiting
+PASS cancel retains draft and previous exchange
+image Edit
+PASS discard late reply
+image Follow
+image Timeout
+PASS edit after timeout
+image Limits
+PASS no history or save changes
+PASS focus readingLight1
+image readingLight1
+PASS focus globeSE
+image globeSE
+PASS focus glass0
+image glass0
+PASS focus cups3
+image cups3
+PASS white volume
+PASS open cover
+image Cover
+image Spread
+image SpreadEN
+image Collection
+PASS view opens selected book
+PASS back retains page
+PASS black computer
+PASS news section 0
+image Report0
+PASS news section 1
+image Report1
+image ReportEN
+PASS news section 2
+image Report2
+image PhotoHover
+PASS click to enlarge news
+image Photo
+image Loft
+image Clerk
+image Requests
+image Evidence
+PASS view opens receipt
+image Receipt
+PASS return to receipt row
+image Sketch
+image Counsel
+image CounselReply
+image Final
+compact 1280x720
+image Compact
+INTERFACE COMPLETE

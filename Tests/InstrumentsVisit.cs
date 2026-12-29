@@ -233,6 +233,10 @@ public sealed partial class GalleryReader {
         Require(!story.ToggleSupplement("E10")&&story.S.signedExhibits.Contains("E10"),"sealed record immutable");
         Into("lift");Into("");
         Require(!atPress&&transform.position==original,"release camera for witness");
+        OpenJournal();SetSection(5);
+        Require(rows.Count==1&&rows[0]=="signed","signed note available");
+        yield return Shot("SignedNote");
+        BackPanel();
         taskUntil=noticeUntil=0;
         transform.position=pressRoot.position+new Vector3(.015f,.68f,-1.42f);
         transform.LookAt(pressRoot.position+Vector3.up*.15f);eye.fieldOfView=29;

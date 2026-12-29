@@ -116,12 +116,21 @@ public sealed partial class GalleryReader {
   var ink=new R(0,0,1,1);
   var picture=photoZoom?FitPicture(report.image,ink,0,-40,700,1264):FitPicture(report.image,ink,-280,-10,440,704);
   if(Event.current.type==EventType.Repaint)GUI.DrawTextureWithTexCoords(picture,PrintImage(report.image),ink,false);
+  Underline(195,picture,picture.x,picture.width,picture.yMax+5);
   if(Click(picture)){photoZoom=!photoZoom;return;}
   if(!photoZoom){
    Write(Local("慧骃国画报","The Houyhnhnm Illustrated"),-632,-305,660,43,true);
-   Write(text.section+"       "+(reportIndex+1).ToString("00")+"  /  "+reports.Length.ToString("00"),
-          124,-302,498,23,false,A.MiddleRight);
-   if(Event.current.type==EventType.Repaint)GUI.DrawTexture(new R(-632,-257,1254,1.5f),Texture2D.whiteTexture);
+   ChapterRule(-632,-257,1254);
+   float track=500f/reports.Length;
+   for(int i=0;i<reports.Length;i++){
+    var tab=new R(122+track*i,-330,track,65);
+    var section=English?reports[i].en.section:reports[i].zh.section;
+    bool on=i==reportIndex;
+    Caption(section,tab.x,tab.center.y,tab.width,24,A.MiddleCenter,on||tab.Contains(mouse)?1:.68f);
+    Underline(200+i,tab,tab.x+18,track-36,-271,on);
+    if(Click(tab)){BrowseNews(sourceBook,i-reportIndex);return;}
+   }
+   Caption((reportIndex+1).ToString("00")+"  /  "+reports.Length.ToString("00"),-14,-298,80,20,A.MiddleRight);
    Write(text.headline,122,-190,504,37,true);
    Paragraph(text.body,122,-116,504,420,English?24:26);
    Write(text.caption,-632,picture.yMax+40,704,21);

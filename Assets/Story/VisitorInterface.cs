@@ -92,7 +92,7 @@ public sealed partial class GalleryReader
     string RowLabel(string key){
         switch(key){
             case "task":return "当前任务";
-            case "controls":return "操作";
+            case "controls":return "操作指南";
             case "restart":return "重新开始";
             case "ending":return "重看结局";
             case "signed":return "Y-07-D　审议记录";
@@ -104,8 +104,6 @@ public sealed partial class GalleryReader
     string Inventory=>story.S.hasResidentBadge?"正式居民徽章":story.S.hasEnvoyBadge?"使者徽章　公共议事协助资格":story.BadgeReturned?"使者徽章已归还":"";
     string RowText(string key){
         switch(key){
-            case "task":return story.Task+"\n\n"+Room+"　"+Inventory+"\n\n"+Assistance()+(saveError!=null?"\n"+saveError:"");
-            case "controls":return "方向键　行走　　 Shift　快走\n鼠标　观察　　 单击　锁定视角\nX　交谈　　 Y　阅读与查看\nQ　自由提问　　 回车　发送　　 Esc　返回\nA　确认选项　　 B　返回　　 E　过门\nTab　档案　　 J　任务与方向\n\n电梯口 E 观景，F 直达。舱内看向空处长按 E 跳过。L 切换书画语言。审议时上下选层、左右旋转。按住蹄印或 A 签署，提交后自动保存。";
             case "restart":return "从穹顶大厅开始新的一次访问。确认前不会清空当前进度。";
             case "ending":return "重看最后的字幕，或回到居留审议。";
             case "signed":return story.SignedText;
@@ -124,7 +122,7 @@ public sealed partial class GalleryReader
         if(k=="restart"){Talk("resetVisit");return;}
         if(story.Docs.ContainsKey(k)){ReadDocument(k);return;}
         if(section==4){journal=false;mode=Mode.Index;selection=cursorIndex;returnToBook=false;Revisit();return;}
-        if(k=="task"||k=="controls"||k=="signed")FinishPanel();
+        // Task, controls and the signed record are already shown in full.
     }
     void HandlePanel(){
         if(openedOn==Time.frameCount||LockedBeat||asking)return;
@@ -272,7 +270,7 @@ public sealed partial class GalleryReader
         var ev=Event.current;if(!asking&&ev.type!=EventType.MouseDown&&ev.type!=EventType.Repaint)return;
         var m=GUI.matrix;var c=GUI.color;var depth=GUI.depth;
         float k=DesignScale;var mid=new Vector2(Screen.width*.5f,Screen.height*.5f);
-        mouse=(ev.mousePosition-mid)/k;
+        ReadPointer(ev,mid,k);
         GUI.depth=-65;GUI.color=Color.white;
         if(KeepView&&!atPress){
             try{PaintGesture(ev);}
@@ -280,7 +278,7 @@ public sealed partial class GalleryReader
             return;
         }
         GUI.matrix=Matrix4x4.TRS(mid,Quaternion.identity,new Vector3(k,k,1));
-        try{if(asking)PaintQuestion();else if(atPress)PaintPress();else if(journal)PaintJournal();else PaintConversation();}
+        try{if(!atPress)PageShade();if(asking)PaintQuestion();else if(atPress)PaintPress();else if(journal)PaintJournal();else PaintConversation();}
         finally{GUI.matrix=m;GUI.depth=depth;GUI.color=c;}
     }
     // Leave the camera untouched while actors are communicating with gestures.
@@ -341,10 +339,6 @@ public sealed partial class GalleryReader
         }
         for(int j=0;j<3;j++)Loop(-185+4*j,-99-j*2,23+j*2,29+j*2,j);
     }
-    static void ChoiceMark(float x,float y){
-        if(Event.current.type==EventType.Repaint)
-            GUI.DrawTexture(new R(x-30,y,15,1.5f),Texture2D.whiteTexture);
-    }
     void PaintConversation(){
         bool ending=AtEnd;
         bool viewSlip=story.Id=="@E10"&&receipt;
@@ -353,6 +347,7 @@ public sealed partial class GalleryReader
         if(examining!=null){
             if(Event.current.type==EventType.Repaint)GUI.DrawTexture(new R(-681,-312,672,576),propPortrait.Picture);
             Write(story.Who,43,-170,592,47,true);
+            ChapterRule(43,-126,592);
             Paragraph(story.Body,43,-89,592,400,30);
             var back=Slot(4);
             Write("[B]　返回",back.x,FooterY,back.width,24,back.Contains(mouse),A.MiddleCenter);
@@ -367,12 +362,15 @@ public sealed partial class GalleryReader
         float w=side?615:doc?885:978;
         float textHeight=Mathf.Clamp(Measure(story.Body,w,size),70,doc?420:184);
         float row=n>5?46:58;
-        float header=60;
+        float header=ending?60:85;
         float space=35;
         bool evidence=story.Id=="@fault"||story.Id=="@weight";
-        float total=header+textHeight+space+n*row+(evidence&&n>1?155:0);
+        float fixedHeight=header+space+n*row+(evidence&&n>1?155:0);
+        textHeight=Mathf.Min(textHeight,Mathf.Max(65,674-fixedHeight));
+        float total=fixedHeight+textHeight;
         float top=-total*.5f-18;
         float x=side?15:-w*.5f;
+        if(!ending)ChapterRule(x,top+58,w);
         if(viewSlip&&Event.current.type==EventType.Repaint)
             receipt.DrawWriting(new R(-645,-186,594,396));
         if(viewSketch&&Event.current.type==EventType.Repaint)Sketch();
@@ -383,7 +381,7 @@ public sealed partial class GalleryReader
             if(plate)GUI.DrawTexture(area,PrintImage(plate),ScaleMode.ScaleToFit,true);
         }
         if(!string.IsNullOrEmpty(story.Who))
-            Write(story.Who,x,top+header*.37f,w,doc?35:24,doc,ending?A.MiddleCenter:A.MiddleLeft);
+            Write(story.Who,x,top+19,w,doc?36:30,true,ending?A.MiddleCenter:A.MiddleLeft);
         Copy(story.Body,new R(x,top+header,w,textHeight),size,ending);
         float y=top+header+textHeight+space;
         if(LockedBeat)return;
@@ -405,13 +403,16 @@ public sealed partial class GalleryReader
                 GUI.DrawTexture(new R(x+66,b.yMax-5,(w-66)*progress,3),Texture2D.whiteTexture);
             }
             if(n==1&&label=="继续"&&string.IsNullOrEmpty(story.Options[i].to))label="返回";
-            if(!ending&&n>1)Write((i+1).ToString("00"),x,b.center.y,50,20,active);
+            if(active&&!ending){
+                Ink(new R(x-9,b.y+3,w+9,row-6),.06f);
+                Bead(x-23,b.center.y,7,1);
+            }
+            if(!ending&&n>1)Caption((i+1).ToString("00"),x+5,b.center.y,50,21,A.MiddleLeft,active?1:.64f);
             var line=ending?b:new R(x+(n>1?66:0),b.y,w-(n>1?66:0),row);
-            if(active)line.x+=ending?0:9;
+            if(active&&!ending)line.xMin+=9;
             Copy(label,line,n>5?23:25,ending);
-            if(active&&!ending)ChoiceMark(x,b.center.y);
             if(!signature||signKey==KeyCode.None){
-                float span=Mathf.Min(line.width,Width(Face(n>5?23:25),new GUIContent(label)));
+                float span=Mathf.Min(line.width,Width(Face(n>5?23:25,false,A.MiddleLeft,true),new GUIContent(label)));
                 Underline(50+i,b,ending?b.center.x-span*.5f:line.x,span,b.yMax-5,active);
             }
         }
@@ -419,49 +420,111 @@ public sealed partial class GalleryReader
             var k=story.S.collectedEvidence.Find(key=>story.Docs[key].title==story.Options[cursorIndex].label);
             if(k!=null)Copy(story.Docs[k].body,new R(x,y+n*row+16,w,138),21);
         }
-        if(!ending){
-            string help=story.Id=="opinion"&&cursorIndex<0?"上下键选择或点击选项　　 A　确认　　 B　返回":
-                story.Id=="sign"?"上下键　选择　　 长按签署　　 B　修改意见":"上下键　选择　　　 A　确认　　　 B　返回";
-            Write(help,x,FooterY,w,20,false,A.MiddleCenter);
-            if(CanQuestion){
-                Write("Q　自由提问",310,FooterY,179,21,false,A.MiddleRight);
-                Underline(98,new R(317,FooterY-28,179,56),358,129,FooterY+20);
-                if(Click(new R(317,FooterY-28,179,56))){BeginQuestion();return;}
-            }
-            if(Click(new R(x+w*.5f+77,FooterY-28,190,56)))BackPanel();
+        if(ending)return;
+        if(story.Id=="sign"){
+            Write("按住 A 签署",x,FooterY,w,21,false,A.MiddleCenter);
+            if(FootAction(99,269,190,"B","修改意见"))BackPanel();
+            return;
         }
+        if(n>1)Caption("上下键　选择",CanQuestion?-414:-336,FooterY,176,21,A.MiddleCenter);
+        if(n>0&&FootAction(97,n==1?-103:CanQuestion?-113:-18,185,"A","确认",cursorIndex>=0)){
+            SelectOption(cursorIndex,KeyCode.Mouse0);return;
+        }
+        if(FootAction(99,n==1?103:CanQuestion?92:217,185,"B","返回")){BackPanel();return;}
+        if(CanQuestion&&FootAction(98,351,234,"Q","自由提问"))BeginQuestion();
+    }
+    static readonly string[] emptySection={
+        "", "查到港口事故的材料后，可以在这里回看。", "读过的离岗记录和探视回执会收在这里。",
+        "有关居留资格的材料会收在这里。", "读完一本书或看过一幅画，就能在这里重温。",
+        "签署审议意见后，可以在这里核对当时提交的材料。",
+        "沿书库南侧弯梯上楼，看看两座桥尽头和北侧环廊的书柜。"
+    };
+    static readonly (string key,string meaning)[] shortcuts={
+        ("方向键","行走"),("Shift","快走"),("鼠标","观察"),("单击","锁定视角"),
+        ("X","交谈"),("Y","阅读与查看"),("Q","自由提问"),("回车","发送问题"),
+        ("A","确认选择"),("B / Esc","返回"),("Tab","调查笔记"),("J","任务与方向"),
+        ("E","过门或乘电梯"),("F","电梯直达"),("L","切换书画语言"),("长按 A","签署意见")
+    };
+    void PaintControls(){
+        for(int i=0;i<shortcuts.Length;i++){
+            float x=-113+(i%2)*359,y=-84+(i/2)*39;
+            var item=shortcuts[i];
+            Caption(item.key,x,y,104,22);
+            Write(item.meaning,x+115,y,218,23);
+        }
+        Rule(-113,214,693);
+        Caption("在电梯内看向空处，长按 E 跳过行程。", -113,247,693);
+        Caption("审议时上下选层，左右旋转。长按蹄印或 A 签署并保存。",-113,279,693);
     }
     void PaintJournal(){
-        Write("调查笔记",-568,-335,430,45,true);
-        Write(story.Quest.title,110,-335,458,24,false,A.MiddleRight);
+        const float x=-580,w=1160;
+        Write("调查笔记",x,-333,428,43,true);
+        Caption(story.Quest.title,115,-329,465,24,A.MiddleRight);
+        ChapterRule(x,-284,w);
+        float pitch=w/headings.Length;
         for(int i=0;i<headings.Length;i++){
-            float pitch=1170f/headings.Length;
-            var box=new R(-586+i*pitch,-279,pitch-7,60);
+            var box=new R(x+i*pitch,-268,pitch,65);
             if(Click(box)){SetSection(i);return;}
-            Write(headings[i],box.x,-252,box.width,25,section==i||box.Contains(mouse),A.MiddleCenter);
-            Underline(70+i,box,box.center.x-43,86,-227,section==i);
+            bool active=section==i;
+            Caption(headings[i],box.x,box.center.y,box.width,25,A.MiddleCenter,active||box.Contains(mouse)?1:.67f);
+            float span=headings[i].Length*25;
+            Underline(70+i,box,box.center.x-span/2,span,-210,active);
         }
-        if(rows.Count==0)Write(section==6?"沿书库南侧弯梯上楼，看看两座桥尽头和北侧环廊的书柜。":"尚无记录",-400,12,800,26,false,A.MiddleCenter);
-        else{
+        if(rows.Count==0){
+            Write("尚无记录",x,-9,w,30,true,A.MiddleCenter);
+            Caption(emptySection[section],x,57,w,23,A.MiddleCenter);
+        }else{
             int start=Mathf.Clamp(cursorIndex-4,0,Mathf.Max(0,rows.Count-9));
+            Ink(new R(-164,-160,Mathf.Max(1/DesignScale,1),448),.26f);
             for(int i=start;i<Mathf.Min(rows.Count,start+9);i++){
-                var line=new R(-558,-176+(i-start)*51,387,49);
-                Underline(82+i,line,line.x+15,Mathf.Min(330,RowLabel(rows[i]).Length*24),line.yMax-4,cursorIndex==i);
-                if(Click(line)){if(cursorIndex==i)OpenRow();else cursorIndex=i;return;}
-                if(i==cursorIndex&&Event.current.type==EventType.Repaint)GUI.DrawTexture(new R(-566,line.center.y,14,1.5f),Texture2D.whiteTexture);
-                Write(RowLabel(rows[i]),line.x+(cursorIndex==i?28:12),line.center.y,355,25,cursorIndex==i||line.Contains(mouse));
+                var line=new R(x,-169+(i-start)*51,389,50);
+                string title=RowLabel(rows[i]);
+                bool active=i==cursorIndex;
+                if(Click(line)){if(active)OpenRow();else cursorIndex=i;return;}
+                if(active||line.Contains(mouse))Ink(line,active?.09f:.045f);
+                if(active)Bead(x+16,line.center.y,7,1);
+                Write(title,x+37,line.center.y,342,25,active);
+                Underline(82+i-start,line,x+37,Mathf.Min(342,Width(Face(25,active,A.MiddleLeft,true),new GUIContent(title))),line.yMax-4,active);
             }
-            var key=rows[cursorIndex];string label=RowLabel(key);
-            Write(label,-102,-147,660,33,true);
+            string key=rows[cursorIndex];
+            Write(RowLabel(key),-113,-143,550,34,true);
+            Caption((cursorIndex+1).ToString("00")+"   /   "+rows.Count.ToString("00"),452,-143,128,20,A.MiddleRight);
             string info="";
             if(story.Docs.TryGetValue(key,out var d)){
-                int i=story.S.collectedEvidence.IndexOf(key);
-                info=story.IsLoft(key)?d.where:d.where+"　"+(story.S.foundIn[i]==0?"序章":"第 "+story.S.foundIn[i]+" 章")+"收录　"+story.ExhibitStatus(key);
+                info=d.where;
+                if(!story.IsLoft(key)){
+                    int i=story.S.collectedEvidence.IndexOf(key);
+                    int chapter=story.S.foundIn[i];
+                    string status=story.ExhibitStatus(key);
+                    info+="　"+(chapter==0?"序章":"第 "+chapter+" 章")+"收录"+(status==""?"":"　"+status);
+                }
             }
-            if(info!="")Write(info,-102,-87,665,21);
-            Copy(RowText(key),new R(-102,info==""?-108:-65,665,info==""?383:345),24);
+            if(info!="")Caption(info,-113,-87,693,21);
+            float top=info==""?-102:-55;
+            if(key=="controls")PaintControls();
+            else if(key=="task"){
+                Caption(Room+(Inventory==""?"":"　"+Inventory),-113,-84,693,21);
+                Copy(story.Task,new R(-113,-40,693,108),28);
+                Rule(-113,92,690);
+                Caption("怎么走",-113,133,584,21);
+                Copy(Assistance()+(saveError==null?"":"\n"+saveError),new R(-113,157,693,132),24);
+            }else{
+                string body=RowText(key);
+                float height=Mathf.Min(295-top,Measure(body,693,25));
+                Copy(body,new R(-113,top+9,693,height),25);
+            }
         }
-        Write("左右键　分类　　 上下键　选择　　 Y　查看　　 B　返回",-570,FooterY,1140,21,false,A.MiddleCenter);
-        if(Click(new R(125,FooterY-30,215,60)))FinishPanel();
+        Rule(x,312,w);
+        if(FootAction(101,-483,190,"←","上一类")){SetSection(section-1);return;}
+        if(FootAction(102,-242,190,"→","下一类")){SetSection(section+1);return;}
+        if(rows.Count>1)Caption("上下键　选择",-100,FooterY,200,21,A.MiddleCenter);
+        if(rows.Count>0){
+            var key=rows[cursorIndex];
+            bool canRead=story.Docs.ContainsKey(key)||section==4||key=="restart"||key=="ending";
+            if(canRead&&FootAction(103,230,210,"Y",key=="restart"?"查看提示":key=="ending"?"重看":"查看")){
+                OpenRow();return;
+            }
+        }
+        if(FootAction(104,482,190,"B","返回"))FinishPanel();
     }
 }
