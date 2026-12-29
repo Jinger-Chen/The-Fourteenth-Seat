@@ -36,8 +36,9 @@ public sealed partial class GalleryReader {
    var image=new Texture2D(2,2,TextureFormat.RGB24,true,false){name=report.id+"_photo",
     wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Trilinear};
    owned.Add(image);
-   if(!image.LoadImage(File.ReadAllBytes(Path.Combine(folder,report.photo+".png")),true))
+   if(!image.LoadImage(File.ReadAllBytes(Path.Combine(folder,report.photo+".png")),false))
     throw new InvalidDataException(report.photo);
+   ToneNewsPhoto(image);
    report.image=image;
    report.preview=ScreenPreview(report);
   }
@@ -46,6 +47,27 @@ public sealed partial class GalleryReader {
    // An issue can have fewer stories than there are physical screens.
    SelectNews(device,device.order%ReportCount);
   }
+ }
+ // Grade the decoded sRGB print once, before generating the shared CRT preview.
+ // The reader and enlargement use this same texture. Leave the source PNG intact.
+ static void ToneNewsPhoto(Texture2D image){
+  var pixels=image.GetPixels32();
+  uint seed=9173;
+  for(int i=0;i<pixels.Length;i++){
+   var c=pixels[i];
+   // A little less chroma, softer blacks and warm paper whites.
+   float grey=.2126f*c.r+.7152f*c.g+.0722f*c.b;
+   const float fade=.085f;
+   // Fixed, monochrome grain. It won't flicker or consume gameplay randomness.
+   seed=unchecked(seed*1664525u+1013904223u);
+   float grain=((int)(seed>>24)-(int)((seed>>16)&255))*(4f/255f);
+   c.r=(byte)(10.5f+(c.r+(grey-c.r)*fade)*(241f/255f)+grain);
+   c.g=(byte)(10.5f+(c.g+(grey-c.g)*fade)*(236f/255f)+grain);
+   c.b=(byte)(12.5f+(c.b+(grey-c.b)*fade)*(223f/255f)+grain);
+   pixels[i]=c;
+  }
+  image.SetPixels32(pixels);
+  image.Apply(true,true);
  }
  // Keep the full composition on the rounded 4:3 glass. Reuse one small
  // preview per photo across the five screens, never resample the article.
