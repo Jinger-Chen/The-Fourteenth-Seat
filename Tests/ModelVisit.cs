@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
 using System.IO;
+using System.Net.Http;
+using System.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 public sealed partial class GalleryReader {
@@ -47,10 +49,24 @@ public sealed partial class GalleryReader {
             byte[] bytes=new byte[int.Parse(len)];
             for(int i=0;i<bytes.Length;){int n=stream.Read(bytes,i,bytes.Length-i);if(n<=0)throw new EndOfStreamException();i+=n;}
             string body=System.Text.Encoding.UTF8.GetString(bytes);
-            if(!header.StartsWith("POST /v1/chat/completions ")||!body.Contains("沙漏")||!body.Contains("慧骃屋主")||body.Contains("Y-12"))throw new Exception("unexpected context");
+            if(header.ToLowerInvariant().Contains("authorization:")||!header.StartsWith("POST /v1/chat/completions ")||!body.Contains("沙漏")||!body.Contains("慧骃屋主")||body.Contains("Y-12"))throw new Exception("unexpected context");
             byte[] data=System.Text.Encoding.UTF8.GetBytes("{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"您看漏口，那是微粒珍珠。\"}}]}");
             byte[] start=System.Text.Encoding.UTF8.GetBytes("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: "+data.Length+"\r\n\r\n");
             stream.Write(start,0,start.Length);stream.Write(data,0,data.Length);
+        }
+    }
+    // No socket is opened for the cloud test, even when the request is invalid.
+    sealed class FakeDeepSeek:HttpMessageHandler {
+        public bool valid;
+        public int status=200;
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage req,System.Threading.CancellationToken token){
+            string payload=await req.Content.ReadAsStringAsync();
+            valid=req.Method==HttpMethod.Post&&req.RequestUri.AbsoluteUri=="https://api.deepseek.com/chat/completions"&&
+                req.Headers.Authorization?.ToString()=="Bearer mock-only"&&!payload.Contains("mock-only")&&
+                payload.Contains("\"model\":\"deepseek-flash\"")&&payload.Contains("\"thinking\":{\"type\":\"disabled\"}")&&
+                payload.Contains("沙漏")&&payload.Contains("慧骃屋主")&&!payload.Contains("Y-12");
+            return new HttpResponseMessage((System.Net.HttpStatusCode)status){
+                Content=new StringContent(status==200?"{\"choices\":[{\"message\":{\"content\":\"漏口只能容下一颗珍珠。\"}}]}":"mock-only")};
         }
     }
     IEnumerator ProbeRun(){
@@ -59,6 +75,8 @@ public sealed partial class GalleryReader {
         if(Room!=Hall)yield break;
         var listener=new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback,0);listener.Start();
         var port=((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
+        Environment.SetEnvironmentVariable("SEAT_CHAT_PROVIDER",null);
+        Environment.SetEnvironmentVariable("DEEPSEEK_API_KEY","mock-only");
         Environment.SetEnvironmentVariable("SEAT_CHAT_MODEL","test-fixture");
         Environment.SetEnvironmentVariable("SEAT_CHAT_URL","http://127.0.0.1:"+port+"/v1/chat/completions");
         var task=System.Threading.Tasks.Task.Run(()=>ReplyOnce(listener));
@@ -73,6 +91,25 @@ public sealed partial class GalleryReader {
         Require(source.StartsWith("本地案卷")&&reply.Contains("十七遍"),"fallback after service stops");
         questionInput="再说一次";SubmitQuestion();EndQuestion();
         Require(!asking&&pendingAnswer==null&&reply=="","cancel and erase");
+        Environment.SetEnvironmentVariable("SEAT_CHAT_PROVIDER","deepseek");
+        BeginQuestion();
+        Require(source=="DeepSeek"&&LocalDialogue.Enabled,"explicit DeepSeek selected over configured loopback");
+        var fake=new FakeDeepSeek();
+        using(var transport=new HttpClient(fake)){
+            foreach(int code in new[]{200,401,402,429}){
+                fake.status=code;fake.valid=false;
+                var result=LocalDialogue.Ask(story.Who,story.Body,"微粒珍珠","","沙漏里是什么？",default,transport);
+                while(!result.IsCompleted)yield return null;
+                Require(fake.valid,"fixed HTTPS endpoint, authorization, no key in body, model and context");
+                Require(result.IsCompletedSuccessfully,"mock request completed");
+                var (line,issue)=result.Result;
+                Require(code==200?line=="漏口只能容下一颗珍珠。"&&issue=="":line==""&&
+                    issue==(code==401?"密钥验证失败":code==402?"账户余额不足":"请求过于频繁"),"mock DeepSeek status "+code);
+            }
+        }
+        EndQuestion();
+        Environment.SetEnvironmentVariable("DEEPSEEK_API_KEY",null);
+        Require(!LocalDialogue.Enabled,"no cloud or implicit loopback fallback without key");
         Record("MODEL FIXTURE COMPLETE");Application.Quit();
     }
 }

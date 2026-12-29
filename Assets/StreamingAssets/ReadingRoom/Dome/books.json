@@ -1,0 +1,772 @@
+{
+  "books": [
+    {
+      "id": "DOME_01",
+      "title": "Rivers Underfoot",
+      "credit": "Map Room · Proof copy",
+      "color": "DCE1DE",
+      "zone": "Dome · east · lower",
+      "shelf": 1,
+      "slot": 1,
+      "pages": [
+        {
+          "heading": "Eyes closed",
+          "text": "Press the spine and fine silver pins rise through the paper. With her eyes shut, a foal traced the river to the sea with one hoof."
+        },
+        {
+          "heading": "After the flood",
+          "text": "The river changed course overnight. By dawn the gauges had sent in their readings. Yesterday’s ford was a deep groove in the page."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "蹄下的河流",
+        "credit": "制图室·试印本",
+        "zone": "穹顶书库 · 东侧 · 下层",
+        "pages": [
+          {
+            "heading": "闭上眼睛",
+            "text": "沿书脊踏一下，细银针就从纸里升起。幼驹闭着眼，用前蹄顺着河谷走到了海边。"
+          },
+          {
+            "heading": "涨水以后",
+            "text": "春汛改了河道。清早，沿河各站传来新水位。再翻到这一页，昨天还能过河的浅滩，摸起来已经是一道深沟了。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "arch",
+        "mirror",
+        "threshold",
+        "countermark"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "leaf"
+      ]
+    },
+    {
+      "id": "DOME_02",
+      "title": "The Night Proof",
+      "credit": "Library · Proofreader’s log",
+      "color": "DCE1DE",
+      "zone": "Dome · east · upper",
+      "shelf": 1,
+      "slot": 3,
+      "pages": [
+        {
+          "heading": "Line six",
+          "text": "There is a bead beneath each sign. Skip a word when reading aloud and its bead taps the proofreader’s hoof."
+        },
+        {
+          "heading": "No laughing",
+          "text": "Last night we proofed a book of jokes for foals. The laughter began at line six. Beads went everywhere. One came back inside the book."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "夜间校样",
+        "credit": "书库·校对簿",
+        "zone": "穹顶书库 · 东侧 · 上层",
+        "pages": [
+          {
+            "heading": "第六行",
+            "text": "每个字下都藏着一粒小珠。念漏了哪个字，那粒珠子便跳起来，碰一下校对员的蹄尖。"
+          },
+          {
+            "heading": "不许笑",
+            "text": "昨夜校到幼驹的笑话集。校对员从第六行笑起，满桌的珠子跳个没完。今晨交回来的书里还夹着一粒。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "arch",
+        "ribbon",
+        "mirror",
+        "absence"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "leaf"
+      ]
+    },
+    {
+      "id": "DOME_03",
+      "title": "A Score for a Bridge",
+      "credit": "Riverbend Players · Full score",
+      "color": "DCE1DE",
+      "zone": "Dome · northeast · lower",
+      "shelf": 3,
+      "slot": 1,
+      "pages": [
+        {
+          "heading": "Crossing",
+          "text": "Silver pipes of different lengths hang beneath the planks. Four Houyhnhnms set out in pairs from opposite banks. Each hoof strikes a note."
+        },
+        {
+          "heading": "A rest",
+          "text": "Four beats at the end are left to the echo under the bridge. In fog it lingers. The conductor waits, hoof raised, until the last note fades."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "一座桥的乐谱",
+        "credit": "河湾乐社·总谱",
+        "zone": "穹顶书库 · 东北侧 · 下层",
+        "pages": [
+          {
+            "heading": "过桥的步子",
+            "text": "桥板下悬着长短不一的银管。四名慧骃从桥的两头同时起步，照谱交错，走完正好奏完一支曲子。"
+          },
+          {
+            "heading": "休止",
+            "text": "总谱末尾留了四拍空白。那是给桥下的回声留的。雾天回声格外长，指挥得等到最后一声消失才抬蹄。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "hold",
+        "mirror",
+        "absence",
+        "ribbon"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "track"
+      ]
+    },
+    {
+      "id": "DOME_04",
+      "title": "A Borrowed Voice",
+      "credit": "Opera House · Property book",
+      "color": "DCE1DE",
+      "zone": "Dome · northeast · upper",
+      "shelf": 3,
+      "slot": 3,
+      "pages": [
+        {
+          "heading": "Before the curtain",
+          "text": "Our lead singer lost her voice. The tuner fetched the silver foil from last year’s rehearsal and pressed its grooves into a mask."
+        },
+        {
+          "heading": "Act Two",
+          "text": "One breath through the mask brought back her high notes. Halfway through, we heard a cough. A window had been open at rehearsal."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "借来的嗓音",
+        "credit": "歌剧院·道具簿",
+        "zone": "穹顶书库 · 东北侧 · 上层",
+        "pages": [
+          {
+            "heading": "开演前",
+            "text": "主唱患了喉疾。调音师取出她去年试唱过的银箔，把上面的细纹一道道压进面具。"
+          },
+          {
+            "heading": "第二幕",
+            "text": "她戴上面具，只须呼气便能唱出旧日的高音。唱到一半，台下传来一声轻咳。去年试唱时，窗外恰好也有谁咳了一声。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "hold",
+        "ribbon",
+        "arch",
+        "recess"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "track"
+      ]
+    },
+    {
+      "id": "DOME_05",
+      "title": "The Fog Post",
+      "credit": "North Shore Post · Duty book",
+      "color": "DCE1DE",
+      "zone": "Dome · north · left above the arch",
+      "shelf": 5,
+      "slot": 1,
+      "pages": [
+        {
+          "heading": "Listen for the post",
+          "text": "In fog, house numbers disappear. A letter dropped at the post sets a buried pipe whispering the addressee’s name in the right porch."
+        },
+        {
+          "heading": "Returned",
+          "text": "Two porches called the same name seven times. The two Houyhnhnms opened the envelope together. Inside was a sketch of the pear tree they had planted as foals."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "雾中的邮路",
+        "credit": "北岸邮局·值班簿",
+        "zone": "穹顶书库 · 北侧 · 门拱上方左侧",
+        "pages": [
+          {
+            "heading": "听信",
+            "text": "雾季看不清门牌。邮筒接到信，便把收信者的名字顺着地下的细管，轻轻念进他家门廊里。"
+          },
+          {
+            "heading": "退信",
+            "text": "昨晚一封信在两座门廊间来回响了七遍。一对同名的慧骃各拆开半边信封。里面只画着他们小时候合种的梨树。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "leaf",
+        "mirror",
+        "track",
+        "threshold"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "brace"
+      ]
+    },
+    {
+      "id": "DOME_06",
+      "title": "Finding Home at Sea",
+      "credit": "Pilot School · Night lesson",
+      "color": "DCE1DE",
+      "zone": "Dome · north · right above the arch",
+      "shelf": 5,
+      "slot": 3,
+      "pages": [
+        {
+          "heading": "Home lights",
+          "text": "The coastal lights share a clock. Each flashes once a quarter hour. Count the interval between flashes to find your stretch of coast."
+        },
+        {
+          "heading": "First voyage",
+          "text": "Prick your home lights in order through this black sheet. When you miss them, hold it to the cabin lamp and roll the paper slowly past the flame."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "在海上辨认家门",
+        "credit": "领航学校·夜课",
+        "zone": "穹顶书库 · 北侧 · 门拱上方右侧",
+        "pages": [
+          {
+            "heading": "归航灯",
+            "text": "海岸的灯塔共用一只钟。每座塔在一刻里只亮一次。数过两道闪光之间的间隔，便知道船正对着哪片海岸。"
+          },
+          {
+            "heading": "给初次出海的幼驹",
+            "text": "在这张黑纸上扎出家乡的灯序。夜里想家时，举起来对着舱灯，慢慢把纸卷过去。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "leaf",
+        "ribbon",
+        "strike",
+        "track"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "brace"
+      ]
+    },
+    {
+      "id": "DOME_07",
+      "title": "First Frost",
+      "credit": "Orchard · Winter log",
+      "color": "DCE1DE",
+      "zone": "Dome · northwest · lower",
+      "shelf": 7,
+      "slot": 1,
+      "pages": [
+        {
+          "heading": "June heat",
+          "text": "In June we led the heat from the glasshouse into a cellar of black stones. Come winter the cracks were still hot enough to bake a pear."
+        },
+        {
+          "heading": "Midnight bloom",
+          "text": "Frost drew the fine silver wires taut and opened the cellar valves. Warmth rose along the roots. By dawn the old tree had put out two flowers."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "梨园的第一场霜",
+        "credit": "梨园·冬季日志",
+        "zone": "穹顶书库 · 西北侧 · 下层",
+        "pages": [
+          {
+            "heading": "六月的热气",
+            "text": "六月，园丁把温室里多余的热气引到地下，封在一窖黑石里。入冬前，石缝里还热得能烤熟一枚梨。"
+          },
+          {
+            "heading": "半夜开花",
+            "text": "霜落下来，最细的树枝先收紧了银丝。窖门一开，暖气沿着根须升上来。天亮时，老树竟多开了两朵花。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "track",
+        "mirror",
+        "ribbon",
+        "hold"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "threshold"
+      ]
+    },
+    {
+      "id": "DOME_08",
+      "title": "A Garden in Cloud",
+      "credit": "Summit Nursery · Field notes",
+      "color": "DCE1DE",
+      "zone": "Dome · northwest · upper",
+      "shelf": 7,
+      "slot": 3,
+      "pages": [
+        {
+          "heading": "Catching a cloud",
+          "text": "Two layers of silver mesh cover the roof. Morning cloud slips through. Drops follow the threads all the way down to the seed pots."
+        },
+        {
+          "heading": "Under the eaves",
+          "text": "We took out a row of pots and left one thread hanging. Two swallows come every morning to drink from its tip, taking turns."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "云房种植记",
+        "credit": "山顶苗圃·栽培录",
+        "zone": "穹顶书库 · 西北侧 · 上层",
+        "pages": [
+          {
+            "heading": "把云留下",
+            "text": "屋顶织着两层银网。早晨云从网眼里钻过去，细水珠就顺着银丝往下跑，滴进每一只苗盆里。"
+          },
+          {
+            "heading": "屋檐下",
+            "text": "一排苗盆撤走了，那条银丝却还留着。两只燕子每天飞来，轮流在丝头接水喝。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "track",
+        "ribbon",
+        "notch",
+        "countermark"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "threshold"
+      ]
+    },
+    {
+      "id": "DOME_09",
+      "title": "The First Word",
+      "credit": "Nursery · Dictation book",
+      "color": "DCE1DE",
+      "zone": "Dome · west · lower",
+      "shelf": 9,
+      "slot": 1,
+      "pages": [
+        {
+          "heading": "A new word",
+          "text": "A foal put her nose to the silver plate and called out. The plate traced a curve in the metal. We wrote “oats” beside it."
+        },
+        {
+          "heading": "Correction",
+          "text": "After she had eaten, she called again at the sight of the Yahoo who brought the oats. With a different Yahoo she was silent. Today we erased “oats”."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "幼驹的第一句话",
+        "credit": "育幼院·听写簿",
+        "zone": "穹顶书库 · 西侧 · 下层",
+        "pages": [
+          {
+            "heading": "新词",
+            "text": "幼驹把鼻尖贴在银片上，叫了一声。银片将声音刻成一道弯曲的线。我们在旁边写下了“燕麦”。"
+          },
+          {
+            "heading": "勘误",
+            "text": "后来她吃饱了，看见送燕麦的耶胡，还是那一声。换了另一名耶胡来，她就不叫了。今天把“燕麦”两个字擦掉了。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "brace",
+        "mirror",
+        "hold",
+        "absence"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "strike"
+      ]
+    },
+    {
+      "id": "DOME_10",
+      "title": "What Never Happened",
+      "credit": "Translation Office · Draft entry",
+      "color": "DCE1DE",
+      "zone": "Dome · west · upper",
+      "shelf": 9,
+      "slot": 3,
+      "pages": [
+        {
+          "heading": "An example",
+          "text": "Our guest asked for a word for saying a thing happened when it did not. We searched the voice cylinders and found only “to say the thing which is not”."
+        },
+        {
+          "heading": "From the theatre",
+          "text": "The theatre asks for a finer distinction. Last night a Houyhnhnm announced she was the moon. Even the youngest foal understood. Does that belong here too?"
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "没有发生的事",
+        "credit": "译馆·词条草稿",
+        "zone": "穹顶书库 · 西侧 · 上层",
+        "pages": [
+          {
+            "heading": "例句",
+            "text": "来客问，把没发生的事说成发生了，该用哪个词？译馆查遍各地的语音筒，只抄到一句“说了并非如此的事”。"
+          },
+          {
+            "heading": "戏院来函",
+            "text": "戏院请我们再分细些。昨晚台上的慧骃自称是月亮，连最小的幼驹都听懂了。难道这也该记在同一条下？"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "brace",
+        "ribbon",
+        "brace",
+        "ribbon"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "strike"
+      ]
+    },
+    {
+      "id": "DOME_11",
+      "title": "The Patient Tram",
+      "credit": "Circle Line · Trial log",
+      "color": "DCE1DE",
+      "zone": "Dome · southwest · lower",
+      "shelf": 11,
+      "slot": 1,
+      "pages": [
+        {
+          "heading": "Last tram",
+          "text": "Brass strips in the platform tell how far the last hoof is from the tram. The doors wait for that hoof to land inside. Older Houyhnhnms need never hurry."
+        },
+        {
+          "heading": "A second trial",
+          "text": "The doors closed on a Yahoo running up with the tools. Next morning we lifted the strips and fitted a second row of reeds to match his bare feet."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "等一等的车站",
+        "credit": "环城线·试车记录",
+        "zone": "穹顶书库 · 西南侧 · 下层",
+        "pages": [
+          {
+            "heading": "末班车",
+            "text": "站台的铜条能听出蹄声离车门还有多远。最后一声落在车厢里，门才合上。年长的慧骃从此不必赶车了。"
+          },
+          {
+            "heading": "试车补记",
+            "text": "跟车的耶胡抱着工具跑来，车门却合上了。次日我们取下铜条，照着他赤脚走过的印子，又加了一排簧片。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "threshold",
+        "mirror",
+        "recess",
+        "recess"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "recess"
+      ]
+    },
+    {
+      "id": "DOME_12",
+      "title": "Where the Cups Go",
+      "credit": "Water Room · Shift book",
+      "color": "DCE1DE",
+      "zone": "Dome · southwest · upper",
+      "shelf": 11,
+      "slot": 3,
+      "pages": [
+        {
+          "heading": "Order of bells",
+          "text": "Each press of a pedal sends a silver bead into a groove marked with a table number. The Yahoo on duty serves the Houyhnhnms in the order of the beads."
+        },
+        {
+          "heading": "End of shift",
+          "text": "There is one unnumbered bead left. Please keep it. I put it there to tell the next Yahoo that a cup of hot water is waiting on the sill."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "空杯的去向",
+        "credit": "水房·交班簿",
+        "zone": "穹顶书库 · 西南侧 · 上层",
+        "pages": [
+          {
+            "heading": "响铃次序",
+            "text": "踏板一响，水房的银珠便滚进一条刻着桌号的槽里。值班的耶胡照着珠子排好的顺序，提壶去给慧骃倒水。"
+          },
+          {
+            "heading": "末班交接",
+            "text": "末班还剩一枚没有桌号的珠子。别把它扔掉。那是我放的，提醒接班的耶胡，窗台上给他留着一杯热水。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "threshold",
+        "ribbon",
+        "volume",
+        "threshold"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "recess"
+      ]
+    },
+    {
+      "id": "DOME_13",
+      "title": "A Birthday Sky",
+      "credit": "Observatory · Loan register",
+      "color": "DCE1DE",
+      "zone": "Dome · south · lower",
+      "shelf": 13,
+      "slot": 1,
+      "pages": [
+        {
+          "heading": "Borrow a night",
+          "text": "Set a date on the silver dial. Pinholes in the dome slide into place to show that night’s sky. Most Houyhnhnms ask for the night of their birth."
+        },
+        {
+          "heading": "No date",
+          "text": "A Yahoo knew only that a star had trailed a long tail on the night he was born. The astronomer found three such nights. He let him take all three."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "生日那夜的天空",
+        "credit": "观星台·借阅册",
+        "zone": "穹顶书库 · 南侧 · 下层",
+        "pages": [
+          {
+            "heading": "借一夜星光",
+            "text": "在穹顶下的银盘上拨出年月日，屋顶的针孔便会移动，重现那一夜的星空。来借星图的慧骃大多选自己出生的日子。"
+          },
+          {
+            "heading": "无日期",
+            "text": "一个耶胡只记得，他出生那夜有颗星拖着很长的尾巴。观星员替他翻了半宿，找出三个夜晚，让他都带走了。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "strike",
+        "mirror",
+        "countermark",
+        "track"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "mirror"
+      ]
+    },
+    {
+      "id": "DOME_14",
+      "title": "The Moon Garden",
+      "credit": "Botanic Hall · Night notes",
+      "color": "DCE1DE",
+      "zone": "Dome · south · upper",
+      "shelf": 13,
+      "slot": 3,
+      "pages": [
+        {
+          "heading": "Moonrise",
+          "text": "A row of mirrors follows the moon, sending its light three floors underground. A white flower there blooms at full moon. It has not seen the sky in three years."
+        },
+        {
+          "heading": "One mirror short",
+          "text": "A mirror was away for polishing. The bud stayed shut until the night Yahoo tilted a basin of water. Then we saw two flowers, one on the stem and one in the basin."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "月光花圃",
+        "credit": "植物馆·夜班手记",
+        "zone": "穹顶书库 · 南侧 · 上层",
+        "pages": [
+          {
+            "heading": "月升",
+            "text": "一排银镜跟着月亮转动，把月光引到地下三层。那里有一株只在满月开放的白花，三年没见过天空。"
+          },
+          {
+            "heading": "少了一面镜子",
+            "text": "昨夜卸下一面镜子送去抛光，花苞迟迟没开。守夜的耶胡端来一盆清水，调了调角度。花开在水里，也开在枝头。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "strike",
+        "ribbon",
+        "leaf",
+        "hold"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "mirror"
+      ]
+    },
+    {
+      "id": "DOME_15",
+      "title": "Beyond the Tide Line",
+      "credit": "Survey Ship · Logbook",
+      "color": "DCE1DE",
+      "zone": "Dome · southeast · lower",
+      "shelf": 15,
+      "slot": 1,
+      "pages": [
+        {
+          "heading": "Soundings",
+          "text": "Strike the hull and wait for the seabed to answer. A silver pen rises and falls with the echo. By morning a whole submerged mountain has crossed the paper."
+        },
+        {
+          "heading": "A second mountain",
+          "text": "On our return the mountain had moved half a mile south. We followed it for two days. On the third morning a plume of water rose from the summit."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "潮线以外",
+        "credit": "测绘船·航海日记",
+        "zone": "穹顶书库 · 东南侧 · 下层",
+        "pages": [
+          {
+            "heading": "回声测深",
+            "text": "船底敲一声，等海床把声音送回来。银笔随回声升降。航行一夜，纸卷上便多出一整座藏在海里的山。"
+          },
+          {
+            "heading": "第二座山",
+            "text": "午后原路返回，那座山竟往南移了半里。我们收起测绳，跟了它两天。第三天清晨，山顶喷出一柱水。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "recess",
+        "mirror",
+        "threshold",
+        "countermark"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "ribbon"
+      ]
+    },
+    {
+      "id": "DOME_16",
+      "title": "Say It Again",
+      "credit": "Council Hall · Dictation exercise",
+      "color": "DCE1DE",
+      "zone": "Dome · southeast · upper",
+      "shelf": 15,
+      "slot": 3,
+      "pages": [
+        {
+          "heading": "The stylus",
+          "text": "A stylus beneath the speaker’s place cuts every word into foil. Slow the disc and you can hear even half a word caught between breaths."
+        },
+        {
+          "heading": "A full stop",
+          "text": "The Yahoo said, “I will,” paused a long while, then added, “wait for him before I go.” I had put a full stop after “will”. On the second hearing I scraped it away."
+        }
+      ],
+      "note": "",
+      "evidence": "",
+      "zh": {
+        "title": "请再说一遍",
+        "credit": "议事厅·速记练习",
+        "zone": "穹顶书库 · 东南侧 · 上层",
+        "pages": [
+          {
+            "heading": "银针",
+            "text": "发言席下的银针能把每句话刻进薄片。放慢转盘，连两次呼吸之间没说完的半个字也听得清。"
+          },
+          {
+            "heading": "句号",
+            "text": "耶胡说“我愿意”，停了很久，又说“等他回来再走”。我在前半句后面点了句号。重听一遍，我把句号刮掉了。"
+          }
+        ],
+        "note": ""
+      },
+      "titleSigns": [
+        "recess",
+        "ribbon",
+        "mirror",
+        "absence"
+      ],
+      "imprintSigns": [
+        "arch",
+        "volume",
+        "ribbon"
+      ]
+    }
+  ]
+}

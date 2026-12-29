@@ -7,13 +7,13 @@
 ## 设计文档
 
 - [三次入厅的故事与四场景配色](Docs/ThreeHearings.md)　两份 Figma 原稿、六张参考页和同机位的游戏画面。
-- [自由提问](Docs/Dialogue.md)　试玩问法、本地案卷、可选的本机模型及对话边界。
+- [自由提问](Docs/Dialogue.md)　试玩问法、本地案卷、可选的 DeepSeek 和本机模型。
 - [游戏 UI 说明](Docs/UI.md)　对照实机截图，查看哪些时候只显示白字、哪些时候使用磨砂，以及阅读、翻译、选项和签署的操作规则。
 - [设计反馈与实物参考](Docs/Feedback.md)　按主题查找已确认的修改、待看图的方案、走查结果和五件馆藏实物。
 
 ## 开始试玩
 
-Unity 源码与 Mac 试玩包已更新至 1.27.6，沿用 1.22 的存档格式。
+Unity 源码与 Mac 试玩包已更新至 1.27.7，沿用 1.22 的存档格式。
 
 使用 Unity 6000.6.6f1 打开包含 Assets、Packages 和 ProjectSettings 的文件夹。双击 Assets/Scenes/照片拱廊.unity，按 Play。游戏会先取得画廊中的两个原始角色模型，首次游玩从穹顶书库的珠帘附近开始。通过 Unity 菜单「慧骃国 → 观景电梯 → 构建四场景 Mac 试玩」可从源码构建 Apple Silicon 版本。保留已有场景列表即可。
 
@@ -35,6 +35,21 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 | 重看结局 | 三个结局都可直接回到圆桌重选，或留在原地补查。第二案签名仍然有效 |
 
 游戏在切换房间、记录证据和推进剧情时自动保存。加载后回到该房间的入口，按任务继续。未完成的谈话可重新进入。已有书画收藏与调查档案共用同一组书籍编号，读到第二页才计入。重开后会带回已读书籍关联的两份文献。启动参数 `-walk-only` 可单独查看原工程的自由漫游。
+
+## 1.27.7　穹顶书库与自由提问
+
+**用自己的 DeepSeek 密钥试玩**　退出旧版，解压后双击游戏旁的 [Play-DeepSeek.command](Play-DeepSeek.command)。在终端提示处粘贴密钥，按回车启动。输入时字符不会显示。面对慧骃屋主按 X，再按 Q 提问。仅在提交问题时发送对话信息，可能产生 API 费用。直接打开游戏使用本地案卷。[配置与隐私说明](Docs/Dialogue.md)
+
+穹顶一楼 8 处书架有 16 本新书，每本两页，附中英文译文。走近[白色书脊](Verification/Dome1277/DOME_13Shelf.png)按 Y，读到第二页后可以在笔记的「书籍与画作」里再读。北侧两本放在珠帘拱顶上方。试着先看杯具，再读西南侧的《空杯的去向》。
+
+查看道具时整幅背景虚化，左侧单独显示实物。瞄准地球仪上缘也可以按 Y，旁边的沙漏和下层的水壶分别响应。两套杯具都写明了慧骃如何用前蹄踩下踏板，召来耶胡倒水。
+
+| 阅览灯与杯具 | 地球仪与水房的交班簿 |
+| --- | --- |
+| ![整幅虚化的阅览灯](Verification/Dome1277/readingLight1.png) | ![地球仪](Verification/Dome1277/globeNW.png) |
+| ![杯具套组](Verification/Dome1277/cups3.png) | ![空杯的去向](Verification/Dome1277/DOME_12Page.png) |
+
+[穹顶走查](Verification/Dome1277/DomeVisit.log) · [本机与模拟接口检查](Verification/Dome1277/ModelVisit.log) · [剧情回归](Verification/Dome1277/Routes.log)
 
 ## 1.27.6　画报照片的复古色调
 

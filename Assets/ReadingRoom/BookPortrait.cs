@@ -48,12 +48,12 @@ internal sealed class BookPortrait {
   moving.transform.SetParent(model.transform,false);
   paper=new OpenVolume.Leaf();leaf=Section(moving,paper.mesh);
  }
- public void Show(VolumeInfo b,Material binding){
+ public void Show(VolumeInfo b,Material binding,Texture first,Texture second){
   jacket.CopyPropertiesFromMaterial(binding);
   jacket.SetFloat("_Display",1);Cover=true;
   ColorUtility.TryParseHtmlString("#"+b.color,out var cloth);finish.color=cloth;
-  finish.mainTexture=Resources.Load<Texture2D>("Folios/"+b.id+"_1");
-  finish.SetTexture("_Second",Resources.Load<Texture2D>("Folios/"+b.id+"_2"));
+  finish.mainTexture=first;
+  finish.SetTexture("_Second",second);
   if(!finish.mainTexture||!finish.GetTexture("_Second"))throw new System.IO.InvalidDataException(b.id+" missing spread");
   held=false;turning=target=0;
   pose=new Vector2(-36,-16);Home();Paint();

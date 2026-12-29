@@ -37,12 +37,12 @@ public sealed partial class GalleryReader:MonoBehaviour {
  Camera eye;
  readonly Dictionary<string,Texture2D> signs=new Dictionary<string,Texture2D>();
  public Texture2D GetSigns(string id){
-  if(!signs.TryGetValue(id,out var t))signs[id]=t=Resources.Load<Texture2D>("Signs/"+id);
+  if(!signs.TryGetValue(id,out var t))signs[id]=t=IsDome(id)?DomePrint(id+"_sign.png"):Resources.Load<Texture2D>("Signs/"+id);
   return t;
  }
  ReadingLog log=>ReadingLog.State;
  internal BookPortrait portrait;
- void OnDestroy(){ReleaseStory();portrait?.Dispose();ReleaseProof();}
+ void OnDestroy(){ReleaseStory();propPortrait?.Dispose();portrait?.Dispose();ReleaseProof();}
  void OnApplicationFocus(bool focused){if(!focused){portrait?.Cancel();CancelSigning();dragRing=-1;}}
  public void Setup(LibraryWalker source,Font f){
   walker=source;entry=GetComponent<GalleryEntry>();
@@ -51,6 +51,8 @@ public sealed partial class GalleryReader:MonoBehaviour {
   lens=GetComponent<ReadingFocus>();if(!lens)lens=gameObject.AddComponent<ReadingFocus>();
   books=VolumeCatalog.Load().books;
   foreach(var b in books)catalog.Add(b.id,b);
+  domeBooks=VolumeCatalog.Load("Dome/books.json").books;
+  foreach(var b in domeBooks)catalog.Add(b.id,b);
   shelf=Array.Empty<ShelfVolume>();
   Modal=false;
  }
@@ -60,6 +62,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
  readonly Dictionary<string,Texture2D> prints=new Dictionary<string,Texture2D>();
  Texture2D BindingPlate(string key){
   if(prints.TryGetValue(key,out var prior))return prior;
+  if(IsDome(key))return prints[key]=DomePrint(key+".jpg");
   string path=System.IO.Path.Combine(Application.streamingAssetsPath,"Bindings",key+".jpg");
   if(!System.IO.File.Exists(path))return Resources.Load<Texture2D>("Volumes/"+key);
   var tex=new Texture2D(2,2,TextureFormat.RGB24,true,false);
@@ -127,7 +130,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
  void Start(){
   shelf=FindObjectsByType<ShelfVolume>();
   SetOutBooks();
-  if(Room==Hall){ConnectTableScreen();UpdateHallNameplates();FitHallPedals();}
+  if(Room==Hall){ConnectNiches();ConnectTableScreen();UpdateHallNameplates();FitHallPedals();}
   if(Room==Arcade)FitGalleryPedals();
   if(Room==Hall)OfficeSilver();
   ConnectNews();
@@ -221,8 +224,8 @@ public sealed partial class GalleryReader:MonoBehaviour {
   PearlLight();
   if(asking)PollQuestion();
   if(campaign&&!starting&&story!=null)StepScene();
-  UpdateFocus();if(examining!=null)FrameObject();else FrameScreen();
-  lens.SplitView=atPress||examining!=null;
+  UpdateFocus();FrameScreen();
+  lens.SplitView=atPress;
   lens.enabled=(Open&&!KeepView) || (entry && entry.NoticeOpen);
   foreach(var s in shelf)if(s)s.Present(s==focus);
   if(mode==Mode.Page)portrait?.Step();
@@ -230,7 +233,8 @@ public sealed partial class GalleryReader:MonoBehaviour {
  public void UpdateFocus(){
   point=null;bool priorSlip=atReceipt;atReceipt=false;
   var lastArt=artwork;artwork=null;var prior=focus;focus=null;float best=-999;
-  if(!Open && !LibraryDoor.IsTransitioning && !(entry&&entry.NoticeOpen) && walker.DoorInReach==null){
+  if(!Open && !LibraryDoor.IsTransitioning && !(entry&&entry.NoticeOpen)){
+   if(walker.DoorInReach!=null){FindNiche(new Ray(transform.position,transform.forward),true);return;}
    if(!campaign&&receipt && receipt.Facing(transform,priorSlip)){atReceipt=true;return;}
    foreach(var s in shelf){
     if(!s || !s.isActiveAndEnabled)continue;
@@ -245,6 +249,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
     if(dot>(s==prior?.81f:.845f) && score>best){focus=s;best=score;}
    }
    FindPicture(lastArt,best);
+   if(FindNiche(new Ray(transform.position,transform.forward)))return;
    if(campaign&&!starting&&story!=null)FindStop();
   }
  }
@@ -277,6 +282,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
   if(!eye)return false;
   if(atReceipt)return receipt.Hit(eye.ScreenPointToRay(point))&&Read();
   if(artwork)return artwork.Hit(eye.ScreenPointToRay(point)) && Read();
+  if(focus.kind==ShelfVolume.Kind.Niche)return focus.HitSpines(eye.ScreenPointToRay(point))&&Read();
   var box=focus.GetComponent<MeshFilter>().sharedMesh.bounds;
   // Restrict picking to the front of the book.
   var size=box.size;
@@ -307,7 +313,7 @@ public sealed partial class GalleryReader:MonoBehaviour {
  void Show(VolumeInfo b,bool replay){
   Uncapture();inspected=null;current=b;fromIndex=replay;returnToBook=false;
   mode=Mode.Page;page=0;openedOn=Time.frameCount;
-  if(portrait==null)portrait=new BookPortrait();portrait.Show(b,Jacket(b.id));
+  if(portrait==null)portrait=new BookPortrait();portrait.Show(b,Jacket(b.id),Folio(b.id,1),Folio(b.id,2));
  }
  public void Turn(int by){
   if(mode!=Mode.Page)return;

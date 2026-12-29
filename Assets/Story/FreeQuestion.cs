@@ -10,7 +10,7 @@ public sealed partial class GalleryReader
     string questionInput="",lastQuestion="",reply="",subject="",source="";
     IMECompositionMode oldIme;
     GUIStyle questionStyle;
-    Task<string> pendingAnswer;
+    Task<(string line,string issue)> pendingAnswer;
     CancellationTokenSource cancelAnswer;
     int composingFrame=-10;
     bool CanQuestion=>StoryOpen&&!journal&&!KeepView&&!atPress&&examining==null&&VisitorQuestions.CanAsk(story.Who);
@@ -21,7 +21,7 @@ public sealed partial class GalleryReader
         openedOn=Time.frameCount;
         oldIme=Input.imeCompositionMode;
         Input.imeCompositionMode=IMECompositionMode.On;
-        source=LocalDialogue.Enabled?"本机模型":"本地案卷";
+        source=LocalDialogue.Enabled?LocalDialogue.Source:"本地案卷";
     }
     void EndQuestion(){
         if(!asking)return;
@@ -37,16 +37,17 @@ public sealed partial class GalleryReader
         lastQuestion=questionInput.Trim().Replace("\n"," ").Replace("\r"," ");
         questionInput="";focusInput=true;
         reply=VisitorQuestions.Answer(story,lastQuestion,ref subject);
-        if(!LocalDialogue.Enabled)return;
+        if(!LocalDialogue.Enabled){source="本地案卷";return;}
+        source=LocalDialogue.Source;
         cancelAnswer=new CancellationTokenSource();
         pendingAnswer=LocalDialogue.Ask(story.Who,story.Body,reply,previous,lastQuestion,cancelAnswer.Token);
     }
     void PollQuestion(){
         if(pendingAnswer==null||!pendingAnswer.IsCompleted)return;
-        string line=pendingAnswer.Status==TaskStatus.RanToCompletion?pendingAnswer.Result:"";
+        var (line,issue)=pendingAnswer.Status==TaskStatus.RanToCompletion?pendingAnswer.Result:("","未返回可用答复");
         pendingAnswer=null;cancelAnswer.Dispose();cancelAnswer=null;
-        if(line=="")source="本地案卷 · 模型未返回可用答复";
-        else{reply=line;source="本机模型";}
+        if(line=="")source="本地案卷 · "+LocalDialogue.Source+" "+issue;
+        else{reply=line;source=LocalDialogue.Source;}
     }
     void PaintQuestion(){
         const string field="seat.free.question";

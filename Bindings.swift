@@ -12,7 +12,7 @@ func color(_ hex:String,_ a:D=1)->C{
  let x=Int(hex,radix:16)!
  return C(srgbRed:D((x>>16)&255)/255,green:D((x>>8)&255)/255,blue:D(x&255)/255,alpha:a)
 }
-func bitmap(_ w:Int,_ h:Int,_ dest:String,_ painter:()->Void){
+func bitmap(_ w:Int,_ h:Int,_ dest:String,jpeg:Bool=false,_ painter:()->Void){
  let b=NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:w,pixelsHigh:h,bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bitsPerPixel:0)!
  NSGraphicsContext.saveGraphicsState()
  let ctx=NSGraphicsContext(bitmapImageRep:b)!
@@ -20,7 +20,8 @@ func bitmap(_ w:Int,_ h:Int,_ dest:String,_ painter:()->Void){
  let g=ctx.cgContext;g.translateBy(x:0,y:D(h));g.scaleBy(x:1,y:-1)
  painter()
  NSGraphicsContext.restoreGraphicsState()
- try! b.representation(using:.png,properties:[:])!.write(to:URL(fileURLWithPath:dest+".png"))
+ let encoded=b.representation(using:jpeg ? .jpeg : .png,properties:jpeg ? [.compressionFactor:0.92] : [:])!
+ try! encoded.write(to:URL(fileURLWithPath:dest+(jpeg ? ".jpg":".png")))
 }
 var g:CGContext{NSGraphicsContext.current!.cgContext}
 func transform(_ x:D,_ y:D,_ k:D=1,_ ky:D?=nil,_ fn:()->Void){g.saveGState();g.translateBy(x:x,y:y);g.scaleBy(x:k,y:ky ?? k);fn();g.restoreGState()}
@@ -143,6 +144,54 @@ func setSpread(_ b:Tome,_ i:Int){
    transform(0,0,0.75,1000/1344.0){printing(b,i,0)}
   }
  }
+}
+// swift Bindings.swift --dome   (leave the gallery and news plates untouched)
+if CommandLine.arguments.contains("--dome") {
+ let folder=root+"Assets/StreamingAssets/ReadingRoom/Dome/"
+ let collection=try JSONDecoder().decode(Index.self,from:Data(contentsOf:URL(fileURLWithPath:folder+"books.json"))).books
+ precondition(Set((titles+collection).map{$0.titleSigns}).count==titles.count+collection.count)
+ for (i,b) in collection.enumerated(){
+  let base=folder+b.id
+  let silver=color("89999C"), dark=color("273C45")
+  bitmap(500,720,base,jpeg:true){
+   box(0,0,500,720,color(b.color))
+   box(0,0,33,720,silver)
+   for x:D in [45,50,472]{box(x,0,2,720,silver)}
+   ink=silver
+   for side:D in [1,-1]{
+    transform(260,360,1,side){
+     for dy:D in [0,8] {
+      path([CGPoint(x:-210,y:289+dy),CGPoint(x:-45,y:289+dy),CGPoint(x:0,y:244+dy),CGPoint(x:45,y:289+dy),CGPoint(x:212,y:289+dy)],2)
+     }
+     for k in -3...3{path([CGPoint(x:0,y:235),CGPoint(x:D(k*13),y:D(188+abs(k)*6))],4)}
+    }
+   }
+   ink=dark
+   line(b.imprintSigns,260,265,25,12,3)
+   line(b.titleSigns,260,365,65,19,8)
+   ink=silver
+   for j in -3...3{
+    let size:D=j==0 ? 11:6
+    g.setFillColor(ink.cgColor)
+    g.fillEllipse(in:R(x:260+D(j*20)-size/2,y:460-size/2,width:size,height:size))
+   }
+  }
+  bitmap(192,720,base+"_spine",jpeg:true){
+   box(0,0,192,720,color(b.color));ink=dark
+   for y:D in [40,51,668,679]{box(0,y,192,3,silver)}
+   for (n,sign) in b.titleSigns.enumerated(){glyph(sign,96,150+140*D(n),83,104,11)}
+  }
+  for opening in 0...1{
+   bitmap(1280,896,base+(opening==0 ? "_1":"_2"),jpeg:true){
+    box(0,0,1280,896,color("F1DFB9"))
+    transform(0,0,2.0/3){printing(b,titles.count+i,opening)}
+   }
+  }
+  bitmap(840,200,base+"_sign"){
+   ink=C.white;openBook(113,100,5.2);line(b.titleSigns,535,100,100,38,12)
+  }
+ }
+ exit(0)
 }
 precondition(Set(titles.map{$0.titleSigns}).count==9)
 for (index,b) in titles.enumerated() {

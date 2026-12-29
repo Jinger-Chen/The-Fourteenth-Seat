@@ -10,6 +10,7 @@ public sealed partial class GalleryReader
     [Serializable] sealed class VisitPoint {
         public string key,label,prop;
         [NonSerialized] public Bounds bounds;
+        [NonSerialized] public MeshRenderer[] parts;
         public float x,y,z,reach;
         public Vector3 pos=>new Vector3(x,y,z);
     }
@@ -64,10 +65,28 @@ public sealed partial class GalleryReader
         if(p.key=="host"&&story.Stage=="notice"&&Room==Hall)return "领取居留审议通知";
         return p.label;
     }
+    // Test the visible components first. Two neighbouring shelves can fall
+    // inside the same aim cone, especially when looking up from the aisle.
+    VisitPoint HitExhibit(Ray ray){
+        if(Room!=Hall||walker.FloorHeight>.25f)return null;
+        VisitPoint hit=null;
+        float nearest=float.PositiveInfinity;
+        foreach(var p in stops){
+            if(p.parts==null||p.reach<=0||(p.pos-transform.position).sqrMagnitude>p.reach*p.reach)continue;
+            foreach(var r in p.parts){
+                if(!r||!r.enabled||!r.gameObject.activeInHierarchy)continue;
+                var box=r.bounds;box.Expand(.024f);
+                if(box.IntersectRay(ray,out float distance)&&distance<nearest){nearest=distance;hit=p;}
+            }
+        }
+        return hit;
+    }
     void FindStop(){
+        point=HitExhibit(new Ray(transform.position,transform.forward));
+        if(point!=null){artwork=null;focus=null;return;}
         float best=.836f;
         if(artwork)best=Vector3.Dot((artwork.Hanging-transform.position).normalized,transform.forward)-.01f;
-        if(focus)best=Vector3.Dot((focus.Rest-transform.position).normalized,transform.forward)-.01f;
+        if(focus)best=Vector3.Dot((focus.Rest-transform.position).normalized,transform.forward)-(focus.kind==ShelfVolume.Kind.Niche?0:.01f);
         foreach(var p in stops){
             if(!CanUse(p.key))continue;
             // Never select a point through the wooden cabinet from the main aisle.
@@ -208,6 +227,7 @@ public sealed partial class GalleryReader
         stops=Room==Hall?list.hall:Room==Arcade?list.arcade:list.chamber;
         foreach(var g in list.writing)letterforms[g.id]=g.segments;
         if(Room==Hall){
+            var fittings=FindObjectsByType<MeshRenderer>();
             foreach(var p in stops){
                 if(story.IsLoft(p.key))LoftCopy(p);
                 if(string.IsNullOrEmpty(p.prop))continue;
@@ -216,6 +236,11 @@ public sealed partial class GalleryReader
                 if(go&&(!surface||!surface.enabled))surface=Array.Find(go.GetComponentsInChildren<MeshRenderer>(),r=>r.enabled);
                 if(!surface){p.reach=0;continue;}
                 p.bounds=surface.bounds;
+                // The importer stores the tray, cups, lever and their fittings
+                // as siblings in the same bay. Capture the group once on entry.
+                if(p.key.StartsWith("cups")||p.key.StartsWith("pot")||p.key.StartsWith("switch"))
+                    p.parts=Array.FindAll(fittings,r=>r.enabled&&(r.bounds.center-p.bounds.center).sqrMagnitude<.39f*.39f);
+                else p.parts=Array.FindAll(go.GetComponentsInChildren<MeshRenderer>(),r=>r.enabled);
                 var centre=p.bounds.center;
                 p.x=centre.x;p.y=centre.y;p.z=centre.z;
             }

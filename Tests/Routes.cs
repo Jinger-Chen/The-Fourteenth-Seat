@@ -245,6 +245,8 @@ class Routes {
   v=new VisitorStory(data);v.Open("topics");
   string subject="";
   string Ask(string text)=>VisitorQuestions.Answer(v,text,ref subject);
+  Check(Ask("杯子旁边是什么").Contains("前蹄一踩")&&Ask("谁来倒水").Contains("值班的耶胡"),"water service");
+  Check(Ask("谁给耶胡倒水").Contains("有空喝"),"water room");
   Check(Ask("沙漏里装了什么").Contains("微粒珍珠"),"pearl");
   Check(!Ask("Y-07 申请几次").Contains("三次"),"unseen case");
   Start();v.Open("clerk");

@@ -101,49 +101,18 @@ public sealed partial class GalleryReader
         if(!onTable)return;
         onTable=false;transform.SetPositionAndRotation(aislePosition,aisleRotation);
     }
-    // View the actual shelf object from just inside the lip of its own shelf.
-    // No copy of the model, no evidence and no change to the walking grid.
     VisitPoint examining;
-    Vector3 beforeLook;
-    Quaternion beforeTurn;
-    float beforeAngle,beforeClip;
+    ExhibitPortrait propPortrait;
     void Examine(VisitPoint p){
         RestoreLens();
+        if(propPortrait==null)propPortrait=new ExhibitPortrait();
+        var facing=Vector3.ProjectOnPlane(p.pos,Vector3.up).normalized;
+        float pitch=p.key.StartsWith("switch")?50:p.key.StartsWith("cups")?28:13;
+        propPortrait.Show(p.parts,Quaternion.LookRotation(facing)*Quaternion.Euler(pitch,-17,0));
         examining=p;
-        beforeLook=transform.position;beforeTurn=transform.rotation;
-        beforeAngle=eye.fieldOfView;beforeClip=eye.nearClipPlane;
-        var inward=-Vector3.ProjectOnPlane(p.pos,Vector3.up).normalized;
-        float distance=.57f;
-        if(p.pos.y<1.1f){
-            inward=Vector3.ProjectOnPlane(beforeLook-p.pos,Vector3.up).normalized;
-            distance=p.bounds.extents.magnitude+.48f;
-        }
-        // The diagonal rib between adjacent bays cuts across a radial view.
-        bool corner=p.key.StartsWith("cups")||p.key.StartsWith("voice");
-        if(corner)inward=Quaternion.Euler(0,p.key.StartsWith("cups")?-9:7,0)*inward;
-        float rise=p.pos.y<1.1f?.39f:p.key.StartsWith("cups")?.19f:.044f;
-        transform.position=p.pos+inward*distance+Vector3.up*rise;
-        transform.LookAt(p.pos-(p.key.StartsWith("pot")?Vector3.up*.094f:Vector3.zero));
-        eye.nearClipPlane=corner?.389f:.015f;
-        FrameObject();
         Talk(p.key);
     }
-    void FrameObject(){
-        float size=Mathf.Max(.17f,examining.bounds.extents.magnitude*1.32f);
-        if(examining.key.StartsWith("pot")||examining.key.StartsWith("cups"))size=.26f;
-        float range=Vector3.Distance(transform.position,examining.pos);
-        eye.fieldOfView=2*Mathf.Rad2Deg*Mathf.Atan(size/range*Screen.height/(900*DesignScale));
-        eye.ResetProjectionMatrix();
-        var matrix=eye.projectionMatrix;
-        matrix.m02=655*DesignScale/Screen.width;
-        eye.projectionMatrix=matrix;
-    }
-    void LeaveObject(){
-        if(examining==null)return;
-        examining=null;
-        transform.SetPositionAndRotation(beforeLook,beforeTurn);
-        eye.nearClipPlane=beforeClip;eye.fieldOfView=beforeAngle;eye.ResetProjectionMatrix();
-    }
+    void LeaveObject(){examining=null;}
     void ReturnToVote(){
         StandAtCentre();
         Talk("final");
@@ -254,12 +223,19 @@ public sealed partial class GalleryReader
         bool click=Input.GetMouseButtonDown(0);
         if(Key(KeyCode.X)||Key(KeyCode.Y)||click){
             UpdateFocus();
+            if(click&&Cursor.lockState!=CursorLockMode.Locked&&!PromptArea.Contains(Input.mousePosition)
+                &&!LibraryDoor.IsTransitioning&&walker.DoorInReach==null){
+                var ray=eye.ScreenPointToRay(Input.mousePosition);
+                if(FindNiche(ray,true))return Read();
+                var clicked=HitExhibit(ray);
+                if(clicked!=null){UseStop(clicked);return true;}
+            }
             if(point==null)return false;
             if(Key(StopKey(point))){UseStop(point);return true;}
             // The translation is deliberately opt-in, including with a locked pointer.
             if(point.key=="passSign")return false;
             if(click&&(Cursor.lockState==CursorLockMode.Locked||PromptArea.Contains(Input.mousePosition)||
-                Vector3.Angle(eye.ScreenPointToRay(Input.mousePosition).direction,point.pos-transform.position)<16)){
+                (point.parts==null&&Vector3.Angle(eye.ScreenPointToRay(Input.mousePosition).direction,point.pos-transform.position)<16))){
                 UseStop(point);return true;
             }
         }

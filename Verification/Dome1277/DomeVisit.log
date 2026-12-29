@@ -1,0 +1,82 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+Same position (4.33, 0.80, -4.74) -> globeSE
+image globeSEWalk
+Same position (4.33, 0.80, -4.74) -> glass1
+Same position (4.33, 0.80, -4.74) -> pot3
+globeSE upper arc 2.77m
+image globeSEFar
+Same position (-4.33, 0.80, 4.74) -> globeNW
+image globeNWWalk
+Same position (-4.33, 0.80, 4.74) -> glass3
+Same position (-4.33, 0.80, 4.74) -> pot4
+globeNW upper arc 2.77m
+image globeNWFar
+Same position (-4.79, 0.80, -4.35) -> cups3
+Same position (-4.79, 0.80, -4.35) -> glass2
+Same position (-4.79, 0.80, -4.35) -> voiceSW
+Same position (4.40, 0.80, 5.03) -> cups4
+Same position (4.40, 0.80, 5.03) -> glass0
+Same position (4.40, 0.80, 5.03) -> voiceNE
+image glass0
+image glass1
+image glass2
+image glass3
+image globeSE
+image globeNW
+image voiceNE
+image voiceSW
+image readingLight0
+image readingLight1
+image readingLight2
+image vacuum0
+image vacuum1
+image volumes01
+image volumes03
+image cups3
+image pot3
+image switch3
+image cups4
+image pot4
+image switch4
+21 exhibits opened and closed
+DOME_01 蹄下的河流 from (5.84, 0.80, 0.43)
+image DOME_01Shelf
+DOME_02 夜间校样 from (6.12, 0.80, 0.52)
+image DOME_02Shelf
+DOME_03 一座桥的乐谱 from (3.05, 0.80, 5.99)
+image DOME_03Shelf
+DOME_04 借来的嗓音 from (5.99, 0.80, 3.05)
+image DOME_04Shelf
+DOME_05 雾中的邮路 from (-0.66, 0.80, 5.67)
+image DOME_05Shelf
+DOME_06 在海上辨认家门 from (0.66, 0.80, 5.67)
+image DOME_06Shelf
+DOME_07 梨园的第一场霜 from (-4.43, 0.80, 3.83)
+image DOME_07Shelf
+DOME_08 云房种植记 from (-3.83, 0.80, 4.43)
+image DOME_08Shelf
+DOME_09 幼驹的第一句话 from (-5.98, 0.80, -1.40)
+image DOME_09Shelf
+image DOME_09
+image DOME_09Page
+image DOME_09EN
+DOME_10 没有发生的事 from (-6.12, 0.80, -0.52)
+image DOME_10Shelf
+DOME_11 等一等的车站 from (-4.70, 0.80, -3.96)
+image DOME_11Shelf
+DOME_12 空杯的去向 from (-3.88, 0.80, -5.48)
+image DOME_12Shelf
+image DOME_12
+image DOME_12Page
+image DOME_12EN
+DOME_13 生日那夜的天空 from (0.43, 0.80, -5.84)
+image DOME_13Shelf
+DOME_14 月光花圃 from (-0.43, 0.80, -5.84)
+image DOME_14Shelf
+DOME_15 潮线以外 from (4.43, 0.80, -3.83)
+image DOME_15Shelf
+DOME_16 请再说一遍 from (3.83, 0.80, -4.43)
+image DOME_16Shelf
+image Journal
+PASS 16 volumes, 21 exhibits, 5 terminals, journal, unchanged case.

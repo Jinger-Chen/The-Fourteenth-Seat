@@ -246,7 +246,7 @@ public sealed partial class GalleryReader
         if(Time.unscaledTime<noticeUntil&&!string.IsNullOrEmpty(noticeLine))WalkLine(noticeLine,Screen.height-144*k,22);
         else noticeLine=null;
         if(point!=null)WalkLine(StopKey(point)+"　 "+StopName(point),Screen.height-FooterInset*k,27);
-        else if(walker.DoorInReach!=null){
+        else if(!HasBookPrompt&&walker.DoorInReach!=null){
             if(walker.DoorInReach.IsPanelDoor)LiftHints.Lobby();
             else WalkLine(Room==Hall?"E　 前往画廊":"E　 返回穹顶大厅",Screen.height-FooterInset*k,25);
         }else if(!HasBookPrompt&&Time.unscaledTime<taskUntil)
@@ -350,23 +350,29 @@ public sealed partial class GalleryReader
         bool viewSlip=story.Id=="@E10"&&receipt;
         bool viewSketch=story.Id=="@E06";
         bool loft=story.Id.StartsWith("@L");
-        bool side=viewSlip||viewSketch||loft||examining!=null;
         if(examining!=null){
-            float topEdge=-Screen.height*.5f/DesignScale,right=Screen.width*.5f/DesignScale;
-            lens.DrawGlass(new R(0,topEdge,right,-2*topEdge),.5f);
+            if(Event.current.type==EventType.Repaint)GUI.DrawTexture(new R(-681,-312,672,576),propPortrait.Picture);
+            Write(story.Who,43,-170,592,47,true);
+            Paragraph(story.Body,43,-89,592,400,30);
+            var back=Slot(4);
+            Write("[B]　返回",back.x,FooterY,back.width,24,back.Contains(mouse),A.MiddleCenter);
+            Underline(14,back,back.center.x-59,118,FooterY+22);
+            if(Click(back))BackPanel();
+            return;
         }
+        bool side=viewSlip||viewSketch||loft;
         bool doc=loft||story.Id.StartsWith("@E")||story.Id.StartsWith("@N")||story.Id=="archive"||story.Id=="sign"||story.Id=="petition";
         int n=story.Options.Count;
-        int size=doc||examining!=null?25:ending?37:30;
-        float w=examining!=null?562:side?615:doc?885:978;
-        float textHeight=Mathf.Clamp(Measure(story.Body,w,size),70,doc||examining!=null?420:184);
+        int size=doc?25:ending?37:30;
+        float w=side?615:doc?885:978;
+        float textHeight=Mathf.Clamp(Measure(story.Body,w,size),70,doc?420:184);
         float row=n>5?46:58;
         float header=60;
         float space=35;
         bool evidence=story.Id=="@fault"||story.Id=="@weight";
         float total=header+textHeight+space+n*row+(evidence&&n>1?155:0);
         float top=-total*.5f-18;
-        float x=examining!=null?64:side?15:-w*.5f;
+        float x=side?15:-w*.5f;
         if(viewSlip&&Event.current.type==EventType.Repaint)
             receipt.DrawWriting(new R(-645,-186,594,396));
         if(viewSketch&&Event.current.type==EventType.Repaint)Sketch();

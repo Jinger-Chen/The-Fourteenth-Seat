@@ -1,0 +1,21 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+PASS loopback enabled
+PASS Chinese chat wire / fixture response only
+PASS fallback after service stops
+PASS cancel and erase
+PASS explicit DeepSeek selected over configured loopback
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 200
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 401
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 402
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 429
+PASS no cloud or implicit loopback fallback without key
+MODEL FIXTURE COMPLETE

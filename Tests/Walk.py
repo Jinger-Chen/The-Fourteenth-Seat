@@ -16,9 +16,19 @@ assert "workRules" in nodes and any(c["to"]=="workRules" for c in nodes["clerkEa
 print("PASS no consultation sign or floor signs, clerk dialogue and cabinet retained")
 props=[p["key"] for p in places["hall"] if p.get("prop")]
 assert len(props)==len(set(props))==21 and all(nodes[k]["text"] for k in props)
-for file in ["Story/visitor.json","ReadingRoom/books.json","ReadingRoom/paintings.json"]:
+for file in ["Story/visitor.json","ReadingRoom/books.json","ReadingRoom/Dome/books.json","ReadingRoom/paintings.json"]:
     assert not re.search("[人马]",P("Assets/StreamingAssets/"+file).read_text()),file
 print("PASS 21 unique exhibits and consistent terms")
+dome=P("Assets/StreamingAssets/ReadingRoom/Dome")
+rows=json.loads((dome/"books.json").read_text())["books"]
+assert len(rows)==16 and {(b["shelf"],b["slot"]) for b in rows}=={(i,j) for i in range(1,16,2) for j in (1,3)}
+assert len({b["id"] for b in rows})==16
+for b in rows:
+    for lang in [b,b["zh"]]:
+        assert lang["title"] and len(lang["pages"])==2 and all(p["text"].strip() for p in lang["pages"])
+    for suffix in [".jpg","_spine.jpg","_1.jpg","_2.jpg","_sign.png"]:
+        assert (dome/(b["id"]+suffix)).stat().st_size and (dome/(b["id"]+suffix+".meta")).is_file()
+print("PASS 16 bilingual dome books and 80 images")
 def boxes():
     text=P('Assets/Scenes/照片拱廊.unity').read_text()
     parts={m[1]:m[2] for m in re.finditer(r'--- !u!\d+ &(\d+)\n(.*?)(?=--- !u!|\Z)',text,re.S)}
