@@ -13,6 +13,7 @@ public sealed partial class GalleryReader
     Task<(string line,string issue)> pendingAnswer;
     CancellationTokenSource cancelAnswer;
     int composingFrame=-10;
+    float questionSentAt;
     bool CanQuestion=>StoryOpen&&!journal&&!KeepView&&!atPress&&examining==null&&VisitorQuestions.CanAsk(story.Who);
     void BeginQuestion(){
         if(asking||!CanQuestion)return;
@@ -39,6 +40,7 @@ public sealed partial class GalleryReader
         reply=VisitorQuestions.Answer(story,lastQuestion,ref subject);
         if(!LocalDialogue.Enabled){source="本地案卷";return;}
         source=LocalDialogue.Source;
+        questionSentAt=Time.realtimeSinceStartup;
         cancelAnswer=new CancellationTokenSource();
         pendingAnswer=LocalDialogue.Ask(story.Who,story.Body,reply,previous,lastQuestion,cancelAnswer.Token);
     }
@@ -63,7 +65,8 @@ public sealed partial class GalleryReader
         }
         const float x=-454,w=908;
         Write("格列佛",x,-271,300,23,true);
-        Write(source,x,-271,w,19,false,A.MiddleRight);
+        int elapsed=Mathf.Max(0,(int)(Time.realtimeSinceStartup-questionSentAt));
+        Write(pendingAnswer==null?source:source+" · 等待答复 "+elapsed+" 秒",x,-271,w,19,false,A.MiddleRight);
         Copy(lastQuestion==""?"我想问……":lastQuestion,new R(x,-238,w,92),30);
         Write(story.Who,x,-89,w,23,true);
         Copy(pendingAnswer!=null?"……":reply==""?story.Body:reply,new R(x,-64,w,157),29);
@@ -87,7 +90,7 @@ public sealed partial class GalleryReader
             if(focusInput){GUI.FocusControl(field);focusInput=false;}
         }finally{GUI.skin.settings.cursorColor=caret;GUI.matrix=matrix;}
         Write(pendingAnswer==null?"回车　提问":"等待答复",x,FooterY,430,21,false,A.MiddleRight);
-        Write("Esc　返回",24,FooterY,430,21);
+        Write(pendingAnswer==null?"Esc　返回":"Esc　取消",24,FooterY,430,21);
         bool ready=!composing&&pendingAnswer==null&&!string.IsNullOrWhiteSpace(questionInput);
         Underline(165,new R(-173,FooterY-32,169,64),-129,104,FooterY+20,false,ready);
         Underline(166,new R(4,FooterY-32,169,64),24,102,FooterY+20);

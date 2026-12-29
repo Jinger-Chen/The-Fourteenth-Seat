@@ -58,8 +58,10 @@ public sealed partial class GalleryReader {
     // No socket is opened for the cloud test, even when the request is invalid.
     sealed class FakeDeepSeek:HttpMessageHandler {
         public bool valid;
-        public int status=200;
+        public int status=200,delayMs,calls;
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage req,System.Threading.CancellationToken token){
+            calls++;
+            if(delayMs>0)await Task.Delay(delayMs,token);
             string payload=await req.Content.ReadAsStringAsync();
             valid=req.Method==HttpMethod.Post&&req.RequestUri.AbsoluteUri=="https://api.deepseek.com/chat/completions"&&
                 req.Headers.Authorization?.ToString()=="Bearer mock-only"&&!payload.Contains("mock-only")&&
@@ -94,8 +96,19 @@ public sealed partial class GalleryReader {
         Environment.SetEnvironmentVariable("SEAT_CHAT_PROVIDER","deepseek");
         BeginQuestion();
         Require(source=="DeepSeek"&&LocalDialogue.Enabled,"explicit DeepSeek selected over configured loopback");
+        Environment.SetEnvironmentVariable("SEAT_CHAT_PROXY_PORT","45432");
+        using(var cloud=LocalDialogue.Handler(true))
+        using(var local=LocalDialogue.Handler(false)){
+            var proxy=cloud.Proxy?.GetProxy(new Uri("https://api.deepseek.com/chat/completions"));
+            Require(proxy!=null&&proxy.Host=="127.0.0.1"&&proxy.Port==45432&&cloud.UseProxy&&!local.UseProxy,
+                "only DeepSeek uses configured HTTPS proxy");
+            Require(!cloud.AllowAutoRedirect&&!cloud.UseCookies,"no redirects or cookies");
+        }
+        Environment.SetEnvironmentVariable("SEAT_CHAT_PROXY_PORT",null);
+        using(var local=LocalDialogue.CreateClient(false))Require(local.Timeout.TotalSeconds==12,"12s local timeout");
         var fake=new FakeDeepSeek();
-        using(var transport=new HttpClient(fake)){
+        using(var transport=LocalDialogue.CreateClient(true,fake)){
+            Require(transport.Timeout.TotalSeconds==60,"60s DeepSeek timeout");
             foreach(int code in new[]{200,401,402,429}){
                 fake.status=code;fake.valid=false;
                 var result=LocalDialogue.Ask(story.Who,story.Body,"微粒珍珠","","沙漏里是什么？",default,transport);
@@ -106,6 +119,33 @@ public sealed partial class GalleryReader {
                 Require(code==200?line=="漏口只能容下一颗珍珠。"&&issue=="":line==""&&
                     issue==(code==401?"密钥验证失败":code==402?"账户余额不足":"请求过于频繁"),"mock DeepSeek status "+code);
             }
+        }
+        fake.status=200;fake.delayMs=13000;
+        using(var slow=LocalDialogue.CreateClient(true,fake)){
+            int sent=fake.calls;
+            lastQuestion="沙漏里是什么？";
+            reply="本地案卷";
+            cancelAnswer=new System.Threading.CancellationTokenSource();
+            questionSentAt=Time.realtimeSinceStartup;
+            pendingAnswer=LocalDialogue.Ask(story.Who,story.Body,"微粒珍珠","",lastQuestion,cancelAnswer.Token,slow);
+            while(pendingAnswer!=null&&Time.realtimeSinceStartup-questionSentAt<12.1f)yield return null;
+            Require(pendingAnswer!=null,"still waiting after the old 12s limit");
+            yield return Shot("Waiting");
+            while(pendingAnswer!=null)yield return null;
+            Require(reply=="漏口只能容下一颗珍珠。"&&source=="DeepSeek"&&fake.calls==sent+1,"13s response shown once without retry");
+            yield return Shot("Reply");
+            using(var stop=new System.Threading.CancellationTokenSource()){
+                var cancelled=LocalDialogue.Ask(story.Who,story.Body,"","","沙漏",stop.Token,slow);
+                stop.Cancel();
+                while(!cancelled.IsCompleted)yield return null;
+                Require(cancelled.Result.issue=="已取消","manual cancellation is not timeout");
+            }
+        }
+        using(var timeout=LocalDialogue.CreateClient(true,new FakeDeepSeek{delayMs=500})){
+            timeout.Timeout=TimeSpan.FromMilliseconds(100);
+            var failed=LocalDialogue.Ask(story.Who,story.Body,"","","沙漏",default,timeout);
+            while(!failed.IsCompleted)yield return null;
+            Require(failed.Result.issue=="等待超时","simulated network timeout");
         }
         EndQuestion();
         Environment.SetEnvironmentVariable("DEEPSEEK_API_KEY",null);

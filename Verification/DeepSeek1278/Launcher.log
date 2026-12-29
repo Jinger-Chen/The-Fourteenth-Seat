@@ -1,0 +1,2 @@
+PASS hidden input, single-process environment, no arguments, cancel and invalid input
+PASS loopback proxy, invalid ports, exclusions, automatic profiles, no inherited stale port

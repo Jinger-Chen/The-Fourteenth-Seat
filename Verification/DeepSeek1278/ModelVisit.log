@@ -1,0 +1,31 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+PASS loopback enabled
+PASS Chinese chat wire / fixture response only
+PASS fallback after service stops
+PASS cancel and erase
+PASS explicit DeepSeek selected over configured loopback
+PASS only DeepSeek uses configured HTTPS proxy
+PASS no redirects or cookies
+PASS 12s local timeout
+PASS 60s DeepSeek timeout
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 200
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 401
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 402
+PASS fixed HTTPS endpoint, authorization, no key in body, model and context
+PASS mock request completed
+PASS mock DeepSeek status 429
+PASS still waiting after the old 12s limit
+image Waiting
+PASS 13s response shown once without retry
+image Reply
+PASS manual cancellation is not timeout
+PASS simulated network timeout
+PASS no cloud or implicit loopback fallback without key
+MODEL FIXTURE COMPLETE

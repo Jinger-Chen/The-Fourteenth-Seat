@@ -13,7 +13,7 @@
 
 ## 开始试玩
 
-Unity 源码与 Mac 试玩包已更新至 1.27.7，沿用 1.22 的存档格式。
+Unity 源码与 Mac 试玩包已更新至 1.27.8，沿用 1.22 的存档格式。
 
 使用 Unity 6000.6.6f1 打开包含 Assets、Packages 和 ProjectSettings 的文件夹。双击 Assets/Scenes/照片拱廊.unity，按 Play。游戏会先取得画廊中的两个原始角色模型，首次游玩从穹顶书库的珠帘附近开始。通过 Unity 菜单「慧骃国 → 观景电梯 → 构建四场景 Mac 试玩」可从源码构建 Apple Silicon 版本。保留已有场景列表即可。
 
@@ -35,6 +35,12 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 | 重看结局 | 三个结局都可直接回到圆桌重选，或留在原地补查。第二案签名仍然有效 |
 
 游戏在切换房间、记录证据和推进剧情时自动保存。加载后回到该房间的入口，按任务继续。未完成的谈话可重新进入。已有书画收藏与调查档案共用同一组书籍编号，读到第二页才计入。重开后会带回已读书籍关联的两份文献。启动参数 `-walk-only` 可单独查看原工程的自由漫游。
+
+## 1.27.8　DeepSeek 提问超时修复
+
+解压后双击游戏旁的 [Play-DeepSeek.command](Play-DeepSeek.command)。启动器可以识别 Mac 上以 127.0.0.1 或 localhost 运行的静态 HTTPS 代理。DeepSeek 等待上限从 12 秒延长至 60 秒，本机模型仍为 12 秒。等待期间可按 Esc 取消，超时后不自动重发问题。[配置与排查说明](Docs/Dialogue.md)
+
+Unity 模拟测试中，[等待 12 秒时](Verification/DeepSeek1278/Waiting.png)仍显示计时，[第 13 秒](Verification/DeepSeek1278/Reply.png)收到答复。测试使用模拟响应，不需要真实密钥。[测试记录](Verification/DeepSeek1278/ModelVisit.log) · [启动器检查](Verification/DeepSeek1278/Launcher.log)
 
 ## 1.27.7　穹顶书库与自由提问
 
