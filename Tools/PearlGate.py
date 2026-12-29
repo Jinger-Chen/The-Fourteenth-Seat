@@ -1,10 +1,9 @@
 """Run python3 Tools/PearlGate.py. Art Deco gate in metres, with moving infill."""
-from random import Random
 from SeatInstruments import PALETTE, STORY, parts, node, face, box, lathe, write, pi, sin, cos
 
 def build():
     parts.clear()
-    shells={'Nacre':'F1F1EF','Jade':'338664'}
+    shells={'Nacre':'F1F1EF','Jade':'5AA794'}
     PALETTE.update({'Office silver':('E7E7E7',.42),'Wire':('E7E7E7',.42)})
     PALETTE.update({name:(color,.21) for name,color in shells.items()})
     silver='Office silver'
@@ -58,47 +57,27 @@ def build():
                 for i in range(4):
                     h=.026*(4-i)
                     block(side*(1.227-.036*i),y-.053+h/2,z*.044,.038,h,.024,.002)
-    # The wires stay taut. Fit the pearls by their physical heights, sharing
-    # the leftover wire between groups of beads rather than aligning rows.
+    # Two alternating strings, mirrored about the centre line. The
+    # jade rows follow the same shallow curve, easing out at both rails.
     node('Strands')
     height=.760
-    # Radius and half-height, in millimetres. The last cut is an oval drop.
     cuts=[(12,10),(17,15),(23,22),(28,27),(32,33),(28,38)]
+    patterns=((2,0,2,1,4,0,3,1,2,0,5,1),(1,3,2,0,5,1,2,0,2,1,4,0))
     for j in range(-15,16):
         x=j*.0795
         lathe('Wire',(x,.214,0),[(.0031,0),(.0031,height)],5)
-        rng=Random(1729+j)
-        # One focal bead per group, separated by a pair of smaller pearls.
-        groups=[[0,2,4,1],[3,0,2,3],[1,5,2,0]]
-        rng.shuffle(groups)
-        order=[]
-        for group in groups:
-            order.extend(group if rng.random()<.5 else reversed(group))
-        phase=rng.randrange(len(order))
-        order=order[phase:]+order[:phase]
-        # Prevent repeated tiny spacers at the joins.
-        for i in range(1,len(order)):
-            if order[i]==order[i-1]==0:order[i]=2
-        gap=[rng.uniform(.38,1.42) for _ in range(len(order)+1)]
-        for i,cut in enumerate(order):
-            if cut==0:gap[i]*=.48
-        slack=height-sum(.002*cuts[k][1] for k in order)
-        assert slack>0
-        # Two separated jade accents per strand. Keep the previous angles
-        # and geometry by drawing the same two values per bead as before.
-        finish=[(rng.random(),rng.random()*pi/4) for _ in order]
-        priority=sorted(range(len(order)),key=lambda i:finish[i][0])
-        first=priority[0]
-        second=next(i for i in priority if abs(i-first)>=4)
-        y=.974
+        order=patterns[abs(j)%2]
+        bow=.024-.043*(j/15)**2
+        above=.974
         for i,cut in enumerate(order):
             r,h=(m*.001 for m in cuts[cut])
-            y-=slack*gap[i]/sum(gap)+h
-            assert .214<y-h<y+h<.974
-            tone='Jade' if i in (first,second) else 'Nacre'
+            offset=bow*min(1,i/2,(len(order)-1-i)/3)
+            y=.974-(i+.5)*height/len(order)-offset
+            assert .214<y-h<y+h<above
+            above=y-h
+            tone='Jade' if i in (2,8) else 'Nacre'
             profile=[(0,-h),(.32*r,-h),(.83*r,-.64*h),(r,-.07*h),(.86*r,.58*h),(.33*r,h),(0,h)]
-            lathe(tone,(x,y,0),profile,8,turn=finish[i][1])
-            y-=h
+            lathe(tone,(x,y,0),profile,8,turn=pi/8*((i+j)%2))
     write(STORY/'PearlGate.glb',polished=shells)
 
 if __name__=='__main__':build()

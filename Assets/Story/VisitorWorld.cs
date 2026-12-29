@@ -184,9 +184,9 @@ public sealed partial class GalleryReader
             middle=.091f;
         }else{
             bool east=p.key=="L01";
-            Spine(.066f,.343f,"5E3938");
-            Spine(.054f,.308f,"774C3C",0,.003f);
-            if(!east)Spine(.072f,.328f,"472C39");
+            Spine(.066f,.343f,"4C422D");
+            Spine(.054f,.308f,"685240",0,.003f);
+            if(!east)Spine(.072f,.328f,"3D3222");
             float start=x;
             float tilt=east?7:4;
             Spine(.038f,.257f,"FFFFFF",tilt,.002f);
@@ -195,10 +195,10 @@ public sealed partial class GalleryReader
             Spine(.049f,.297f,"FFFFFF",tilt,.001f);
             middle=(start+x)*.5f+.14f*Mathf.Tan(tilt*Mathf.Deg2Rad);
             x+=.30f*Mathf.Sin(tilt*Mathf.Deg2Rad);
-            Spine(.074f,.337f,"56313B");
-            Spine(.053f,.314f,"6C4438",0,.002f);
-            Spine(.061f,.334f,"452D39");
-            if(east)Spine(.073f,.283f,"6F453D",0,.003f);
+            Spine(.074f,.337f,"453A2B");
+            Spine(.053f,.314f,"604A37",0,.002f);
+            Spine(.061f,.334f,"3A3426");
+            if(east)Spine(.073f,.283f,"5A4E35",0,.003f);
         }
         var hit=row.TransformPoint(new Vector3(middle,.14f,0));
         p.x=hit.x;p.y=hit.y;p.z=hit.z;

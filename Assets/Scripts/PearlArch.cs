@@ -101,17 +101,20 @@ public static class PearlArch
 
     public static Mesh Strand(int i,out Vector3 position)
     {
-        var curtainProfile=Opening.Inset(.039f);
-        float across=(i/(float)(Count-1)*2-1)*curtainProfile.Radius*.974f;
-        float rise=curtainProfile.VerticalReach(across);
-        float top=curtainProfile.Center+rise-.055f;
-        float bottom=Mathf.Max(.052f,curtainProfile.Center-rise+.100f);
-        position=new Vector3(across,top,.124f);
-        return MakeCurtainStrand(top-bottom,.078f,i);
+        // Seat the cord ends just inside the frame. Reserve the inner
+        // reveal for the silver trim so the outside strings stay inside it.
+        float across=(i-Count/2)*.080f;
+        float rise=Opening.VerticalReach(across);
+        float top=Opening.Center+rise+.005f;
+        float bottom=Mathf.Max(.024f,Opening.Center-rise-.005f);
+        position=new Vector3(across,top,.025f);
+        return MakeCurtainStrand(position,bottom,.078f,i);
     }
 
-    private static Mesh MakeCurtainStrand(float length,float interval,int order)
+    private static Mesh MakeCurtainStrand(Vector3 mount,float bottom,float interval,int order)
     {
+        float top=mount.y;
+        float length=top-bottom;
         var points = new List<Vector3>();
         var faces = new[] { new List<int>(),new List<int>() };
         float thread = .0038f;
@@ -123,34 +126,26 @@ public static class PearlArch
             AddQuad(points,faces[0],p,q,q+Vector3.down*length,p+Vector3.down*length);
         }
 
-        // Treat the pearls as objects of unequal height. The residual cord
-        // is divided irregularly, leaving the pendant above the original sill.
-        var rng=new System.Random(731+order*73);
-        int steps=Mathf.Max(3,Mathf.RoundToInt(length/interval));
-        var cuts=new (float radius,float halfHeight,int tone,float gap)[steps];
-        float free=length,weight=1;
-        for(int i=0;i<steps;i++){
-            bool end=i==steps-1;
-            int pick=rng.Next(100);
-            float r=end?.031f:pick<24?.013f:pick<42?.019f:pick<71?.025f:.031f;
-            if(i>0&&r==cuts[i-1].radius&&!end)r=r>.023f?.016f:.029f;
-            float h=end?.042f:r*(.87f+.28f*(float)rng.NextDouble());
-            float gap=.4f+(float)rng.NextDouble();
-            if(r<.015f)gap*=.48f;
-            int tone=PearlFinish.Shade(rng.Next(100));
-            if(i>0&&cuts[i-1].tone!=0)tone=0;
-            cuts[i]=(r,h,tone,gap);
-            free-=2*h;
-            weight+=gap;
-        }
-        float drop=0;
+        // Anchor all strands to a common height so the jade rows continue
+        // across the opening even where the arch shortens the outer wires.
+        int column=Mathf.Abs(order-Count/2);
+        float across=column/(float)(Count/2);
+        float origin=Opening.Center-.043f+.086f*across*across;
+        float limit=Opening.Inset(.115f).VerticalReach(mount.x);
+        float low=Mathf.Max(.063f,Opening.Center-limit);
+        int first=Mathf.CeilToInt((low-origin)/interval);
+        int last=Mathf.FloorToInt((Opening.Center+limit-origin)/interval);
         var tintStart=new List<(int index,int row)>();
-        for(int i=0;i<steps;i++){
-            var cut=cuts[i];
-            drop+=free*cut.gap/weight+cut.halfHeight;
-            tintStart.Add((points.Count,cut.tone));
-            AddBead(drop,cut.radius,cut.halfHeight,(float)rng.NextDouble()*Mathf.PI/4);
-            drop+=cut.halfHeight;
+        for(int row=last;row>=first;row--){
+            int phase=(row+3)%6;
+            if(phase<0)phase+=6;
+            float radius=phase switch {
+                0=>.023f, 3=>.031f, 1 or 5=>column%2==0?.013f:.018f,
+                _=>column%2==0?.026f:.021f
+            };
+            float drop=top-origin-row*interval;
+            tintStart.Add((points.Count,phase==0?1:0));
+            AddBead(drop,radius,radius,((row+column)&1)*Mathf.PI/8);
         }
 
         var mesh=new Mesh {name="独立串珠 · "+(order+1)};

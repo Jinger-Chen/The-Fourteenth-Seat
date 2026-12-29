@@ -7,7 +7,7 @@ internal static class PearlFinish
 {
     // The shell stays white at grazing angles. Only the brightness of the
     // polished facets changes. Silver wire and hardware use the pod metal.
-    static readonly Color[] tints={Color.white,new Color(.052f,.405f,.221f)};
+    static readonly Color[] tints={Color.white,((Color)new Color32(90,167,148,255)).linear};
     internal static Texture2D MakeRamp(){
         float[] sheen={.80f,.86f,.78f,.95f,.91f,1f,.88f,.97f};
         var map=new Texture2D(sheen.Length,tints.Length,TextureFormat.RGBA32,false,true){
@@ -25,7 +25,6 @@ internal static class PearlFinish
     }
     internal static Vector2 Facet(Vector3 n,int row)=>
         new Vector2(.5f+.44f*n.y+.21f*n.x,(row+.5f)/tints.Length);
-    internal static int Shade(int pick)=>pick<17?1:0;
 
     // The portable GLB stores white shell and jade separately. Fold them back
     // into one draw in Unity without depending on the order of the colours.
@@ -58,7 +57,6 @@ internal static class PearlFinish
             while(roots[v]!=v){roots[v]=roots[roots[v]];v=roots[v];}
             return v;
         }
-        var random=new System.Random(1729);
         for(int i=0;i<slots.Length;i++){
             if(slots[i]!=pearl)continue;
             var ix=mesh.GetTriangles(i);
@@ -87,22 +85,21 @@ internal static class PearlFinish
                     foreach(int v in group)uv[v]=Facet(normals[v],0);
                     continue;
                 }
-                int tone=Shade(random.Next(100));
+                // Use the original 22 mm pitch and retain the curved ends.
+                // The two lower panels start at a different mounting height.
                 Vector3 c=bounds.center;
                 float diameter=bounds.size.y;
                 bool spacer=diameter<.01f;
-                float width=spacer?.84f:random.Next(5) switch {0=>.60f,1=>.81f,2=>1.22f,_=>1f};
-                // Keep room for the original tiny spacers on 11 mm centres.
+                float start=c.y>1f?1.492f:.398f;
+                int row=Mathf.RoundToInt((start-c.y)/.022f);
+                int tone=!spacer&&row%6==2?1:0;
+                float width=spacer?.84f:row%2==0?1.06f:.76f;
                 float height=spacer?width:Mathf.Min(width,.015f/diameter);
                 var scale=new Vector3(width,height,width);
-                // Neighbouring beads move together. Taper the offset at the fixings.
-                float phase=Mathf.Sin(c.x*58+c.z*37);
-                float edge=Mathf.Clamp01((1.503f-c.y)*16)*Mathf.Clamp01((c.y-.122f)*16);
-                c.y+=edge*.004f*phase*Mathf.Sin((c.y-.10f)*15);
                 foreach(int v in group){
                     if(painted[v])continue;
                     painted[v]=true;
-                    points[v]=c+Vector3.Scale(points[v]-bounds.center,scale);
+                    points[v]=c+Vector3.Scale(points[v]-c,scale);
                     var n=normals[v];
                     normals[v]=new Vector3(n.x/width,n.y/height,n.z/width).normalized;
                     uv[v]=Facet(normals[v],tone);

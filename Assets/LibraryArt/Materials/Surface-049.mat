@@ -35,7 +35,7 @@ Material:
     - _PracticalFill: 0.55
     - _Surface: 0
     m_Colors:
-    - _Color: {r: 0.41692466, g: 0.28296536, b: 0.16436985, a: 1}
+    - _Color: {r: 0.360784322, g: 0.301960796, b: 0.227450982, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

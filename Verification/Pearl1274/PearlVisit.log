@@ -1,0 +1,65 @@
+Unity 6000.6.6f1
+runtime Metal 1440x900
+PASS book cover 15 6C5E40
+PASS book cover 16 644F3E
+PASS book cover 17 4D402A
+PASS book cover 18 7D694F
+PASS book cover 19 5B4634
+PASS book cover 20 4B4431
+PASS book cover 45 473E2A
+PASS book cover 47 43352A
+PASS book cover 48 4C3F2A
+PASS book cover 49 5C4D3A
+PASS book cover 50 705640
+PASS book cover 51 877A58
+PASS loft binding 4C422D
+PASS loft binding 685240
+PASS loft binding 3D3222
+PASS loft binding 453A2B
+PASS loft binding 604A37
+PASS loft binding 3A3426
+PASS loft binding 5A4E35
+PASS loft binding FFFFFF
+PASS ivory page edges preserved
+image Arch
+image Corner
+image Loft
+image Rotunda
+door 通往照片拱廊 · 北侧圆拱珠帘 (0.00, 0.00, 7.58)
+PASS Library arch 27 nacre strands with silver wires (27)
+PASS Library mixed diameters and white and jade pearls
+image Library
+image LibraryDetail
+PASS Library stable hue with viewing angle
+PASS Library angle-dependent sheen 0.02394294
+PASS pod 1 white and jade pearls
+PASS pod 1 beads coated and office silver preserved
+PASS pod 2 white and jade pearls
+PASS pod 2 beads coated and office silver preserved
+PASS pod 3 white and jade pearls
+PASS pod 3 beads coated and office silver preserved
+image Inside
+image Office
+PASS 穹顶书库 curtain pass
+PASS 穹顶书库 moving strands
+door 返回穹顶书库 · 圆拱珠帘 (0.00, 0.00, 0.03)
+PASS Arcade arch 27 nacre strands with silver wires (27)
+PASS Arcade mixed diameters and white and jade pearls
+image Arcade
+image ArcadeDetail
+PASS Arcade stable hue with viewing angle
+PASS Arcade angle-dependent sheen 0.02394294
+PASS gate silver wire and nacre
+PASS shared nacre ramp and gate facet coordinates
+PASS 31 wires and 372 faceted beads
+PASS gate mixed diameters and white and jade pearls
+PASS gate 310 white shell and 62 jade beads
+image Gate
+image Angle
+image ThreeQuarter
+image Mark
+image GateDetail
+PASS 照片拱廊 curtain pass
+PASS 照片拱廊 moving strands
+PASS return from arcade through curtain
+COMPLETE

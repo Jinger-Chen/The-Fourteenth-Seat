@@ -84,6 +84,32 @@ public sealed partial class GalleryReader {
             Record("COMPLETE");Application.Quit();yield break;
         }
         Act(hall?"welcome":"invest1");
+        if(hall){
+            // Verify the authored colours as loaded, without applying a preview palette.
+            var covers=new System.Collections.Generic.Dictionary<string,string>();
+            foreach(var renderer in FindObjectsByType<MeshRenderer>())
+                foreach(var mat in renderer.sharedMaterials)
+                    if(mat && mat.name.StartsWith("Surface-",StringComparison.Ordinal))
+                        covers[mat.name]=ColorUtility.ToHtmlStringRGB(mat.color);
+            int[] ids={15,16,17,18,19,20,45,47,48,49,50,51};
+            string[] umber={"6C5E40","644F3E","4D402A","7D694F","5B4634","4B4431",
+                            "473E2A","43352A","4C3F2A","5C4D3A","705640","877A58"};
+            for(int i=0;i<ids.Length;i++)
+                Verify(covers.TryGetValue($"Surface-{ids[i]:000}",out var hex)&&hex==umber[i],
+                    $"book cover {ids[i]} {umber[i]}");
+            foreach(string tone in new[]{"4C422D","685240","3D3222","453A2B","604A37","3A3426","5A4E35","FFFFFF"})
+                Verify(cloth.TryGetValue(tone,out var mat)&&ColorUtility.ToHtmlStringRGB(mat.color)==tone,
+                    "loft binding "+tone);
+            Verify(covers.TryGetValue("Surface-046",out var paper)&&paper=="D3C09E","ivory page edges preserved");
+            View(new Vector3(0,1.45f,3.05f),new Vector3(.33f,1.9f,7.52f),52);
+            yield return Shot("Arch");
+            View(new Vector3(-3.78f,1.56f,1.12f),new Vector3(-5.34f,2.12f,6.08f),54);
+            yield return Shot("Corner");
+            View(new Vector3(-6.93f,6.17f,-.86f),new Vector3(-8.22f,6.15f,.07f),45);
+            yield return Shot("Loft");
+            View(new Vector3(-2.25f,1.58f,1.98f),new Vector3(-4.55f,4.16f,5.73f),75);
+            yield return Shot("Rotunda");
+        }
         var door=Array.Find(FindObjectsByType<LibraryDoor>(),item=>!item.IsPanelDoor);
         Record("door "+door.name+" "+door.transform.position);
         var pearl=curtains[door.transform].finish;
