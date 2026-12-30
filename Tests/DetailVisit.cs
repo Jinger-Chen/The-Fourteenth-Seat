@@ -40,9 +40,21 @@ public sealed partial class GalleryReader{
    story.S.currentQuest="invest1";story.S.currentChapter=1;story.S.sawPassage=true;story.S.workStatus="working";SyncStops();
    var d=Array.Find(FindObjectsByType<LibraryDoor>(),a=>a.IsPanelDoor);
    var o=d.transform.position;
-   if(!d.transform.Find("拱顶与门柱/银拱 · 放射扇窗")||
-      !d.transform.Find("左扇/翡翠嵌银 · 半蹄纹")||!d.transform.Find("右扇/翡翠嵌银 · 半蹄纹"))
-       throw new Exception("missing lift mesh");
+   if(!d.transform.Find("拱顶与门柱/"+ArcadeLiftDoor.Crown))throw new Exception("missing crown");
+   foreach(var name in new[]{"左扇","右扇"}){
+    var leaf=d.transform.Find(name+"/"+ArcadeLiftDoor.Inlay);
+    if(!leaf)throw new Exception("missing lift mesh");
+    var mesh=leaf.GetComponent<MeshFilter>().sharedMesh;
+    if(Array.Exists(leaf.GetComponent<MeshRenderer>().sharedMaterials,
+        m=>m.shader.name!="Rotunda/Portal Satin"))throw new Exception("unmasked lift material");
+    float sign=name=="左扇"?-1:1;
+    foreach(var v in mesh.vertices){
+     if(!(v.x*sign>=0&&v.x*sign<=.90f&&v.y>=0&&v.y<=2.64f&&v.z<.128f))
+      throw new Exception("leaf outside door pocket "+v);
+    }
+    Record("PASS "+name+" · "+mesh.vertexCount+" vertices inside sliding pocket");
+   }
+   View(o+new Vector3(0,1.74f,-3.59f),o+Vector3.up*1.74f,56);yield return Shot("front");
    View(o+new Vector3(0,1.36f,-4.2f),o+Vector3.up*1.89f,53);yield return Shot("door");
    View(o+new Vector3(-1.35f,1.32f,-2.2f),o+Vector3.up*1.6f,55);yield return Shot("detail");
    View(new Vector3(-10.42f,1.56f,22.52f),workmate.position+new Vector3(.1f,1.23f,.12f),49);
