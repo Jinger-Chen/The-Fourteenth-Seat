@@ -273,8 +273,7 @@ public sealed partial class GalleryReader
             DressYahoo(visitor,YahooForm.Yahoo07Action);
             FloorShade(visitor,Vector3.zero,.74f,.52f);
             At("y07").y=TableCentre.y+1.24f*YahooScale;
-            slipInHand=Part(visitor,"折过的纸",new Vector3(-.36f,1.42f,.05f),new Vector3(.18f,.145f,.014f),"FFFFFF");
-            slipInHand.localRotation=Quaternion.Euler(8,68,7);
+            slipInHand=FoldedNote(visitor,"折过的纸");
             BuildPress();
             // Inlay the seat number directly in the 58 mm reveal on the south rim.
             seatPlate=Group("第十四席 · 桌沿银字",new Vector3(0,.834f,-4.166f),180);
@@ -311,19 +310,25 @@ public sealed partial class GalleryReader
         restPose=poseMesh.vertices;pose=new Vector3[restPose.Length];poseMesh.MarkDynamic();
         poseMesh.bounds=new Bounds(Vector3.up,new Vector3(3,3,3));
     }
-    void Pose(float nod,float arm,float turn){
+    void Pose(float nod,float arm,float turn,bool pointing=false){
         if(!poseMesh||Vector3.Distance(transform.position,(worker?worker:visitor).position)>9)return;
         float t=Time.unscaledDeltaTime*4;
         headAngle=Mathf.Lerp(headAngle,nod,t);armAngle=Mathf.Lerp(armAngle,arm,t);turnAngle=Mathf.Lerp(turnAngle,turn,t);
         var neck=new Vector3(.23f,1.36f,0);var shoulder=shoulderPivot;
         var head=Quaternion.Euler(0,turnAngle,headAngle);var hand=Quaternion.Euler(0,0,armAngle);
+        var note=visitor?slipInHand:drawing;
+        bool holding=note&&note.gameObject.activeSelf;
+        if(holding){
+            note.localPosition=Vector3.right*lean+shoulder+hand*(PaperGrip-shoulder);
+            note.localRotation=hand;
+        }
         for(int i=0;i<pose.Length;i++){
             var p=restPose[i];
             bool onHead=poseHead!=null&&poseHead[i];
             float a=onHead?0:Mathf.InverseLerp(.01f,-.19f,p.x)*Mathf.InverseLerp(1.15f,1.34f,p.y);
-            // Isolate the pointing arm from the head. Curl the outstretched
-            // fingertips only around the vacuum grip, never on the council copy.
-            if(worker&&p.x<-.315f&&p.y>1.4f){
+            // The note, the pointing finger and the cleaner use distinct grips.
+            if(holding&&p.x<-.33f&&p.y>1.4f)p=PinchPaper(p,pointing);
+            else if(worker&&p.x<-.315f&&p.y>1.4f){
                 float bend=Mathf.InverseLerp(-.397f,-.468f,p.x)*(1-dock);
                 p.y-=.061f*bend;
                 p.x+=.026f*bend;
@@ -333,7 +338,7 @@ public sealed partial class GalleryReader
             pose[i]=p+Vector3.right*(lean*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.57f,1.35f,p.y)))+(head*(p-neck)+neck-p)*h+(hand*(p-shoulder)+shoulder-p)*a;
         }
         poseMesh.vertices=pose;
-        if(slipInHand)slipInHand.localPosition=shoulder+hand*(new Vector3(-.36f,1.42f,.05f)-shoulder);
+        poseMesh.RecalculateNormals();
     }
     void StepScene(){
         string gesture=StoryOpen&&!journal?story.Gesture:"";
@@ -346,7 +351,7 @@ public sealed partial class GalleryReader
             visitor.position=TableCentre;
             visitor.rotation=Quaternion.Slerp(visitor.rotation,Quaternion.Euler(0,yaw,0),Time.unscaledDeltaTime*4);
             Pose(gesture=="give"||gesture=="point"||defer?0:limited?22:15,
-                 gesture=="point"?-6:gesture=="give"?39:limited?57:32,gesture=="give"?-4:0);
+                 gesture=="point"?-6:gesture=="give"?39:limited?57:32,gesture=="give"?-4:0,gesture=="point"||gesture=="empty");
         }
         if(worker)StepCorridor(gesture);
         if(pressRoot)StepPress();

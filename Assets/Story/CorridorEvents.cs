@@ -71,7 +71,7 @@ public sealed partial class GalleryReader
     }
     void PrepareCorridor(){
         CounterLabel("backOffice","arch ribbon notch countermark");
-        drawing=Part(null,"折纸 · 两个人影",Vector3.zero,new Vector3(.23f,.006f,.16f),"FFFFFF");
+        drawing=FoldedNote(worker,"折纸 · 两个人影");
         drawing.gameObject.SetActive(false);
         var loc=At("station");
         cart=ParkCleaner(new Vector3(loc.x,0,loc.z));
@@ -173,9 +173,5 @@ public sealed partial class GalleryReader
         Pose(cue==CorridorRules.Motion.ReadPaper||cue==CorridorRules.Motion.Inspect?28:cleaning?14:0,
              cue==CorridorRules.Motion.Point?19:aside?51:39+7*swing,pointAt?6:0);
         MoveCleaner(pointAt||look||cue==CorridorRules.Motion.Stop,aside,swing,dt);
-        if(drawing.gameObject.activeSelf){
-            drawing.rotation=worker.rotation*Quaternion.Euler(9,4,-22);
-            drawing.position=Palm+drawing.rotation*new Vector3(.01f,-.016f,-.071f);
-        }
     }
 }

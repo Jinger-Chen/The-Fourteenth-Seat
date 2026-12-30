@@ -47,15 +47,22 @@ public sealed class LibraryDoor : MonoBehaviour
 
     // Upgrade the wider gallery arch in already published scenes. Rebuilt
     // scenes use PearlArch at authoring time and allocate no runtime meshes.
-    private System.Collections.Generic.List<Mesh> replacements;
+    private System.Collections.Generic.List<Object> replacements;
     private void Awake()
     {
-        if (IsPanelDoor || strands==null) return;
+        if (IsPanelDoor){
+            if(gameObject.scene.name=="照片拱廊"){
+                replacements=new System.Collections.Generic.List<Object>();
+                ArcadeLiftDoor.Install(transform,leaves,replacements);
+            }
+            return;
+        }
+        if(strands==null)return;
         bool wide=spansCorridor&&strands.Length==45;
         // The earlier 27-strand arch was baked with four material slots.
         // Update its beads as well, leaving its opening and hinges alone.
         if (!wide&&(strands.Length!=PearlArch.Count||strands[0].GetComponent<MeshFilter>().sharedMesh.subMeshCount==2))return;
-        replacements=new System.Collections.Generic.List<Mesh>();
+        replacements=new System.Collections.Generic.List<Object>();
         Material Finish(string label)=>transform.Find(label).GetComponent<MeshRenderer>().sharedMaterial;
         void Replace(Transform element,Mesh mesh)
         {

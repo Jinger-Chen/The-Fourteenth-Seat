@@ -127,10 +127,20 @@ public sealed partial class GalleryReader:MonoBehaviour {
    item.GetComponent<MeshRenderer>().sharedMaterial=BookCloth();
   }
  }
+ // Older standalone scenes bake three coloured slots into each hourglass.
+ // Reuse the white book finish for both the shelf and the inspection camera.
+ void WhiteHourglasses(){
+  foreach(var r in FindObjectsByType<MeshRenderer>()){
+   if(r.gameObject.scene!=gameObject.scene||!r.name.StartsWith("沙漏 · 书架 · ",StringComparison.Ordinal))continue;
+   var slots=r.sharedMaterials;
+   for(int i=0;i<slots.Length;i++)slots[i]=BookCloth();
+   r.sharedMaterials=slots;
+  }
+ }
  void Start(){
   shelf=FindObjectsByType<ShelfVolume>();
   SetOutBooks();
-  if(Room==Hall){ConnectNiches();ConnectTableScreen();UpdateHallNameplates();FitHallPedals();}
+  if(Room==Hall){WhiteHourglasses();ConnectNiches();ConnectTableScreen();UpdateHallNameplates();FitHallPedals();}
   if(Room==Arcade)FitGalleryPedals();
   if(Room==Hall)OfficeSilver();
   ConnectNews();

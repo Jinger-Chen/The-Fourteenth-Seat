@@ -13,7 +13,7 @@
 
 ## 开始试玩
 
-Unity 源码与 Mac 试玩包已更新至 1.28.0，沿用 1.22 的存档格式。
+Unity 源码与 Mac 试玩包已更新至 1.28.1，沿用 1.22 的存档格式。
 
 使用 Unity 6000.6.6f1 打开包含 Assets、Packages 和 ProjectSettings 的文件夹。双击 Assets/Scenes/照片拱廊.unity，按 Play。游戏会先取得画廊中的两个原始角色模型，首次游玩从穹顶书库的珠帘附近开始。通过 Unity 菜单「慧骃国 → 观景电梯 → 构建四场景 Mac 试玩」可从源码构建 Apple Silicon 版本。保留已有场景列表即可。
 
@@ -35,6 +35,18 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 | 重看结局 | 三个结局都可直接回到圆桌重选，或留在原地补查。第二案签名仍然有效 |
 
 游戏在切换房间、记录证据和推进剧情时自动保存。加载后回到该房间的入口，按任务继续。未完成的谈话可重新进入。已有书画收藏与调查档案共用同一组书籍编号，读到第二页才计入。重开后会带回已读书籍关联的两份文献。启动参数 `-walk-only` 可单独查看原工程的自由漫游。
+
+## 1.28.1　走廊电梯门、耶胡和珍珠沙漏
+
+| 走廊电梯门 | 议事厅持纸动作 | 珍珠沙漏 |
+| --- | --- | --- |
+| ![合拢的双扇门](Verification/Details1281/door.png) | ![手指捏住折纸短边](Verification/Details1281/hand.png) | ![通体白色的沙漏](Verification/Details1281/glass.png) |
+
+- 走廊一侧的门在进入场景时生成。[银色拱框与翡翠门扇](Verification/Details1281/detail.png)沿用原门洞，门扇滑开时[马蹄纹从中缝分开](Verification/Details1281/slide.png)。议事厅一侧保持原样。
+- Y-07 改为[后颈低发髻](Verification/Details1281/side.png)，在[工具车旁](Verification/Details1281/hair.png)时手臂自然垂下。[Y-07 递纸](Verification/Details1281/offer.png)和 [Y-09 看画](Verification/Details1281/drawing.png)共用手指夹住纸边的动作，纸随腕部一起转动。
+- 穹顶书库四处沙漏的底座、柱子、顶盖和漏体都使用白色材质。远看与按 Y 细看使用同一模型。
+
+[实机检查记录](Verification/Details1281/Details.log)
 
 ## 1.28.0　交谈、阅读与审议
 
