@@ -7,19 +7,22 @@ internal sealed class ArcadeLiftDoor
 {
     const float Spring=2.64f;
     const float Left=.024f, Right=.849f, Base=.114f, Top=2.567f;
-    internal const string Crown="银镍门楣 · 棕榈冠饰", Inlay="贝母扇面 · 深色格窗";
+    internal const string Crown="圆拱 · 十四瓣扇窗", Inlay="贝母扇面 · 深色格窗";
     readonly List<Vector3> points=new();
     readonly Dictionary<Material,List<int>> sections=new();
     readonly List<Object> owned;
     readonly Material shadow, glass, bronze, silver, edge, lamp, pearl, shell, opal;
     int side=1;
 
-    public static void Install(Transform root,Transform[] leaves,List<Object> owned){
+    public static System.Action<int> Install(Transform root,Transform[] leaves,List<Object> owned){
         var frame=root.Find("拱顶与门柱");
-        if(!frame||!frame.Find("门内 · 转场预览")||!frame.Find("目的地 · 慧骃字"))return;
+        if(!frame||!frame.Find("门内 · 转场预览")||!frame.Find("目的地 · 慧骃字"))return null;
         var shader=Shader.Find("Rotunda/Portal Satin");
-        if(!shader)return;
+        if(!shader)return null;
+        var ink=frame.Find("目的地 · 慧骃字").GetComponent<MeshRenderer>();
         var model=new ArcadeLiftDoor(shader,owned);
+        var sign=new Material(ink.sharedMaterial);
+        ink.sharedMaterial=sign;owned.Add(sign);
         model.Surround();
         model.Mount(frame,Crown);
         for(int i=0;i<2;i++){
@@ -27,28 +30,48 @@ internal sealed class ArcadeLiftDoor
             model.Leaf();
             model.Mount(leaves[i],Inlay);
         }
+        // Capture the scene-local coatings only. The mesh builder and its
+        // vertex buffers can be collected immediately after installation.
+        var finishes=new[]{model.shadow,model.glass,model.bronze,model.silver,model.edge,
+                           model.lamp,model.pearl,model.shell,model.opal,sign};
+        void Apply(int mode){
+            var palette=Palettes[mode];
+            for(int i=0;i<finishes.Length;i++){
+                ColorUtility.TryParseHtmlString("#"+palette[i],out var colour);
+                finishes[i].color=colour;
+                if(i<finishes.Length-1)finishes[i].SetFloat("_Warm",mode==0?.49f:mode==1?.08f:.19f);
+            }
+            finishes[5].SetFloat("_Lamp",mode==0?.43f:mode==1?.25f:.18f);
+        }
+        Apply(0);
+        return Apply;
     }
+
+    // Indexed by GalleryAtmosphere.Mode: warm olive / blue-grey / green mist.
+    // Recess, glass, patina, metal, bevel, light, three shell tones, lettering.
+    static readonly string[][] Palettes={
+        new[]{"35351D","3D4626","72703A","B99A53","F1CD82","FFE2A0","D5BC72","AD9F58","EBCF86","FFE3A2"},
+        new[]{"202939","24384D","617384","9EAEC1","DCE8EB","F6E4C8","B0C3CD","8C9FAD","D3DCDF","E3ECF1"},
+        new[]{"112E27","10372F","376452","648774","ADC591","BADA95","79A787","528870","96B996","D2DF9A"}
+    };
 
     ArcadeLiftDoor(Shader shader,List<Object> resources){
         owned=resources;
-        Material Satin(string label,string hex,float metal,float glow=0){
+        Material Satin(string label,float metal){
             var m=new Material(shader){name=label};
             owned.Add(m);
-            ColorUtility.TryParseHtmlString("#"+hex,out var colour);
-            m.color=colour;
             m.SetFloat("_Height",Spring);m.SetFloat("_Metal",metal);
-            m.SetFloat("_Lamp",glow);m.SetFloat("_Warm",.49f);
             return m;
         }
-        shadow=Satin("嵌缝","241F23",.04f);
-        glass=Satin("墨蓝玻璃","0C1426",.09f);
-        bronze=Satin("古铜衬边","806A52",.68f);
-        silver=Satin("香槟金属","C5AF8B",.79f);
-        edge=Satin("高光镍","F1DDBB",.9f);
-        lamp=Satin("磨砂灯芯","FFF0D2",.09f,.47f);
-        pearl=Satin("贝母","E3D6B9",.31f);
-        shell=Satin("暖贝母","D3BFA2",.34f);
-        opal=Satin("白贝母","F4E6CF",.23f);
+        shadow=Satin("嵌缝",.04f);
+        glass=Satin("三角格窗",.05f);
+        bronze=Satin("氧化衬边",.43f);
+        silver=Satin("缎面金属",.72f);
+        edge=Satin("抛光包边",.8f);
+        lamp=Satin("磨砂灯芯",.09f);
+        pearl=Satin("贝母",.26f);
+        shell=Satin("贝母暗面",.23f);
+        opal=Satin("贝母亮面",.21f);
     }
 
     void Mount(Transform pivot,string label){
@@ -151,38 +174,63 @@ internal sealed class ArcadeLiftDoor
         Tile(m,a,a+l,b+l,b,z+ridge,-ridge);
     }
 
-    // The crown is a row of repoussé leaves. The recessed scrolls disappear
-    // behind the blades rather than lying on the front like an applied decal.
-    void Petal(float x,float bottom,float w,float height,float z){
-        Vector3 prevL=default,prevC=default,prevR=default;
-        for(int i=0;i<=10;i++){
-            float t=i/10f;
-            float half=w*.5f*(1-Mathf.Pow(t,4));
-            float y=bottom+height*t;
-            var l=new Vector3(x-half,y,z);
-            var r=new Vector3(x+half,y,z);
-            var c=new Vector3(x,y,z+.028f*(1-t*t));
-            if(i>0){
-                Face(edge,prevL,prevC,c,l);
-                Face(silver,prevC,prevR,r,c);
-                Face(bronze,prevR,prevR-Vector3.forward*.029f,r-Vector3.forward*.029f,r);
-                Face(bronze,prevL-Vector3.forward*.029f,prevL,l,l-Vector3.forward*.029f);
-            }
-            prevL=l;prevC=c;prevR=r;
+    // The fixed fanlight closes the round vault above the sliding leaves.
+    // Matching radii on the arch and jambs keep their profiles continuous.
+    static Vector3 ArcPoint(float angle,float r,float z)=>
+        new(r*Mathf.Sin(angle),Spring+r*Mathf.Cos(angle),z);
+
+    void Moulding(Material m,float r0,float r1,float z0,float z1){
+        const int steps=84;
+        var a=ArcPoint(-Mathf.PI/2,r0,z0);
+        var b=ArcPoint(-Mathf.PI/2,r1,z1);
+        for(int i=1;i<=steps;i++){
+            float angle=Mathf.PI*(i/(float)steps-.5f);
+            var c=ArcPoint(angle,r1,z1);var d=ArcPoint(angle,r0,z0);
+            Face(m,a,d,c,b);a=d;b=c;
         }
     }
-    void Plume(float x,float height){
-        const float y=3.012f;
-        var prev=new Vector3(x,y,.249f);
-        var last=prev+Vector3.right*.033f;
-        for(int i=1;i<=16;i++){
-            float t=i/16f;
-            var a=new Vector3(x+.097f*t*t*t,y+height*t,.249f+.012f*t);
-            var b=a+Vector3.right*(.033f*(1-t*t*t));
-            Face(edge,prev,last,b,a);
-            Face(bronze,last,last-Vector3.forward*.034f,b-Vector3.forward*.034f,b);
-            prev=a;last=b;
+    void Fanlight(){
+        Moulding(shadow,0,1.216f,.12f,.12f);
+        Moulding(bronze,1.216f,1.216f,-.61f,.284f);
+        Moulding(silver,1.129f,1.216f,.296f,.284f);
+        Moulding(edge,1.14f,1.15f,.298f,.301f);
+        Moulding(bronze,.962f,1.129f,.195f,.275f);
+        Moulding(lamp,1.008f,1.023f,.221f,.228f);
+        Moulding(silver,.901f,.962f,.217f,.195f);
+        Moulding(edge,.907f,.923f,.223f,.217f);
+        Moulding(shadow,.88f,.901f,.172f,.205f);
+        Moulding(glass,0,.88f,.139f,.139f);
+        // Each wedge has two differently angled shell facets, with a narrow
+        // lancet of coloured glass between its raised metal ribs.
+        const int count=14;
+        float step=Mathf.PI/count;
+        for(int i=0;i<count;i++){
+            float a=(i-count/2)*step;
+            var foot=ArcPoint(a+step*.5f,.458f,.153f);
+            var peak=ArcPoint(a+step*.5f,.859f,.189f);
+            var l=ArcPoint(a+.012f,.861f,.155f);
+            var r=ArcPoint(a+step-.012f,.861f,.155f);
+            Triangle(i%2==0?pearl:opal,foot,peak,l);
+            Triangle(shell,foot,r,peak);
+            var q=ArcPoint(a,.458f,.164f);
+            var h=ArcPoint(a,.851f,.164f);
+            Rail(silver,q.x,q.y,h.x,h.y,.012f,.163f);
+            for(int j=0;j<3;j++){
+                float radius=.52f+j*.072f, half=.074f-.016f*j;
+                var p=ArcPoint(a-half,radius,.146f);
+                var t=ArcPoint(a+half,radius,.146f);
+                if(i>0)Rail(edge,p.x,p.y,t.x,t.y,.007f,.146f,.002f);
+            }
         }
+        Moulding(edge,.854f,.871f,.193f,.18f);
+        Moulding(silver,.431f,.479f,.188f,.167f);
+        Moulding(edge,.413f,.431f,.179f,.188f);
+        Moulding(bronze,0,.413f,.152f,.152f);
+        // The original glyph quad at z=.219 remains legible in all three acts.
+        Panel(silver,-.481f,.481f,2.698f,2.944f,.166f,.208f,.01f);
+        Panel(shadow,-.465f,.465f,2.715f,2.927f,.203f,.214f,.005f);
+        Panel(bronze,-.899f,.899f,2.617f,2.685f,.116f,.2f,.01f);
+        Rail(edge,-.895f,2.675f,.895f,2.675f,.012f,.202f);
     }
     void Surround(){
         Panel(bronze,-1.228f,1.228f,0,.029f,-.17f,.29f,.006f);
@@ -190,45 +238,20 @@ internal sealed class ArcadeLiftDoor
             float z=.099f+i*.062f;
             Face(silver,new(-1,.03f,z),new(-1,.03f,z+.036f),new(1,.03f,z+.036f),new(1,.03f,z));
         }
-        // Square, deep reveal around the existing opening. Keep the original
-        // destination glyphs at z=.219 and a narrow wash of light underneath.
-        Panel(shadow,-1.2f,1.2f,Spring-.017f,2.99f,-.31f,.153f,.008f);
-        Panel(bronze,-1.125f,1.125f,2.638f,2.985f,.148f,.187f,.011f);
-        Panel(silver,-1.13f,1.13f,2.658f,2.964f,.176f,.193f,.009f);
-        Panel(bronze,-.505f,.505f,2.705f,2.936f,.19f,.204f,.009f);
-        Panel(shadow,-.493f,.493f,2.718f,2.924f,.201f,.214f,.005f);
-        Rail(lamp,-.869f,2.646f,.869f,2.646f,.009f,.196f);
-        Panel(silver,-1.216f,1.216f,2.968f,3.053f,.113f,.297f,.012f);
-        Rail(edge,-1.212f,3.04f,1.212f,3.04f,.013f,.298f);
-        Petal(0,3.036f,.22f,.318f,.232f);
+        Fanlight();
         foreach(int sign in new[]{-1,1}){
             side=sign;
-            Panel(bronze,.883f,1.215f,.005f,2.983f,-.36f,.17f,.014f);
-            Panel(shadow,.883f,.924f,.024f,2.64f,.128f,.195f,.007f);
-            Panel(silver,.901f,.963f,.02f,2.671f,.169f,.217f,.012f);
-            Panel(edge,.91f,.923f,.03f,2.66f,.207f,.222f,.003f);
-            // Recessed, splayed jamb with narrow polished edges.
+            Panel(bronze,.883f,1.215f,.005f,Spring,-.36f,.17f,.014f);
+            Panel(shadow,.883f,.924f,.024f,Spring,.128f,.195f,.007f);
+            Panel(silver,.901f,.963f,.02f,Spring,.169f,.217f,.012f);
+            Panel(edge,.91f,.923f,.03f,Spring,.207f,.222f,.003f);
             Face(bronze,new(.962f,.02f,.195f),new(1.139f,.02f,.275f),
-                        new(1.139f,2.984f,.275f),new(.962f,2.984f,.195f));
-            Rail(silver,1.009f,.02f,1.009f,2.968f,.007f,.217f);
-            Panel(silver,1.129f,1.216f,.012f,2.979f,-.11f,.297f,.013f);
-            Rail(edge,1.145f,.023f,1.145f,2.968f,.01f,.298f);
+                        new(1.139f,Spring,.275f),new(.962f,Spring,.195f));
+            Rail(lamp,1.015f,.13f,1.015f,Spring,.015f,.225f,.006f);
+            Panel(silver,1.129f,1.216f,.012f,Spring,-.11f,.297f,.013f);
+            Rail(edge,1.145f,.023f,1.145f,Spring,.01f,.298f);
             Panel(bronze,.894f,1.218f,.008f,.113f,.119f,.302f,.009f);
             Panel(silver,.902f,1.21f,.114f,.13f,.163f,.299f,.005f);
-            for(int i=0;i<6;i++){
-                float x=.224f+.179f*i;
-                Petal(x,3.038f,.147f,.152f-.012f*i,.222f);
-                Plume(x-.103f,i==0?.418f:i==1?.324f:i==2?.237f:.13f);
-                if(i>1)continue;
-                Vector2 prev=new(x-.083f,3.097f);
-                for(int j=0;j<=30;j++){
-                    float t=j/30f,a=Mathf.PI*(1.05f-2.1f*t),r=.085f*(1-.84f*t);
-                    var q=new Vector2(x+.005f+r*Mathf.Cos(a),3.186f+r*Mathf.Sin(a));
-                    Rail(bronze,prev.x,prev.y,q.x,q.y,.012f,.19f,.006f);
-                    prev=q;
-                }
-            }
-            Plume(1.172f,.165f);
         }
     }
 

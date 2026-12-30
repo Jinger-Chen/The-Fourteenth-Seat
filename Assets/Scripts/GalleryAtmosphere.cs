@@ -41,6 +41,7 @@ public sealed class GalleryAtmosphere : MonoBehaviour
     private static int selected;
     public static int ModeCount => Looks.Length;
     public int Mode { get; private set; }
+    internal event System.Action<int> ModeChanged;
     public string ModeName => Looks[Mode].Name;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -119,6 +120,7 @@ public sealed class GalleryAtmosphere : MonoBehaviour
         Shader.SetGlobalVector(OpalTint, look.OpalTint);
         Shader.SetGlobalVector(StripEmission, stripColor);
         Shader.SetGlobalFloat(Active, 1);
+        ModeChanged?.Invoke(Mode);
     }
 
     private readonly struct Look

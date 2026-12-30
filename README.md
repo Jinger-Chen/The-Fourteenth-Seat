@@ -13,7 +13,7 @@
 
 ## 开始试玩
 
-Unity 源码与 Mac 试玩包已更新至 1.28.2，沿用 1.22 的存档格式。
+Unity 源码与 Mac 试玩包已更新至 1.28.3，沿用 1.22 的存档格式。
 
 使用 Unity 6000.6.6f1 打开包含 Assets、Packages 和 ProjectSettings 的文件夹。双击 Assets/Scenes/照片拱廊.unity，按 Play。游戏会先取得画廊中的两个原始角色模型，首次游玩从穹顶书库的珠帘附近开始。通过 Unity 菜单「慧骃国 → 观景电梯 → 构建四场景 Mac 试玩」可从源码构建 Apple Silicon 版本。保留已有场景列表即可。
 
@@ -35,6 +35,16 @@ Mac 试玩压缩包解压后打开 The Fourteenth Seat.app。该版本复用了�
 | 重看结局 | 三个结局都可直接回到圆桌重选，或留在原地补查。第二案签名仍然有效 |
 
 游戏在切换房间、记录证据和推进剧情时自动保存。加载后回到该房间的入口，按任务继续。未完成的谈话可重新进入。已有书画收藏与调查档案共用同一组书籍编号，读到第二页才计入。重开后会带回已读书籍关联的两份文献。启动参数 `-walk-only` 可单独查看原工程的自由漫游。
+
+## 1.28.3　走廊圆拱门与三套配色
+
+走廊电梯门改为圆拱。拱顶十四瓣扇窗与门扇上的贝母扇纹相接。门柱、格窗、镶片、灯带和慧骃字随走廊的灯光模式一起切换。可在 Unity 的 Play 模式中查看。
+
+![同一机位下的三种门色](Verification/Arch1283/Looks.jpg)
+
+[暖黄绿与黄铜](Verification/Arch1283/arch0.png) · [蓝灰与冷银](Verification/Arch1283/arch1.png) · [雾绿与青铜](Verification/Arch1283/arch2.png)
+
+[三次换色、门扇边界与直达检查](Verification/Arch1283/Detail.log) · [开门、登梯与抵达记录](Verification/Arch1283/Ride.log)
 
 ## 1.28.2　走廊电梯门
 

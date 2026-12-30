@@ -54,7 +54,18 @@ public sealed partial class GalleryReader{
     }
     Record("PASS "+name+" · "+mesh.vertexCount+" vertices inside sliding pocket");
    }
-   View(o+new Vector3(0,1.74f,-3.59f),o+Vector3.up*1.74f,56);yield return Shot("front");
+   var light=FindAnyObjectByType<GalleryAtmosphere>();
+   var coating=d.transform.Find("左扇/"+ArcadeLiftDoor.Inlay).GetComponent<MeshRenderer>().sharedMaterial;
+   var initial=coating.color;
+   for(int look=0;look<GalleryAtmosphere.ModeCount;look++){
+    story.S.currentChapter=look+1;SyncLight();
+    View(o+new Vector3(0,1.95f,-4.26f),o+Vector3.up*1.95f,54);
+    yield return Shot("arch"+look);
+    if(light.Mode!=look||(look>0&&coating.color==initial))throw new Exception("door look "+look);
+    Record("PASS "+light.ModeName+" · "+ColorUtility.ToHtmlStringRGB(coating.color));
+   }
+   story.S.currentChapter=1;SyncLight();
+   if(coating.color!=initial)throw new Exception("return to warm corridor");
    View(o+new Vector3(0,1.36f,-4.2f),o+Vector3.up*1.89f,53);yield return Shot("door");
    View(o+new Vector3(-1.35f,1.32f,-2.2f),o+Vector3.up*1.6f,55);yield return Shot("detail");
    View(new Vector3(-10.42f,1.56f,22.52f),workmate.position+new Vector3(.1f,1.23f,.12f),49);

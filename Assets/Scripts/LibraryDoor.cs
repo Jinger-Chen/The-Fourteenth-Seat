@@ -48,12 +48,19 @@ public sealed class LibraryDoor : MonoBehaviour
     // Upgrade the wider gallery arch in already published scenes. Rebuilt
     // scenes use PearlArch at authoring time and allocate no runtime meshes.
     private System.Collections.Generic.List<Object> replacements;
+    private GalleryAtmosphere gallery;
+    private System.Action<int> doorPalette;
     private void Awake()
     {
         if (IsPanelDoor){
             if(gameObject.scene.name=="照片拱廊"){
                 replacements=new System.Collections.Generic.List<Object>();
-                ArcadeLiftDoor.Install(transform,leaves,replacements);
+                doorPalette=ArcadeLiftDoor.Install(transform,leaves,replacements);
+                gallery=FindAnyObjectByType<GalleryAtmosphere>();
+                if(gallery&&doorPalette!=null){
+                    gallery.ModeChanged+=doorPalette;
+                    doorPalette(gallery.Mode);
+                }
             }
             return;
         }
@@ -88,7 +95,8 @@ public sealed class LibraryDoor : MonoBehaviour
 
     private void OnDestroy()
     {
-        if(replacements!=null)foreach(var mesh in replacements)Destroy(mesh);
+        if(gallery&&doorPalette!=null)gallery.ModeChanged-=doorPalette;
+        if(replacements!=null)foreach(var resource in replacements)Destroy(resource);
     }
 
     public bool CanEnter(LibraryWalker walker)
